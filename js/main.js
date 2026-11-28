@@ -4,7 +4,8 @@
   /* ───── 견적 문의 설정 ─────
      FORM_ENDPOINT 에 문의 양식 서비스 주소를 넣으면 그 주소로 전송합니다.
      비어 있으면 방문자의 메일 프로그램을 열어 CONTACT_EMAIL 로 보내게 합니다. */
-  var FORM_ENDPOINT = "";
+  var FORM_ENDPOINT = "https://api.web3forms.com/submit";
+  var FORM_KEY = "0c53d610-6f25-4c3b-b085-41646b07fa04"; // Web3Forms 공개 열쇠 (계정: alterpictures@naver.com)
   var CONTACT_EMAIL = "alterpictures@naver.com";
 
   /* 슬라이드 */
@@ -183,9 +184,14 @@
       say("메일 프로그램이 열리면 보내기를 눌러 주세요. 열리지 않으면 " + CONTACT_EMAIL + " 로 직접 보내 주세요.", true);
       return;
     }
+    data.append("access_key", FORM_KEY);
+    data.append("subject", "[견적 문의] " + data.get("프로젝트 분야") + " / " + data.get("담당자 성함"));
+    data.append("from_name", "AlterPictures 홈페이지");
+    data.append("replyto", data.get("담당자 이메일")); // 답장을 누르면 문의한 분께 가도록
     btn.disabled = true; say("보내는 중입니다…", true);
     fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); say("문의가 접수되었습니다. 빠르게 연락드리겠습니다.", true); })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(r.status); }); })
+      .then(function () { form.reset(); say("문의가 접수되었습니다. 빠르게 연락드리겠습니다.", true); })
       .catch(function () { say("전송에 실패했습니다. " + CONTACT_EMAIL + " 로 직접 보내 주세요."); })
       .then(function () { btn.disabled = false; });
   });
