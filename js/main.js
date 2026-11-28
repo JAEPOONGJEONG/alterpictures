@@ -189,7 +189,10 @@
     data.append("from_name", "AlterPictures 홈페이지");
     data.append("replyto", data.get("담당자 이메일")); // 답장을 누르면 문의한 분께 가도록
     btn.disabled = true; say("보내는 중입니다…", true);
-    fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } })
+    // 한글 항목 이름이 깨지지 않도록 JSON으로 보냅니다
+    var payload = {};
+    data.forEach(function (v, k) { if (String(v).trim()) payload[k] = v; });
+    fetch(FORM_ENDPOINT, { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "application/json", Accept: "application/json" } })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(r.status); }); })
       .then(function () { form.reset(); say("문의가 접수되었습니다. 빠르게 연락드리겠습니다.", true); })
       .catch(function () { say("전송에 실패했습니다. " + CONTACT_EMAIL + " 로 직접 보내 주세요."); })
