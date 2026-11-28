@@ -91,7 +91,7 @@ section[id] { scroll-margin-top: 70px; }
 
 /* 기업홍보 영상 */
 .videos { padding: 20px 0 100px; }
-.video-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 62px 30px; }
+.video-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 50px 30px; }
 .video-grid a { display: block; }
 .thumb { display: block; position: relative; aspect-ratio: 204 / 112; background: #cfcfcf center / cover no-repeat; }
 .thumb::after { content: ""; position: absolute; top: 50%; left: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: rgba(255,255,255,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 58'%3E%3Cpath fill='%23555' d='M41.25 29.43l-17.5 10.13c-.33.2-.75-.04-.75-.43V18.87c0-.39.42-.63.75-.43l17.5 10.13c.34.19.34.67 0 .86z'/%3E%3C/svg%3E") center / 100% no-repeat; transition: transform .2s; }
