@@ -1,0 +1,175 @@
+(function () {
+  "use strict";
+
+  /* ───── 견적 문의 설정 ─────
+     FORM_ENDPOINT 에 문의 양식 서비스 주소를 넣으면 그 주소로 전송합니다.
+     비어 있으면 방문자의 메일 프로그램을 열어 CONTACT_EMAIL 로 보내게 합니다. */
+  var FORM_ENDPOINT = "";
+  var CONTACT_EMAIL = "alterpictures@naver.com";
+
+  /* 슬라이드 */
+  document.querySelectorAll(".carousel").forEach(function (el) {
+    var slides = [].slice.call(el.querySelectorAll(".slide"));
+    var dotsBox = el.querySelector(".dots");
+    var prev = el.querySelector(".prev");
+    var next = el.querySelector(".next");
+    if (slides.length < 2) return;
+    var i = 0, timer = null, interval = parseInt(el.dataset.interval, 10) || 0;
+    var dots = slides.map(function (_, n) {
+      var li = document.createElement("li");
+      li.setAttribute("role", "button");
+      li.setAttribute("aria-label", (n + 1) + "번째 보기");
+      li.addEventListener("click", function () { go(n); restart(); });
+      dotsBox.appendChild(li);
+      return li;
+    });
+    function go(n) {
+      slides[i].classList.remove("is-active"); dots[i].classList.remove("is-active");
+      i = (n + slides.length) % slides.length;
+      var img = slides[i].querySelector("img");
+      if (img) img.loading = "eager";
+      slides[i].classList.add("is-active"); dots[i].classList.add("is-active");
+    }
+    function restart() {
+      clearInterval(timer);
+      if (interval) timer = setInterval(function () { go(i + 1); }, interval);
+    }
+    dots[0].classList.add("is-active");
+    prev.addEventListener("click", function () { go(i - 1); restart(); });
+    next.addEventListener("click", function () { go(i + 1); restart(); });
+    el.addEventListener("mouseenter", function () { clearInterval(timer); });
+    el.addEventListener("mouseleave", restart);
+    var x0 = null;
+    el.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); restart(); }
+    });
+    // 화면에 보일 때만 자동으로 넘깁니다
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) restart(); else clearInterval(timer);
+      }, { threshold: 0.2 }).observe(el);
+    } else restart();
+  });
+
+  /* 메뉴 이동: 빠르게 출발해서 부드럽게 멈춥니다 */
+  var scrollRaf = null;
+  function scrollToY(target) {
+    var start = window.scrollY, dist = target - start;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || Math.abs(dist) < 2) { window.scrollTo(0, target); return; }
+    var dur = Math.min(520, Math.max(260, Math.abs(dist) * 0.12)), t0 = null;
+    cancelAnimationFrame(scrollRaf);
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 4); // easeOutQuart
+      window.scrollTo(0, start + dist * e);
+      if (p < 1) scrollRaf = requestAnimationFrame(step);
+    }
+    scrollRaf = requestAnimationFrame(step);
+  }
+  ["wheel", "touchstart", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { cancelAnimationFrame(scrollRaf); }, { passive: true });
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var el = document.getElementById(a.getAttribute("href").slice(1));
+    if (!el) return;
+    e.preventDefault();
+    var offset = el.id === "top" ? 0 : (window.innerWidth < 768 ? 56 : 70);
+    var y = el.id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY - offset;
+    scrollToY(Math.max(0, Math.min(y, document.documentElement.scrollHeight - window.innerHeight)));
+    history.replaceState(null, "", el.id === "top" ? location.pathname : "#" + el.id);
+  });
+
+  /* 휴대폰 메뉴 */
+  var toggle = document.querySelector(".nav-toggle");
+  var menu = document.getElementById("menu");
+  toggle.addEventListener("click", function () {
+    var open = menu.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", open);
+  });
+  menu.addEventListener("click", function (e) {
+    if (e.target.closest("a")) { menu.classList.remove("is-open"); toggle.setAttribute("aria-expanded", false); }
+  });
+
+  /* 현재 위치 메뉴 표시 + 맨 위로 버튼 */
+  var toTop = document.querySelector(".to-top");
+  var linkPortfolio = menu.querySelector('a[href="#portfolio"]');
+  var linkContact = menu.querySelector('a[href="#contact"]');
+  var contact = document.getElementById("contact");
+  var portfolio = document.getElementById("portfolio");
+  function onScroll() {
+    var y = window.scrollY;
+    toTop.classList.toggle("is-on", y > 400);
+    var inContact = contact.getBoundingClientRect().top < window.innerHeight / 2;
+    var inPortfolio = !inContact && portfolio.getBoundingClientRect().top < window.innerHeight / 2;
+    linkContact.classList.toggle("is-current", inContact);
+    linkPortfolio.classList.toggle("is-current", inPortfolio);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener("click", function () { scrollToY(0); });
+
+  /* 영상 크게 보기 */
+  var lb = document.getElementById("lightbox");
+  var lbFrame = lb.querySelector(".lb-frame");
+  function closeLb() { lb.hidden = true; lbFrame.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("[data-video]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var p = a.dataset.video.split(":");
+      var src = p[0] === "vimeo"
+        ? "https://player.vimeo.com/video/" + p[1] + "?autoplay=1"
+        : "https://www.youtube-nocookie.com/embed/" + p[1] + "?autoplay=1&rel=0";
+      e.preventDefault();
+      var f = document.createElement("iframe");
+      f.src = src; f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true;
+      f.title = a.querySelector(".cap").textContent;
+      lbFrame.appendChild(f);
+      lb.hidden = false; document.body.style.overflow = "hidden";
+    });
+  });
+  lb.addEventListener("click", function (e) { if (e.target === lb || e.target.closest(".lb-close")) closeLb(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+
+  /* 견적 문의 */
+  var form = document.getElementById("inquiry");
+  var msg = form.querySelector(".form-msg");
+  var btn = form.querySelector(".btn");
+  function say(text, ok) { msg.textContent = text; msg.classList.toggle("ok", !!ok); }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var bad = null;
+    form.querySelectorAll("[required]").forEach(function (f) {
+      var invalid = f.type === "checkbox" ? !f.checked : !f.value.trim() || !f.checkValidity();
+      f.classList.toggle("is-invalid", invalid && f.type !== "checkbox");
+      if (invalid && !bad) bad = f;
+    });
+    if (bad) {
+      say(bad.type === "checkbox" ? "개인정보 수집 및 이용에 동의해 주세요." : "필수 항목을 확인해 주세요.");
+      bad.focus();
+      return;
+    }
+    if (form.elements._gotcha.value) return; // 자동 입력 프로그램 차단
+    var data = new FormData(form);
+    data.delete("_gotcha");
+
+    if (!FORM_ENDPOINT) {
+      var lines = [];
+      data.forEach(function (v, k) { lines.push("[" + k + "] " + v); });
+      location.href = "mailto:" + CONTACT_EMAIL +
+        "?subject=" + encodeURIComponent("[견적 문의] " + data.get("프로젝트 분야") + " / " + data.get("담당자 성함")) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
+      say("메일 프로그램이 열리면 보내기를 눌러 주세요. 열리지 않으면 " + CONTACT_EMAIL + " 로 직접 보내 주세요.", true);
+      return;
+    }
+    btn.disabled = true; say("보내는 중입니다…", true);
+    fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); say("문의가 접수되었습니다. 빠르게 연락드리겠습니다.", true); })
+      .catch(function () { say("전송에 실패했습니다. " + CONTACT_EMAIL + " 로 직접 보내 주세요."); })
+      .then(function () { btn.disabled = false; });
+  });
+})();
