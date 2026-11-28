@@ -23,22 +23,39 @@
       dotsBox.appendChild(li);
       return li;
     });
+    var busy = false;
+    function ready(img) {
+      // 다음 사진을 다 받은 뒤에 넘겨서, 빈 화면으로 바뀌는 일이 없게 합니다
+      if (!img) return Promise.resolve();
+      img.loading = "eager";
+      if (img.complete && img.naturalWidth) return Promise.resolve();
+      return new Promise(function (res) {
+        img.addEventListener("load", res, { once: true });
+        img.addEventListener("error", res, { once: true });
+        setTimeout(res, 8000);
+      });
+    }
     function go(n) {
-      slides[i].classList.remove("is-active"); dots[i].classList.remove("is-active");
-      i = (n + slides.length) % slides.length;
-      var img = slides[i].querySelector("img");
-      if (img) img.loading = "eager";
-      slides[i].classList.add("is-active"); dots[i].classList.add("is-active");
+      if (busy) return;
+      var target = (n + slides.length) % slides.length;
+      if (target === i) return;
+      busy = true;
+      ready(slides[target].querySelector("img")).then(function () {
+        slides[i].classList.remove("is-active"); dots[i].classList.remove("is-active");
+        i = target;
+        slides[i].classList.add("is-active"); dots[i].classList.add("is-active");
+        busy = false;
+        ready(slides[(i + 1) % slides.length].querySelector("img")); // 그다음 사진 미리 받기
+      });
     }
     function restart() {
       clearInterval(timer);
       if (interval) timer = setInterval(function () { go(i + 1); }, interval);
     }
     dots[0].classList.add("is-active");
+    ready(slides[1].querySelector("img"));
     prev.addEventListener("click", function () { go(i - 1); restart(); });
     next.addEventListener("click", function () { go(i + 1); restart(); });
-    el.addEventListener("mouseenter", function () { clearInterval(timer); });
-    el.addEventListener("mouseleave", restart);
     var x0 = null;
     el.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     el.addEventListener("touchend", function (e) {
