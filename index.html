@@ -289,10 +289,24 @@
           <span class="label">담당자 성함</span>
           <input type="text" name="담당자 성함" autocomplete="name" required>
         </label>
-        <label class="field">
-          <span class="label">담당자 이메일</span>
-          <input type="email" name="담당자 이메일" autocomplete="email" required>
-        </label>
+        <div class="field">
+          <label class="label" for="email-id">담당자 이메일</label>
+          <div class="email-row">
+            <input type="text" id="email-id" placeholder="아이디" aria-label="이메일 아이디" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9._%+\-]+" required>
+            <span class="at" aria-hidden="true">@</span>
+            <input type="text" id="email-domain" placeholder="직접 입력" aria-label="이메일 도메인" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)+" required>
+            <select id="email-select" aria-label="이메일 도메인 선택">
+              <option value="">직접 입력</option>
+              <option>naver.com</option>
+              <option>gmail.com</option>
+              <option>daum.net</option>
+              <option>hanmail.net</option>
+              <option>kakao.com</option>
+              <option>nate.com</option>
+            </select>
+          </div>
+          <input type="hidden" name="담당자 이메일">
+        </div>
         <label class="field">
           <span class="label">담당자 전화번호</span>
           <input type="tel" name="담당자 전화번호" autocomplete="tel" required>
