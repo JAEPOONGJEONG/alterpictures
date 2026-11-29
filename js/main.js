@@ -158,8 +158,34 @@
   var msg = form.querySelector(".form-msg");
   var btn = form.querySelector(".btn");
   function say(text, ok) { msg.textContent = text; msg.classList.toggle("ok", !!ok); }
+  /* 이메일: 아이디 @ 도메인(고르거나 직접 입력) */
+  var emId = document.getElementById("email-id");
+  var emDomain = document.getElementById("email-domain");
+  var emSelect = document.getElementById("email-select");
+  function clean(el) { var v = el.value.replace(/\s+/g, ""); if (v !== el.value) el.value = v; }
+  emId.addEventListener("input", function () {
+    clean(emId);
+    var at = emId.value.indexOf("@"); // 주소를 통째로 적거나 붙여 넣으면 나눠 담습니다
+    if (at < 0) return;
+    var rest = emId.value.slice(at + 1).toLowerCase();
+    emId.value = emId.value.slice(0, at);
+    if (rest) {
+      var known = [].some.call(emSelect.options, function (o) { return o.value === rest; });
+      emSelect.value = known ? rest : "";
+      emDomain.value = rest; emDomain.readOnly = known;
+    } else if (!emDomain.readOnly) emDomain.focus();
+  });
+  emDomain.addEventListener("input", function () { clean(emDomain); emDomain.value = emDomain.value.replace(/^@+/, "").toLowerCase(); });
+  emSelect.addEventListener("change", function () {
+    emDomain.value = emSelect.value; emDomain.readOnly = !!emSelect.value;
+    emDomain.classList.remove("is-invalid");
+    if (!emSelect.value) emDomain.focus();
+  });
+  form.addEventListener("reset", function () { emDomain.readOnly = false; });
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    form.elements["담당자 이메일"].value = emId.value.trim() + "@" + emDomain.value.trim();
     var bad = null;
     form.querySelectorAll("[required]").forEach(function (f) {
       var invalid = f.type === "checkbox" ? !f.checked : !f.value.trim() || !f.checkValidity();
@@ -167,7 +193,7 @@
       if (invalid && !bad) bad = f;
     });
     if (bad) {
-      say(bad.type === "checkbox" ? "개인정보 수집 및 이용에 동의해 주세요." : "필수 항목을 확인해 주세요.");
+      say(bad.type === "checkbox" ? "개인정보 수집 및 이용에 동의해 주세요." : (bad === emId || bad === emDomain) ? "이메일 주소를 확인해 주세요." : "필수 항목을 확인해 주세요.");
       bad.focus();
       return;
     }
