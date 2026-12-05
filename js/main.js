@@ -114,22 +114,22 @@
     if (e.target.closest("a")) { menu.classList.remove("is-open"); toggle.setAttribute("aria-expanded", false); }
   });
 
-  /* 현재 위치 메뉴 표시 + 맨 위로 버튼 */
+  /* 예전 주소(…/#software)로 오면 Software 페이지로 보냅니다 */
+  if (location.hash === "#software" && !document.getElementById("software")) location.replace("software/");
+
+  /* 현재 위치 메뉴 표시 + 맨 위로 버튼 (첫 화면에서만 위치 표시) */
   var toTop = document.querySelector(".to-top");
   var linkPortfolio = menu.querySelector('a[href="#portfolio"]');
   var linkContact = menu.querySelector('a[href="#contact"]');
-  var linkSoftware = menu.querySelector('a[href="#software"]');
-  var software = document.getElementById("software");
   var contact = document.getElementById("contact");
   var portfolio = document.getElementById("portfolio");
   function onScroll() {
     var y = window.scrollY;
     toTop.classList.toggle("is-on", y > 400);
+    if (!contact || !portfolio || !linkContact || !linkPortfolio) return;
     var inContact = contact.getBoundingClientRect().top < window.innerHeight / 2;
-    var inSoftware = !inContact && software.getBoundingClientRect().top < window.innerHeight / 2;
-    var inPortfolio = !inContact && !inSoftware && portfolio.getBoundingClientRect().top < window.innerHeight / 2;
+    var inPortfolio = !inContact && portfolio.getBoundingClientRect().top < window.innerHeight / 2;
     linkContact.classList.toggle("is-current", inContact);
-    linkSoftware.classList.toggle("is-current", inSoftware);
     linkPortfolio.classList.toggle("is-current", inPortfolio);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -138,24 +138,26 @@
 
   /* 영상 크게 보기 */
   var lb = document.getElementById("lightbox");
-  var lbFrame = lb.querySelector(".lb-frame");
-  function closeLb() { lb.hidden = true; lbFrame.innerHTML = ""; document.body.style.overflow = ""; }
-  document.querySelectorAll("[data-video]").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      var p = a.dataset.video.split(":");
-      var src = p[0] === "vimeo"
-        ? "https://player.vimeo.com/video/" + p[1] + "?autoplay=1"
-        : "https://www.youtube-nocookie.com/embed/" + p[1] + "?autoplay=1&rel=0";
-      e.preventDefault();
-      var f = document.createElement("iframe");
-      f.src = src; f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true;
-      f.title = a.querySelector(".cap").textContent;
-      lbFrame.appendChild(f);
-      lb.hidden = false; document.body.style.overflow = "hidden";
+  if (lb) {
+    var lbFrame = lb.querySelector(".lb-frame");
+    function closeLb() { lb.hidden = true; lbFrame.innerHTML = ""; document.body.style.overflow = ""; }
+    document.querySelectorAll("[data-video]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var p = a.dataset.video.split(":");
+        var src = p[0] === "vimeo"
+          ? "https://player.vimeo.com/video/" + p[1] + "?autoplay=1"
+          : "https://www.youtube-nocookie.com/embed/" + p[1] + "?autoplay=1&rel=0";
+        e.preventDefault();
+        var f = document.createElement("iframe");
+        f.src = src; f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true;
+        f.title = a.querySelector(".cap").textContent;
+        lbFrame.appendChild(f);
+        lb.hidden = false; document.body.style.overflow = "hidden";
+      });
     });
-  });
-  lb.addEventListener("click", function (e) { if (e.target === lb || e.target.closest(".lb-close")) closeLb(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+    lb.addEventListener("click", function (e) { if (e.target === lb || e.target.closest(".lb-close")) closeLb(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+  }
 
   /* 견적 문의 · 라이선스 요청 양식 (같은 방식: Web3Forms에 JSON 전송) */
   function setupForm(form) {
