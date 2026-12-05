@@ -118,14 +118,18 @@
   var toTop = document.querySelector(".to-top");
   var linkPortfolio = menu.querySelector('a[href="#portfolio"]');
   var linkContact = menu.querySelector('a[href="#contact"]');
+  var linkSoftware = menu.querySelector('a[href="#software"]');
+  var software = document.getElementById("software");
   var contact = document.getElementById("contact");
   var portfolio = document.getElementById("portfolio");
   function onScroll() {
     var y = window.scrollY;
     toTop.classList.toggle("is-on", y > 400);
     var inContact = contact.getBoundingClientRect().top < window.innerHeight / 2;
-    var inPortfolio = !inContact && portfolio.getBoundingClientRect().top < window.innerHeight / 2;
+    var inSoftware = !inContact && software.getBoundingClientRect().top < window.innerHeight / 2;
+    var inPortfolio = !inContact && !inSoftware && portfolio.getBoundingClientRect().top < window.innerHeight / 2;
     linkContact.classList.toggle("is-current", inContact);
+    linkSoftware.classList.toggle("is-current", inSoftware);
     linkPortfolio.classList.toggle("is-current", inPortfolio);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -153,75 +157,84 @@
   lb.addEventListener("click", function (e) { if (e.target === lb || e.target.closest(".lb-close")) closeLb(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) closeLb(); });
 
-  /* 견적 문의 */
-  var form = document.getElementById("inquiry");
-  var msg = form.querySelector(".form-msg");
-  var btn = form.querySelector(".btn");
-  function say(text, ok) { msg.textContent = text; msg.classList.toggle("ok", !!ok); }
-  /* 이메일: 아이디 @ 도메인(고르거나 직접 입력) */
-  var emId = document.getElementById("email-id");
-  var emDomain = document.getElementById("email-domain");
-  var emSelect = document.getElementById("email-select");
-  function clean(el) { var v = el.value.replace(/\s+/g, ""); if (v !== el.value) el.value = v; }
-  emId.addEventListener("input", function () {
-    clean(emId);
-    var at = emId.value.indexOf("@"); // 주소를 통째로 적거나 붙여 넣으면 나눠 담습니다
-    if (at < 0) return;
-    var rest = emId.value.slice(at + 1).toLowerCase();
-    emId.value = emId.value.slice(0, at);
-    if (rest) {
-      var known = [].some.call(emSelect.options, function (o) { return o.value === rest; });
-      emSelect.value = known ? rest : "";
-      emDomain.value = rest; emDomain.readOnly = known;
-    } else if (!emDomain.readOnly) emDomain.focus();
-  });
-  emDomain.addEventListener("input", function () { clean(emDomain); emDomain.value = emDomain.value.replace(/^@+/, "").toLowerCase(); });
-  emSelect.addEventListener("change", function () {
-    emDomain.value = emSelect.value; emDomain.readOnly = !!emSelect.value;
-    emDomain.classList.remove("is-invalid");
-    if (!emSelect.value) emDomain.focus();
-  });
-  form.addEventListener("reset", function () { emDomain.readOnly = false; });
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    form.elements["담당자 이메일"].value = emId.value.trim() + "@" + emDomain.value.trim();
-    var bad = null;
-    form.querySelectorAll("[required]").forEach(function (f) {
-      var invalid = f.type === "checkbox" ? !f.checked : !f.value.trim() || !f.checkValidity();
-      f.classList.toggle("is-invalid", invalid && f.type !== "checkbox");
-      if (invalid && !bad) bad = f;
+  /* 견적 문의 · 라이선스 요청 양식 (같은 방식: Web3Forms에 JSON 전송) */
+  function setupForm(form) {
+    if (!form) return;
+    var msg = form.querySelector(".form-msg");
+    var btn = form.querySelector(".btn");
+    var emailField = form.dataset.emailField;
+    function say(text, ok) { msg.textContent = text; msg.classList.toggle("ok", !!ok); }
+    function subject(data) {
+      var pre = form.dataset.subjectPrefixField;
+      return form.dataset.subject + (pre ? data.get(pre) + " / " : "") + data.get(form.dataset.subjectField);
+    }
+    /* 이메일: 아이디 @ 도메인(고르거나 직접 입력) */
+    var emId = form.querySelector(".em-id");
+    var emDomain = form.querySelector(".em-domain");
+    var emSelect = form.querySelector(".em-select");
+    function clean(el) { var v = el.value.replace(/\s+/g, ""); if (v !== el.value) el.value = v; }
+    emId.addEventListener("input", function () {
+      clean(emId);
+      var at = emId.value.indexOf("@"); // 주소를 통째로 적거나 붙여 넣으면 나눠 담습니다
+      if (at < 0) return;
+      var rest = emId.value.slice(at + 1).toLowerCase();
+      emId.value = emId.value.slice(0, at);
+      if (rest) {
+        var known = [].some.call(emSelect.options, function (o) { return o.value === rest; });
+        emSelect.value = known ? rest : "";
+        emDomain.value = rest; emDomain.readOnly = known;
+      } else if (!emDomain.readOnly) emDomain.focus();
     });
-    if (bad) {
-      say(bad.type === "checkbox" ? "개인정보 수집 및 이용에 동의해 주세요." : (bad === emId || bad === emDomain) ? "이메일 주소를 확인해 주세요." : "필수 항목을 확인해 주세요.");
-      bad.focus();
-      return;
-    }
-    if (form.elements._gotcha.value) return; // 자동 입력 프로그램 차단
-    var data = new FormData(form);
-    data.delete("_gotcha");
+    emDomain.addEventListener("input", function () { clean(emDomain); emDomain.value = emDomain.value.replace(/^@+/, "").toLowerCase(); });
+    emSelect.addEventListener("change", function () {
+      emDomain.value = emSelect.value; emDomain.readOnly = !!emSelect.value;
+      emDomain.classList.remove("is-invalid");
+      if (!emSelect.value) emDomain.focus();
+    });
+    form.addEventListener("reset", function () { emDomain.readOnly = false; });
 
-    if (!FORM_ENDPOINT) {
-      var lines = [];
-      data.forEach(function (v, k) { lines.push("[" + k + "] " + v); });
-      location.href = "mailto:" + CONTACT_EMAIL +
-        "?subject=" + encodeURIComponent("[견적 문의] " + data.get("프로젝트 분야") + " / " + data.get("담당자 성함")) +
-        "&body=" + encodeURIComponent(lines.join("\n"));
-      say("메일 프로그램이 열리면 보내기를 눌러 주세요. 열리지 않으면 " + CONTACT_EMAIL + " 로 직접 보내 주세요.", true);
-      return;
-    }
-    data.append("access_key", FORM_KEY);
-    data.append("subject", "[견적 문의] " + data.get("프로젝트 분야") + " / " + data.get("담당자 성함"));
-    data.append("from_name", "AlterPictures 홈페이지");
-    data.append("replyto", data.get("담당자 이메일")); // 답장을 누르면 문의한 분께 가도록
-    btn.disabled = true; say("보내는 중입니다…", true);
-    // 한글 항목 이름이 깨지지 않도록 JSON으로 보냅니다
-    var payload = {};
-    data.forEach(function (v, k) { if (String(v).trim()) payload[k] = v; });
-    fetch(FORM_ENDPOINT, { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "application/json", Accept: "application/json" } })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(r.status); }); })
-      .then(function () { form.reset(); say("문의가 접수되었습니다. 빠르게 연락드리겠습니다.", true); })
-      .catch(function () { say("전송에 실패했습니다. " + CONTACT_EMAIL + " 로 직접 보내 주세요."); })
-      .then(function () { btn.disabled = false; });
-  });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      form.elements[emailField].value = emId.value.trim() + "@" + emDomain.value.trim();
+      var bad = null;
+      form.querySelectorAll("[required]").forEach(function (f) {
+        var invalid = f.type === "checkbox" ? !f.checked : !f.value.trim() || !f.checkValidity();
+        f.classList.toggle("is-invalid", invalid && f.type !== "checkbox");
+        if (invalid && !bad) bad = f;
+      });
+      if (bad) {
+        say(bad.type === "checkbox" ? "개인정보 수집 및 이용에 동의해 주세요." : (bad === emId || bad === emDomain) ? "이메일 주소를 확인해 주세요." : "필수 항목을 확인해 주세요.");
+        bad.focus();
+        return;
+      }
+      if (form.elements._gotcha.value) return; // 자동 입력 프로그램 차단
+      var data = new FormData(form);
+      data.delete("_gotcha");
+
+      if (!FORM_ENDPOINT) {
+        var lines = [];
+        data.forEach(function (v, k) { lines.push("[" + k + "] " + v); });
+        location.href = "mailto:" + CONTACT_EMAIL +
+          "?subject=" + encodeURIComponent(subject(data)) +
+          "&body=" + encodeURIComponent(lines.join("\n"));
+        say("메일 프로그램이 열리면 보내기를 눌러 주세요. 열리지 않으면 " + CONTACT_EMAIL + " 로 직접 보내 주세요.", true);
+        return;
+      }
+      data.append("access_key", FORM_KEY);
+      data.append("subject", subject(data));
+      data.append("from_name", "AlterPictures 홈페이지");
+      data.append("replyto", data.get(emailField)); // 답장을 누르면 보낸 분께 가도록
+      btn.disabled = true; say("보내는 중입니다…", true);
+      // 한글 항목 이름이 깨지지 않도록 JSON으로 보냅니다
+      var payload = {};
+      data.forEach(function (v, k) { if (String(v).trim()) payload[k] = v; });
+      fetch(FORM_ENDPOINT, { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "application/json", Accept: "application/json" } })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(r.status); }); })
+        .then(function () { form.reset(); say(form.dataset.done, true); })
+        .catch(function () { say("전송에 실패했습니다. " + CONTACT_EMAIL + " 로 직접 보내 주세요."); })
+        .then(function () { btn.disabled = false; });
+    });
+  }
+  setupForm(document.getElementById("inquiry"));
+  setupForm(document.getElementById("license-form"));
 })();
