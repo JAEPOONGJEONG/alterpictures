@@ -152,6 +152,8 @@ section[id] { scroll-margin-top: 70px; }
 .software { padding-bottom: 80px; }
 .app-card dd { font-size: 13px; }
 .app-card .form-name { margin-bottom: 40px; }
+.app-beta { display: block; margin-top: 10px; padding-left: 10px; border-left: 2px solid #121212; color: #555; }
+.app-beta a { text-decoration: underline; }
 .app-dl { margin: 6px 0 24px; }
 .btn-dl { display: inline-block; text-align: center; }
 .app-note { font-family: "Noto Sans KR", sans-serif; }
