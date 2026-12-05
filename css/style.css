@@ -147,13 +147,27 @@ section[id] { scroll-margin-top: 70px; }
 .btn:hover { background: #333; }
 .btn[disabled] { opacity: .5; cursor: default; }
 
+/* 첫 화면 Software 소개 배너 */
+.sw-banner { padding: 40px 0 0; }
+.sw-box { display: flex; align-items: center; gap: 20px; padding: 20px 24px; background: rgba(255,255,255,.85); border: 1px solid #e3e3e3; transition: border-color .15s; }
+.sw-box:hover { border-color: #888; }
+.sw-box img { flex: none; width: 64px; height: 64px; }
+.sw-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-family: "Open Sans", "Noto Sans KR", sans-serif; }
+.sw-label { font-size: 11px; letter-spacing: 1.5px; color: #808080; }
+.sw-name { font-size: 16px; color: #000; }
+.sw-desc { font-size: 13px; color: #555; }
+.sw-btn { flex: none; display: inline-block; text-align: center; }
+.sw-box:hover .sw-btn { background: #333; }
+
 /* SOFTWARE (별도 페이지) */
 .head-page { padding-top: 140px; }
 .software { padding-bottom: 80px; }
 .app-card dd { font-size: 13px; }
-.app-card .form-name { margin-bottom: 40px; }
-.app-title { display: flex; align-items: center; gap: 16px; }
-.app-title img { flex: none; width: 88px; height: 88px; }
+.app-card { padding-top: 0; }
+.app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; }
+.app-head img { flex: none; width: 64px; height: 64px; }
+.app-name { font-size: 15px; font-weight: 700; line-height: 1.4; color: #000; }
+.app-ver { margin-top: 2px; font-size: 13px; color: #808080; }
 .app-beta { display: block; margin-top: 10px; padding-left: 10px; border-left: 2px solid #121212; color: #555; }
 .app-beta a { text-decoration: underline; }
 .app-dl { margin: 6px 0 24px; }
@@ -219,8 +233,15 @@ section[id] { scroll-margin-top: 70px; }
   .pair-grid { grid-template-columns: 1fr; gap: 14px; }
   .about { min-height: 360px; padding: 60px 0; }
   .contact-grid { grid-template-columns: 1fr; }
-  .form-name, .app-card .form-name { margin-bottom: 24px; }
-  .app-title img { width: 72px; height: 72px; }
+  .form-name { margin-bottom: 24px; }
+  .app-head { margin-bottom: 24px; }
+  .sw-banner { padding-top: 24px; }
+  .sw-box { flex-wrap: wrap; gap: 14px; padding: 16px; }
+  .sw-box img { width: 52px; height: 52px; }
+  .sw-text { flex: 1 1 0; }
+  .sw-name { font-size: 15px; }
+  .sw-btn { flex: 1 1 100%; }
+  .app-head img { width: 56px; height: 56px; }
   .software { padding-bottom: 40px; }
   .head-page { padding-top: 70px; }
   .btn-dl { display: block; }
