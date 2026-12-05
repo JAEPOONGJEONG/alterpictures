@@ -152,6 +152,8 @@ section[id] { scroll-margin-top: 70px; }
 .software { padding-bottom: 80px; }
 .app-card dd { font-size: 13px; }
 .app-card .form-name { margin-bottom: 40px; }
+.app-title { display: flex; align-items: center; gap: 16px; }
+.app-title img { flex: none; width: 88px; height: 88px; }
 .app-beta { display: block; margin-top: 10px; padding-left: 10px; border-left: 2px solid #121212; color: #555; }
 .app-beta a { text-decoration: underline; }
 .app-dl { margin: 6px 0 24px; }
@@ -218,6 +220,7 @@ section[id] { scroll-margin-top: 70px; }
   .about { min-height: 360px; padding: 60px 0; }
   .contact-grid { grid-template-columns: 1fr; }
   .form-name, .app-card .form-name { margin-bottom: 24px; }
+  .app-title img { width: 72px; height: 72px; }
   .software { padding-bottom: 40px; }
   .head-page { padding-top: 70px; }
   .btn-dl { display: block; }
