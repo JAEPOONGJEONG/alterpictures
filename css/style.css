@@ -147,7 +147,8 @@ section[id] { scroll-margin-top: 70px; }
 .btn:hover { background: #333; }
 .btn[disabled] { opacity: .5; cursor: default; }
 
-/* SOFTWARE */
+/* SOFTWARE (별도 페이지) */
+.head-page { padding-top: 140px; }
 .software { padding-bottom: 80px; }
 .app-card dd { font-size: 13px; }
 .app-card .form-name { margin-bottom: 40px; }
@@ -216,6 +217,7 @@ section[id] { scroll-margin-top: 70px; }
   .contact-grid { grid-template-columns: 1fr; }
   .form-name, .app-card .form-name { margin-bottom: 24px; }
   .software { padding-bottom: 40px; }
+  .head-page { padding-top: 70px; }
   .btn-dl { display: block; }
   .contact-info dd { margin-bottom: 18px; }
   .form input[type=text], .form input[type=email], .form input[type=tel], .form select, .form textarea { font-size: 16px; }
