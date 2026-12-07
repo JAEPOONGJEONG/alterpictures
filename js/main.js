@@ -8,6 +8,22 @@
   var FORM_KEY = "0c53d610-6f25-4c3b-b085-41646b07fa04"; // Web3Forms 공개 열쇠 (계정: alterpictures@naver.com)
   var CONTACT_EMAIL = "alterpictures@naver.com";
 
+  /* 화면 글자: 언어 전환(i18n.js)이 있으면 고른 언어로, 없으면 한국어로 */
+  var KO_MSG = {
+    "form.msg_agree": "개인정보 수집 및 이용에 동의해 주세요.",
+    "form.msg_email": "이메일 주소를 확인해 주세요.",
+    "form.msg_required": "필수 항목을 확인해 주세요.",
+    "form.msg_mailto": "메일 프로그램이 열리면 보내기를 눌러 주세요. 열리지 않으면 {email}으로 직접 보내 주세요.",
+    "form.msg_sending": "보내는 중입니다…",
+    "form.msg_fail": "전송에 실패했습니다. {email}으로 직접 보내 주세요."
+  };
+  function T(key, vars, fallback) {
+    if (window.APi18n) return window.APi18n.t(key, vars);
+    var v = KO_MSG[key] || fallback || "";
+    if (vars) Object.keys(vars).forEach(function (k) { v = v.split("{" + k + "}").join(vars[k]); });
+    return v;
+  }
+
   /* 슬라이드 */
   document.querySelectorAll(".carousel").forEach(function (el) {
     var slides = [].slice.call(el.querySelectorAll(".slide"));
@@ -19,7 +35,7 @@
     var dots = slides.map(function (_, n) {
       var li = document.createElement("li");
       li.setAttribute("role", "button");
-      li.setAttribute("aria-label", (n + 1) + "번째 보기");
+      li.setAttribute("aria-label", T("common.dot_n", { n: n + 1 }, (n + 1) + "번째 보기"));
       li.addEventListener("click", function () { go(n); restart(); });
       dotsBox.appendChild(li);
       return li;
@@ -205,7 +221,7 @@
         if (invalid && !bad) bad = f;
       });
       if (bad) {
-        say(bad.type === "checkbox" ? "개인정보 수집 및 이용에 동의해 주세요." : (bad === emId || bad === emDomain) ? "이메일 주소를 확인해 주세요." : "필수 항목을 확인해 주세요.");
+        say(bad.type === "checkbox" ? T("form.msg_agree") : (bad === emId || bad === emDomain) ? T("form.msg_email") : T("form.msg_required"));
         bad.focus();
         return;
       }
@@ -219,21 +235,21 @@
         location.href = "mailto:" + CONTACT_EMAIL +
           "?subject=" + encodeURIComponent(subject(data)) +
           "&body=" + encodeURIComponent(lines.join("\n"));
-        say("메일 프로그램이 열리면 보내기를 눌러 주세요. 열리지 않으면 " + CONTACT_EMAIL + " 로 직접 보내 주세요.", true);
+        say(T("form.msg_mailto", { email: CONTACT_EMAIL }), true);
         return;
       }
       data.append("access_key", FORM_KEY);
       data.append("subject", subject(data));
       data.append("from_name", "AlterPictures 홈페이지");
       data.append("replyto", data.get(emailField)); // 답장을 누르면 보낸 분께 가도록
-      btn.disabled = true; say("보내는 중입니다…", true);
+      btn.disabled = true; say(T("form.msg_sending"), true);
       // 한글 항목 이름이 깨지지 않도록 JSON으로 보냅니다
       var payload = {};
       data.forEach(function (v, k) { if (String(v).trim()) payload[k] = v; });
       fetch(FORM_ENDPOINT, { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "application/json", Accept: "application/json" } })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(r.status); }); })
         .then(function () { form.reset(); say(form.dataset.done, true); })
-        .catch(function () { say("전송에 실패했습니다. " + CONTACT_EMAIL + " 로 직접 보내 주세요."); })
+        .catch(function () { say(T("form.msg_fail", { email: CONTACT_EMAIL })); })
         .then(function () { btn.disabled = false; });
     });
   }

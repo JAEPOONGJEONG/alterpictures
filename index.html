@@ -4,23 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alter Pictures</title>
-<meta name="description" content="얼터픽쳐스(Alter Pictures) - DIT, 편집, 스토리보드, 프로덕션, DI 색보정, CG/VFX, 기업홍보 영상, 상영실 대관">
+<meta name="description" content="얼터픽쳐스(Alter Pictures) - DIT, 편집, 스토리보드·웹툰, 프로덕션, DI 색보정, CG/VFX, 기업 홍보 영상, 상영실 대관" data-i18n-attr="content:index.meta_desc">
 <meta property="og:title" content="Alter Pictures">
-<meta property="og:description" content="Alterpictures는 플랫폼에 구애받지 않는 아이디어와 노하우를 도출합니다.">
+<meta property="og:description" content="촬영 현장의 데이터 관리부터 편집, DI 색보정, CG/VFX, DCP 제작까지 함께하는 영상 제작·후반작업 스튜디오, 얼터픽쳐스입니다.">
 <meta property="og:url" content="https://alterpictures.co.kr/">
 <meta property="og:image" content="https://alterpictures.co.kr/assets/img/hero-01.jpg">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Open+Sans:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=261207t">
+<link rel="stylesheet" href="css/style.css?v=261208i">
+<script>try{var l=(location.search.match(/[?&]lang=(en|ja|zh)\b/)||[])[1]||localStorage.getItem("ap-lang");if(l&&l!=="ko"){document.documentElement.className+=" i18n-wait";setTimeout(function(){document.documentElement.classList.remove("i18n-wait")},1500)}}catch(e){}</script>
 </head>
 <body>
 
 <header class="nav" id="nav">
   <div class="container nav-inner">
-    <a class="brand" href="#top" aria-label="Alter Pictures 첫 화면"><img src="assets/img/logo-black.png" alt="Alter Pictures"></a>
-    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu">
+    <a class="brand" href="#top" aria-label="Alter Pictures 첫 화면" data-i18n-attr="aria-label:common.nav_home_aria"><img src="assets/img/logo-black.png" alt="Alter Pictures"></a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu" data-i18n-attr="aria-label:common.nav_menu_open">
       <span></span><span></span><span></span>
     </button>
     <ul class="menu" id="menu">
@@ -38,6 +39,15 @@
       </li>
       <li><a href="software/">Software</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li class="lang">
+        <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false"><svg class="globe" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5M12 2.5C9.4 5.1 8.1 8.3 8.1 12s1.3 6.9 3.9 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span data-i18n="common.lang_button">언어</span> <i class="caret" aria-hidden="true"></i></button>
+        <ul class="lang-list">
+          <li><button type="button" data-lang="ko" lang="ko">한국어</button></li>
+          <li><button type="button" data-lang="en" lang="en">English</button></li>
+          <li><button type="button" data-lang="ja" lang="ja">日本語</button></li>
+          <li><button type="button" data-lang="zh" lang="zh-Hans">中文</button></li>
+        </ul>
+      </li>
     </ul>
   </div>
 </header>
@@ -45,7 +55,7 @@
 <main id="top">
 
   <!-- 첫 화면 슬라이드 -->
-  <section class="carousel hero" data-interval="3500" aria-label="대표 이미지">
+  <section class="carousel hero" data-interval="3500" aria-label="대표 이미지" data-i18n-attr="aria-label:index.hero_aria">
     <div class="slides">
       <div class="slide is-active"><img src="assets/img/hero-01.webp?v=261208b" alt="" width="1920" height="913"></div>
       <div class="slide"><img src="assets/img/hero-03.webp" alt="" width="1920" height="913" loading="lazy"></div>
@@ -53,22 +63,22 @@
       <div class="slide"><img src="assets/img/hero-05.webp" alt="" width="1920" height="913" loading="lazy"></div>
       <div class="slide"><img src="assets/img/hero-02.webp" alt="" width="1920" height="913" loading="lazy"></div>
     </div>
-    <button class="arrow prev" type="button" aria-label="이전"></button>
-    <button class="arrow next" type="button" aria-label="다음"></button>
+    <button class="arrow prev" type="button" aria-label="이전" data-i18n-attr="aria-label:common.prev"></button>
+    <button class="arrow next" type="button" aria-label="다음" data-i18n-attr="aria-label:common.next"></button>
     <ol class="dots"></ol>
   </section>
 
   <!-- SOFTWARE 소개 배너 -->
-  <section class="sw-banner" aria-label="Software 소개">
+  <section class="sw-banner" aria-label="Software 소개" data-i18n-attr="aria-label:index.sw_aria">
     <div class="container">
       <a class="sw-box" href="software/">
         <img src="assets/img/app-metadata-extractor.png" alt="" width="64" height="64">
         <span class="sw-text">
-          <span class="sw-label">SOFTWARE · 무료 베타</span>
+          <span class="sw-label" data-i18n="index.sw_label">SOFTWARE · 무료 베타</span>
           <strong class="sw-name">AlterPictures Metadata Extractor 2.8</strong>
-          <span class="sw-desc">촬영 원본을 읽어 편집실·후반 전달용 리포트를 생성하는 앱</span>
+          <span class="sw-desc" data-i18n="index.sw_desc">촬영 원본 클립을 읽어 편집실·후반 전달용 리포트를 만드는 macOS 앱</span>
         </span>
-        <span class="btn sw-btn">자세히 보기</span>
+        <span class="btn sw-btn" data-i18n="index.sw_btn">자세히 보기</span>
       </a>
     </div>
   </section>
@@ -77,7 +87,7 @@
   <section class="head head-main" id="portfolio">
     <div class="container">
       <h2 class="title-xl">P O R T F O L I O</h2>
-      <p class="title-sub">사업분야</p>
+      <p class="title-sub" data-i18n="index.portfolio_sub">사업분야</p>
     </div>
   </section>
   <div class="divider"><div class="container"><hr></div></div>
@@ -86,22 +96,22 @@
   <section class="head" id="dit">
     <div class="container">
       <h3 class="title">DIT <br>Digital Imaging Technician</h3>
-      <p class="lead">전문적인 지식과 경험으로 촬영 데이터 관리.&nbsp; 전문 데이터매니져가 관리합니다. <br>더불어 사운드 제너레이터를 관리, 싱크를 맞춰 컨버팅 해 후반의 작업을 편리하게 돕습니다.</p>
+      <p class="lead" data-i18n="index.dit_lead">전문 데이터 매니저가 풍부한 현장 경험으로 촬영 데이터를 안전하게 백업·관리합니다. <br>또한 타임코드 제너레이터를 관리하고 동시녹음 사운드와 싱크를 맞춰 편집용으로 컨버팅해, 후반작업이 수월하도록 돕습니다.</p>
     </div>
   </section>
-  <section class="carousel showcase" data-interval="3500" aria-label="DIT 작품">
+  <section class="carousel showcase" data-interval="3500" aria-label="DIT 작품" data-i18n-attr="aria-label:index.dit_aria">
     <div class="container">
       <div class="slides">
-        <div class="slide is-active"><img src="assets/img/dit-00.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy"></div>
-        <div class="slide"><img src="assets/img/dit-01.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy"></div>
-        <div class="slide"><img src="assets/img/dit-02.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy"></div>
-        <div class="slide"><img src="assets/img/dit-03.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy"></div>
-        <div class="slide"><img src="assets/img/dit-04.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy"></div>
-        <div class="slide"><img src="assets/img/dit-05.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy"></div>
-        <div class="slide"><img src="assets/img/dit-06.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy"></div>
+        <div class="slide is-active"><img src="assets/img/dit-00.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.dit_alt"></div>
+        <div class="slide"><img src="assets/img/dit-01.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.dit_alt"></div>
+        <div class="slide"><img src="assets/img/dit-02.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.dit_alt"></div>
+        <div class="slide"><img src="assets/img/dit-03.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.dit_alt"></div>
+        <div class="slide"><img src="assets/img/dit-04.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.dit_alt"></div>
+        <div class="slide"><img src="assets/img/dit-05.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.dit_alt"></div>
+        <div class="slide"><img src="assets/img/dit-06.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.dit_alt"></div>
       </div>
-      <button class="arrow prev" type="button" aria-label="이전"></button>
-      <button class="arrow next" type="button" aria-label="다음"></button>
+      <button class="arrow prev" type="button" aria-label="이전" data-i18n-attr="aria-label:common.prev"></button>
+      <button class="arrow next" type="button" aria-label="다음" data-i18n-attr="aria-label:common.next"></button>
       <ol class="dots"></ol>
     </div>
   </section>
@@ -110,22 +120,22 @@
   <!-- EDIT -->
   <section class="head head-text" id="edit">
     <div class="container">
-      <h3 class="title">편집 EDIT</h3>
-      <p class="lead">오랜경험을 바탕으로 촬영본에 호흡을 불어 넣어주는 편집을 합니다.</p>
+      <h3 class="title" data-i18n="index.edit_title">편집 EDIT</h3>
+      <p class="lead" data-i18n="index.edit_lead">오랜 경험을 바탕으로 촬영본에 작품의 호흡과 리듬을 불어넣는 편집을 합니다.</p>
     </div>
   </section>
-  <section class="carousel showcase" data-interval="3500" aria-label="편집 작품">
+  <section class="carousel showcase" data-interval="3500" aria-label="편집 작품" data-i18n-attr="aria-label:index.edit_aria">
     <div class="container">
       <div class="slides">
-        <div class="slide is-active"><img src="assets/img/edit-01.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy"></div>
-        <div class="slide"><img src="assets/img/edit-02.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy"></div>
-        <div class="slide"><img src="assets/img/edit-03.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy"></div>
-        <div class="slide"><img src="assets/img/edit-04.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy"></div>
-        <div class="slide"><img src="assets/img/edit-05.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy"></div>
-        <div class="slide"><img src="assets/img/edit-06.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy"></div>
+        <div class="slide is-active"><img src="assets/img/edit-01.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.edit_alt"></div>
+        <div class="slide"><img src="assets/img/edit-02.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.edit_alt"></div>
+        <div class="slide"><img src="assets/img/edit-03.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.edit_alt"></div>
+        <div class="slide"><img src="assets/img/edit-04.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.edit_alt"></div>
+        <div class="slide"><img src="assets/img/edit-05.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.edit_alt"></div>
+        <div class="slide"><img src="assets/img/edit-06.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.edit_alt"></div>
       </div>
-      <button class="arrow prev" type="button" aria-label="이전"></button>
-      <button class="arrow next" type="button" aria-label="다음"></button>
+      <button class="arrow prev" type="button" aria-label="이전" data-i18n-attr="aria-label:common.prev"></button>
+      <button class="arrow next" type="button" aria-label="다음" data-i18n-attr="aria-label:common.next"></button>
       <ol class="dots"></ol>
     </div>
   </section>
@@ -135,19 +145,19 @@
   <section class="head" id="storyboard">
     <div class="container">
       <h3 class="title">STORYBOARD (WEBTOON)</h3>
-      <p class="lead">애니메이션 기반 웹툰 제작. <br>영화 드라마 등 다양한 영상의 콘티 제작 작업을 합니다.</p>
+      <p class="lead" data-i18n="index.sb_lead">영화·드라마 등 다양한 영상의 콘티(스토리보드)를 제작합니다. <br>애니메이션 기반의 웹툰 제작도 함께합니다.</p>
     </div>
   </section>
-  <section class="carousel showcase" data-interval="3500" aria-label="스토리보드 작품">
+  <section class="carousel showcase" data-interval="3500" aria-label="스토리보드 작품" data-i18n-attr="aria-label:index.sb_aria">
     <div class="container">
       <div class="slides">
-        <div class="slide is-active"><img src="assets/img/storyboard-01.webp" alt="스토리보드 참여 작품" width="1920" height="757" loading="lazy"></div>
-        <div class="slide"><img src="assets/img/storyboard-02.webp" alt="스토리보드 참여 작품" width="1920" height="757" loading="lazy"></div>
-        <div class="slide"><img src="assets/img/storyboard-03.webp" alt="스토리보드 참여 작품" width="1920" height="757" loading="lazy"></div>
-        <div class="slide"><img src="assets/img/storyboard-04.webp" alt="스토리보드 참여 작품" width="1920" height="757" loading="lazy"></div>
+        <div class="slide is-active"><img src="assets/img/storyboard-01.webp" alt="스토리보드 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.sb_alt"></div>
+        <div class="slide"><img src="assets/img/storyboard-02.webp" alt="스토리보드 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.sb_alt"></div>
+        <div class="slide"><img src="assets/img/storyboard-03.webp" alt="스토리보드 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.sb_alt"></div>
+        <div class="slide"><img src="assets/img/storyboard-04.webp" alt="스토리보드 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.sb_alt"></div>
       </div>
-      <button class="arrow prev" type="button" aria-label="이전"></button>
-      <button class="arrow next" type="button" aria-label="다음"></button>
+      <button class="arrow prev" type="button" aria-label="이전" data-i18n-attr="aria-label:common.prev"></button>
+      <button class="arrow next" type="button" aria-label="다음" data-i18n-attr="aria-label:common.next"></button>
       <ol class="dots"></ol>
     </div>
   </section>
@@ -157,17 +167,17 @@
   <section class="head" id="production">
     <div class="container">
       <h3 class="title">PRODUCTION</h3>
-      <p class="lead">최고의 현장을 지향합니다. <br>스텝들이 편하게 촬영할 수 있는 환경 조성. <br>작품의 질을 돕는 프로덕션을 진행합니다.(현장 제작)</p>
+      <p class="lead" data-i18n="index.prod_lead">최고의 현장을 지향합니다. <br>스태프가 촬영에 집중할 수 있는 환경을 만들고, <br>작품의 완성도를 높이는 현장 제작(프로덕션)을 진행합니다.</p>
     </div>
   </section>
-  <section class="carousel showcase" data-interval="3500" aria-label="프로덕션 작품">
+  <section class="carousel showcase" data-interval="3500" aria-label="프로덕션 작품" data-i18n-attr="aria-label:index.prod_aria">
     <div class="container">
       <div class="slides">
-        <div class="slide is-active"><img src="assets/img/production-01.webp" alt="프로덕션 참여 작품" width="1920" height="757" loading="lazy"></div>
-        <div class="slide"><img src="assets/img/production-02.webp" alt="프로덕션 참여 작품" width="1920" height="757" loading="lazy"></div>
+        <div class="slide is-active"><img src="assets/img/production-01.webp" alt="프로덕션 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.prod_alt"></div>
+        <div class="slide"><img src="assets/img/production-02.webp" alt="프로덕션 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.prod_alt"></div>
       </div>
-      <button class="arrow prev" type="button" aria-label="이전"></button>
-      <button class="arrow next" type="button" aria-label="다음"></button>
+      <button class="arrow prev" type="button" aria-label="이전" data-i18n-attr="aria-label:common.prev"></button>
+      <button class="arrow next" type="button" aria-label="다음" data-i18n-attr="aria-label:common.next"></button>
       <ol class="dots"></ol>
     </div>
   </section>
@@ -182,7 +192,7 @@
   <section class="video-single">
     <div class="container">
       <div class="video-frame">
-        <iframe src="https://www.youtube-nocookie.com/embed/z4aiRht-3kY?rel=0" title="DI Color grading 영상" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        <iframe src="https://www.youtube-nocookie.com/embed/z4aiRht-3kY?rel=0" title="DI 컬러 그레이딩 영상" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen data-i18n-attr="title:index.di_iframe_title"></iframe>
       </div>
     </div>
   </section>
@@ -192,13 +202,13 @@
   <section class="head" id="vfx">
     <div class="container">
       <h3 class="title">CG / VFX</h3>
-      <p class="lead">VFX Supervisor가 직접 프리에서 포스트 프로덕션의 전 과정을 담당하여 최상의 퀄리티를 제공하며 <br>VFX Producer가 안정적인 작업 스케줄에 기반하여 최고의 결과물을 제공해 드립니다.</p>
+      <p class="lead" data-i18n="index.vfx_lead">VFX 슈퍼바이저가 프리프로덕션부터 포스트프로덕션까지 전 과정을 직접 맡아 완성도 높은 결과물을 만들고, <br>VFX 프로듀서가 안정적인 스케줄 관리로 일정에 맞춰 납품합니다.</p>
     </div>
   </section>
-  <section class="carousel showcase" aria-label="CG / VFX 작품">
+  <section class="carousel showcase" aria-label="CG / VFX 작품" data-i18n-attr="aria-label:index.vfx_aria">
     <div class="container">
       <div class="slides">
-        <div class="slide is-active"><img src="assets/img/vfx-01.webp" alt="CG / VFX 참여 작품" width="1920" height="757" loading="lazy"></div>
+        <div class="slide is-active"><img src="assets/img/vfx-01.webp" alt="CG / VFX 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.vfx_alt"></div>
       </div>
     </div>
   </section>
@@ -207,21 +217,21 @@
   <!-- 기업홍보 영상 -->
   <section class="head head-60" id="promo">
     <div class="container">
-      <h3 class="title">기업홍보 영상</h3>
-      <p class="lead">기업 홍보를 위한 영상을 기획·제작하여 제공해 드립니다.</p>
+      <h3 class="title" data-i18n="index.promo_title">기업 홍보 영상</h3>
+      <p class="lead" data-i18n="index.promo_lead">기업 홍보 영상을 기획부터 제작까지 직접 맡아 진행합니다.</p>
     </div>
   </section>
   <section class="videos">
     <div class="container">
       <ul class="video-grid">
-        <li><a href="https://youtu.be/4vYU-fLFRQM" data-video="youtube:4vYU-fLFRQM"><span class="thumb" style="background-image:url(assets/img/thumb-746917486.jpg)"></span><span class="cap">2022년 인천 메타버스</span></a></li>
-        <li><a href="https://youtu.be/AEmg8NTDonY" data-video="youtube:AEmg8NTDonY"><span class="thumb" style="background-image:url(assets/img/thumb-746917845.jpg)"></span><span class="cap">2022년 OMG 워크샵</span></a></li>
+        <li><a href="https://youtu.be/4vYU-fLFRQM" data-video="youtube:4vYU-fLFRQM"><span class="thumb" style="background-image:url(assets/img/thumb-746917486.jpg)"></span><span class="cap" data-i18n="index.cap_1">2022년 인천 메타버스</span></a></li>
+        <li><a href="https://youtu.be/AEmg8NTDonY" data-video="youtube:AEmg8NTDonY"><span class="thumb" style="background-image:url(assets/img/thumb-746917845.jpg)"></span><span class="cap" data-i18n="index.cap_2">2022년 OMG 워크샵</span></a></li>
         <li><a href="https://youtu.be/YGyeEhNeDnw" data-video="youtube:YGyeEhNeDnw"><span class="thumb" style="background-image:url(assets/img/thumb-YGyeEhNeDnw.jpg)"></span><span class="cap">[PUMA] INCREDIBLE THUNDER</span></a></li>
         <li><a href="https://youtu.be/2D9do8EglFY" data-video="youtube:2D9do8EglFY"><span class="thumb" style="background-image:url(assets/img/thumb-2D9do8EglFY.jpg)"></span><span class="cap">[PUMA] INCREDIBLE THUNDER</span></a></li>
-        <li><a href="https://youtu.be/PQu7YSJPDdc" data-video="youtube:PQu7YSJPDdc"><span class="thumb" style="background-image:url(assets/img/thumb-PQu7YSJPDdc.jpg)"></span><span class="cap">[핸슨 포르투 소파] 나만의 휴식을 알기 시작한 나</span></a></li>
-        <li><a href="https://youtu.be/AJOjAuiZqyY" data-video="youtube:AJOjAuiZqyY"><span class="thumb" style="background-image:url(assets/img/thumb-AJOjAuiZqyY.jpg)"></span><span class="cap">[핸슨 포르투 소파] 포기할 수 없는 편안함</span></a></li>
-        <li><a href="https://youtu.be/ZgaEZTelkVM" data-video="youtube:ZgaEZTelkVM"><span class="thumb" style="background-image:url(assets/img/thumb-ZgaEZTelkVM.jpg)"></span><span class="cap">[CJ프레시웨이] 갓생 사는 직장인에겐 에이전트 프레시가 필요해</span></a></li>
-        <li><a href="https://youtu.be/9lsvdkGdHrg" data-video="youtube:9lsvdkGdHrg"><span class="thumb" style="background-image:url(assets/img/thumb-9lsvdkGdHrg.jpg)"></span><span class="cap">[CJ프레시웨이] 몸이 열 개라도 부족한 사장님에겐 에이전트 프레시가 필요해</span></a></li>
+        <li><a href="https://youtu.be/PQu7YSJPDdc" data-video="youtube:PQu7YSJPDdc"><span class="thumb" style="background-image:url(assets/img/thumb-PQu7YSJPDdc.jpg)"></span><span class="cap" data-i18n="index.cap_5">[핸슨 포르투 소파] 나만의 휴식을 알기 시작한 나</span></a></li>
+        <li><a href="https://youtu.be/AJOjAuiZqyY" data-video="youtube:AJOjAuiZqyY"><span class="thumb" style="background-image:url(assets/img/thumb-AJOjAuiZqyY.jpg)"></span><span class="cap" data-i18n="index.cap_6">[핸슨 포르투 소파] 포기할 수 없는 편안함</span></a></li>
+        <li><a href="https://youtu.be/ZgaEZTelkVM" data-video="youtube:ZgaEZTelkVM"><span class="thumb" style="background-image:url(assets/img/thumb-ZgaEZTelkVM.jpg)"></span><span class="cap" data-i18n="index.cap_7">[CJ프레시웨이] 갓생 사는 직장인에겐 에이전트 프레시가 필요해</span></a></li>
+        <li><a href="https://youtu.be/9lsvdkGdHrg" data-video="youtube:9lsvdkGdHrg"><span class="thumb" style="background-image:url(assets/img/thumb-9lsvdkGdHrg.jpg)"></span><span class="cap" data-i18n="index.cap_8">[CJ프레시웨이] 몸이 열 개라도 부족한 사장님에겐 에이전트 프레시가 필요해</span></a></li>
       </ul>
     </div>
   </section>
@@ -229,15 +239,15 @@
   <!-- 상영실 대관 -->
   <section class="head head-60" id="screening">
     <div class="container">
-      <h3 class="title">상영실 대관</h3>
-      <p class="lead">BARCO사의 영화관 영사기가 설치된 얼터픽쳐스 상영실에서는 <br>영화·영상물 색보정(D.I 작업) 및 D.C.P 제작 서비스를 제공해 드립니다.</p>
+      <h3 class="title" data-i18n="index.screening_title">상영실 대관</h3>
+      <p class="lead" data-i18n="index.screening_lead">BARCO 시네마 영사기를 갖춘 얼터픽쳐스 상영실을 대관해 드리며, <br>영화·영상물의 DI 색보정과 DCP 제작도 진행합니다.</p>
     </div>
   </section>
   <section class="pair">
     <div class="container">
       <div class="pair-grid">
-        <img src="assets/img/screening-01.jpg" alt="얼터픽쳐스 상영실" width="650" height="370" loading="lazy">
-        <img src="assets/img/screening-02.jpg" alt="얼터픽쳐스 상영실" width="650" height="370" loading="lazy">
+        <img src="assets/img/screening-01.jpg" alt="얼터픽쳐스 상영실" width="650" height="370" loading="lazy" data-i18n-attr="alt:index.screening_alt">
+        <img src="assets/img/screening-02.jpg" alt="얼터픽쳐스 상영실" width="650" height="370" loading="lazy" data-i18n-attr="alt:index.screening_alt">
       </div>
     </div>
   </section>
@@ -246,7 +256,7 @@
   <section class="about" id="about">
     <div class="container">
       <h2 class="title">A B O U T</h2>
-      <p class="lead">Alterpictures는 플랫폼에 구애받지 않는 아이디어와 노하우를 도출합니다.</p>
+      <p class="lead" data-i18n="index.about_lead">얼터픽쳐스는 플랫폼에 얽매이지 않고, 현장과 후반작업에서 쌓은 경험으로 작품마다 맞는 해법을 찾습니다.</p>
     </div>
   </section>
 
@@ -254,67 +264,67 @@
   <section class="head head-contact" id="contact">
     <div class="container">
       <h2 class="title">C O N T A C T</h2>
-      <p class="lead">견적 문의를 남겨주세요.</p>
+      <p class="lead" data-i18n="index.contact_lead">견적 문의를 남겨 주시면 확인 후 연락드리겠습니다.</p>
     </div>
   </section>
   <section class="contact">
     <div class="container contact-grid">
       <div class="contact-info">
-        <p class="form-name"><strong>주문 양식</strong></p>
+        <p class="form-name"><strong data-i18n="index.contact_info_title">연락처</strong></p>
         <dl>
           <dt>TEL.</dt>
           <dd>T. <a href="tel:01095555993">010-9555-5993</a></dd>
           <dt>E-Mail.</dt>
           <dd><a href="mailto:alterpictures@naver.com">alterpictures@naver.com</a></dd>
           <dt>Address</dt>
-          <dd class="addr">서울특별시 영등포구 양평로 149 <br>우림라이온스밸리 A동 1406호</dd>
+          <dd class="addr" data-i18n="index.address">서울특별시 영등포구 양평로 149 <br>우림라이온스밸리 A동 1406호</dd>
         </dl>
       </div>
 
-      <form class="form" id="inquiry" action="" method="post" novalidate data-subject-prefix-field="프로젝트 분야" data-subject="[견적 문의] " data-subject-field="담당자 성함" data-email-field="담당자 이메일" data-done="문의가 접수되었습니다. 빠르게 연락드리겠습니다.">
+      <form class="form" id="inquiry" action="" method="post" novalidate data-subject-prefix-field="프로젝트 분야" data-subject="[견적 문의] " data-subject-field="담당자 성함" data-email-field="담당자 이메일" data-done="문의가 접수되었습니다. 빠르게 연락드리겠습니다." data-i18n-attr="data-done:index.f_done">
         <label class="field">
-          <span class="label">프로젝트 분야</span>
+          <span class="label" data-i18n="index.f_field">의뢰 분야</span>
           <select name="프로젝트 분야" required>
-            <option value="">선택하세요</option>
-            <option>DIT (데이터매니저)</option>
-            <option>Storyboard (콘티작업)</option>
-            <option>Production (제작프로듀싱)</option>
-            <option>CG (컴퓨터그래픽합성)</option>
-            <option>VFX (특수효과)</option>
-            <option>DI (색보정)</option>
-            <option>기업홍보 영상</option>
+            <option value="" data-i18n="index.f_select">선택하세요</option>
+            <option value="DIT (촬영 데이터 관리)" data-i18n="index.f_opt_dit">DIT (촬영 데이터 관리)</option>
+            <option value="Storyboard (콘티·웹툰)" data-i18n="index.f_opt_sb">Storyboard (콘티·웹툰)</option>
+            <option value="Production (현장 제작)" data-i18n="index.f_opt_prod">Production (현장 제작)</option>
+            <option value="CG (컴퓨터 그래픽)" data-i18n="index.f_opt_cg">CG (컴퓨터 그래픽)</option>
+            <option value="VFX (시각효과)" data-i18n="index.f_opt_vfx">VFX (시각효과)</option>
+            <option value="DI (색보정·컬러 그레이딩)" data-i18n="index.f_opt_di">DI (색보정·컬러 그레이딩)</option>
+            <option value="기업 홍보 영상" data-i18n="index.f_opt_promo">기업 홍보 영상</option>
           </select>
         </label>
         <label class="field">
-          <span class="label">프로젝트 설명</span>
+          <span class="label" data-i18n="index.f_desc">프로젝트 설명</span>
           <textarea name="프로젝트 설명" rows="6" required></textarea>
         </label>
         <label class="field">
-          <span class="label">예산</span>
+          <span class="label" data-i18n="index.f_budget">예산</span>
           <select name="예산">
-            <option value="">선택하세요</option>
-            <option>700만원 미만</option>
-            <option>1000만원 이상</option>
-            <option>5000만원 이상</option>
+            <option value="" data-i18n="index.f_select">선택하세요</option>
+            <option value="700만 원 미만" data-i18n="index.f_budget_1">700만 원 미만</option>
+            <option value="1,000만 원 이상" data-i18n="index.f_budget_2">1,000만 원 이상</option>
+            <option value="5,000만 원 이상" data-i18n="index.f_budget_3">5,000만 원 이상</option>
           </select>
         </label>
         <label class="field">
-          <span class="label">기간</span>
-          <span class="hint">언제까지 필요하신가요?</span>
+          <span class="label" data-i18n="index.f_period">희망 일정</span>
+          <span class="hint" data-i18n="index.f_period_hint">납품 희망일을 알려 주세요.</span>
           <input type="text" name="기간">
         </label>
         <label class="field">
-          <span class="label">담당자 성함</span>
+          <span class="label" data-i18n="index.f_name">담당자 성함</span>
           <input type="text" name="담당자 성함" autocomplete="name" required>
         </label>
         <div class="field">
-          <label class="label" for="email-id">담당자 이메일</label>
+          <label class="label" for="email-id" data-i18n="index.f_email">담당자 이메일</label>
           <div class="email-row">
-            <input type="text" id="email-id" class="em-id" placeholder="아이디" aria-label="이메일 아이디" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9._%+\-]+" required>
+            <input type="text" id="email-id" class="em-id" placeholder="아이디" aria-label="이메일 아이디" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9._%+\-]+" required data-i18n-attr="placeholder:form.email_id_ph;aria-label:form.email_id_aria">
             <span class="at" aria-hidden="true">@</span>
-            <input type="text" id="email-domain" class="em-domain" placeholder="직접 입력" aria-label="이메일 도메인" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)+" required>
-            <select id="email-select" class="em-select" aria-label="이메일 도메인 선택">
-              <option value="">직접 입력</option>
+            <input type="text" id="email-domain" class="em-domain" placeholder="직접 입력" aria-label="이메일 도메인" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)+" required data-i18n-attr="placeholder:form.email_domain_ph;aria-label:form.email_domain_aria">
+            <select id="email-select" class="em-select" aria-label="이메일 도메인 선택" data-i18n-attr="aria-label:form.email_select_aria">
+              <option value="" data-i18n="form.email_direct">직접 입력</option>
               <option>naver.com</option>
               <option>gmail.com</option>
               <option>daum.net</option>
@@ -326,38 +336,39 @@
           <input type="hidden" name="담당자 이메일">
         </div>
         <label class="field">
-          <span class="label">담당자 전화번호</span>
+          <span class="label" data-i18n="index.f_phone">담당자 전화번호</span>
           <input type="tel" name="담당자 전화번호" autocomplete="tel" required>
         </label>
         <div class="field">
-          <span class="label">개인정보 수집 및 이용 동의</span>
-          <div class="privacy">문의 답변을 위해 담당자 성함, 이메일, 전화번호를 수집하며, 답변 완료 후 문의 처리 목적이 끝나면 지체 없이 파기합니다. 자세한 내용은 <a href="privacy/">개인정보 처리방침</a>을 따릅니다.</div>
-          <label class="check"><input type="checkbox" name="개인정보 동의" value="동의" required> 개인정보 수집 및 이용에 동의합니다.</label>
+          <span class="label" data-i18n="index.f_privacy_title">개인정보 수집 및 이용 동의</span>
+          <div class="privacy" data-i18n="index.f_privacy_text">문의 답변을 위해 담당자 성함, 이메일, 전화번호를 수집하며, 문의 처리 목적이 끝나면 지체 없이 파기합니다. 자세한 내용은 <a href="privacy/">개인정보 처리방침</a>을 따릅니다.</div>
+          <label class="check"><input type="checkbox" name="개인정보 동의" value="동의" required> <span data-i18n="form.agree">개인정보 수집 및 이용에 동의합니다.</span></label>
         </div>
         <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="form-msg" role="status" aria-live="polite"></p>
-        <div class="form-actions"><button type="submit" class="btn">문의하기</button></div>
+        <div class="form-actions"><button type="submit" class="btn" data-i18n="index.f_submit">문의하기</button></div>
       </form>
     </div>
   </section>
 
   <section class="map">
-    <iframe src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C+%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC+%EC%96%91%ED%8F%89%EB%A1%9C+149&output=embed" title="오시는 길 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C+%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC+%EC%96%91%ED%8F%89%EB%A1%9C+149&output=embed&hl=ko" title="오시는 길 지도" data-map loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-i18n-attr="title:index.map_title"></iframe>
   </section>
   <div class="spacer"></div>
 </main>
 
 <footer class="footer">
-  <div class="container">COPYRIGHT 2021. ALTERPICTURES ALL RIGHTS RESERVED. · <a href="privacy/" style="color:#fff">개인정보 처리방침</a></div>
+  <div class="container">COPYRIGHT 2021. ALTERPICTURES ALL RIGHTS RESERVED. · <a href="privacy/" style="color:#fff" data-i18n="common.footer_privacy">개인정보 처리방침</a></div>
 </footer>
 
-<button class="to-top" type="button" aria-label="맨 위로"></button>
+<button class="to-top" type="button" aria-label="맨 위로" data-i18n-attr="aria-label:common.to_top"></button>
 
 <div class="lightbox" id="lightbox" hidden>
-  <button class="lb-close" type="button" aria-label="닫기"></button>
+  <button class="lb-close" type="button" aria-label="닫기" data-i18n-attr="aria-label:common.close"></button>
   <div class="lb-frame"></div>
 </div>
 
-<script src="js/main.js?v=261207q"></script>
+<script src="js/main.js?v=261208i"></script>
+<script src="js/i18n.js?v=261208i"></script>
 </body>
 </html>
