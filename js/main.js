@@ -31,7 +31,7 @@
     var prev = el.querySelector(".prev");
     var next = el.querySelector(".next");
     if (slides.length < 2) return;
-    var i = 0, timer = null, interval = parseInt(el.dataset.interval, 10) || 0;
+    var i = 0, timer = null, auto = false, interval = parseInt(el.dataset.interval, 10) || 0;
     var dots = slides.map(function (_, n) {
       var li = document.createElement("li");
       li.setAttribute("role", "button");
@@ -62,13 +62,19 @@
         i = target;
         slides[i].classList.add("is-active"); dots[i].classList.add("is-active");
         busy = false;
+        if (auto) schedule();
         ready(slides[(i + 1) % slides.length].querySelector("img")); // 그다음 사진 미리 받기
       });
     }
-    function restart() {
-      clearInterval(timer);
-      if (interval) timer = setInterval(function () { go(i + 1); }, interval);
+    // 슬라이드마다 data-interval이 있으면 그 시간만큼, 없으면 묶음 기본 시간만큼 보여 줍니다
+    function schedule() {
+      clearTimeout(timer);
+      if (!interval) return;
+      var d = parseInt(slides[i].dataset.interval, 10) || interval;
+      timer = setTimeout(function () { if (busy) schedule(); else go(i + 1); }, d);
     }
+    function restart() { auto = true; schedule(); }
+    function stop() { auto = false; clearTimeout(timer); }
     dots[0].classList.add("is-active");
     ready(slides[1].querySelector("img"));
     prev.addEventListener("click", function () { go(i - 1); restart(); });
@@ -83,7 +89,7 @@
     // 화면에 보일 때만 자동으로 넘깁니다
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) restart(); else clearInterval(timer);
+        if (en[0].isIntersecting) restart(); else stop();
       }, { threshold: 0.2 }).observe(el);
     } else restart();
   });
