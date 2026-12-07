@@ -171,12 +171,9 @@ section[id] { scroll-margin-top: 70px; }
 .app-beta { display: block; margin-top: 10px; padding-left: 10px; border-left: 2px solid #121212; color: #555; }
 .app-beta a { text-decoration: underline; }
 .app-dl { margin: 6px 0 8px; }
-.app-prev { margin: 0 0 24px; font-size: 13px; color: #808080; }
-.app-prev strong { display: block; margin-bottom: 4px; color: #333; font-weight: 600; }
-.app-prev ul { list-style: none; margin: 0; padding: 0; }
-.app-prev li { padding: 3px 0; }
-.app-prev li a { color: inherit; text-decoration: underline; margin-right: 10px; }
-.app-prev p { margin: 6px 0 0; }
+.app-prev { margin: 0 0 24px; font-size: 13px; }
+.app-prev a { color: #555; text-decoration: underline; }
+.app-prev a:hover { color: #000; }
 .btn-dl { display: inline-block; text-align: center; }
 .app-note { font-family: "Noto Sans KR", sans-serif; }
 .app-note strong { display: block; margin-bottom: 6px; color: #121212; }
@@ -186,6 +183,30 @@ section[id] { scroll-margin-top: 70px; }
 .app-note ol + strong { margin-top: 12px; }
 .app-note b { font-weight: 500; color: #121212; }
 .form-title { margin-bottom: 24px; font-size: 14px; font-weight: 700; color: #000; }
+
+/* 버전 기록 */
+.releases { padding: 0 0 90px; font-family: "Open Sans", "Noto Sans KR", sans-serif; }
+.releases .container { border-top: 1px solid #e3e3e3; padding-top: 60px; }
+.rel-title { text-align: center; font-size: 20px; font-weight: 700; color: #000; }
+.rel-lead { margin: 14px auto 44px; text-align: center; font-size: 14px; color: #555; }
+.rel-list { list-style: none; margin: 0 auto; padding: 0; max-width: 820px; }
+.rel { position: relative; display: grid; grid-template-columns: 150px 1fr; gap: 28px; padding: 0 0 34px; }
+.rel::before { content: ""; position: absolute; left: 150px; top: 10px; bottom: 0; margin-left: 13px; border-left: 1px solid #e3e3e3; }
+.rel:last-child::before { display: none; }
+.rel-body { position: relative; padding-left: 0; }
+.rel-body::before { content: ""; position: absolute; left: -19px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: #fff; border: 1px solid #999; }
+.rel.is-latest .rel-body::before { background: #121212; border-color: #121212; }
+.rel-meta { text-align: right; }
+.rel-ver { display: block; font-size: 26px; font-weight: 700; line-height: 1.1; color: #000; letter-spacing: .5px; }
+.rel-tag { display: inline-block; margin-top: 6px; padding: 2px 8px; font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; border: 1px solid #121212; color: #121212; }
+.rel-tag.is-latest { background: #121212; color: #fff; }
+.rel-date { display: block; margin-top: 6px; font-size: 12px; color: #808080; letter-spacing: .5px; }
+.rel-body ul { margin: 0; padding-left: 16px; list-style: disc; font-size: 13.5px; line-height: 1.75; color: #333; }
+.rel-dl { margin-top: 10px; font-size: 12.5px; color: #808080; }
+.rel-dl a { display: inline-block; margin-right: 10px; padding: 4px 12px; border: 1px solid #121212; color: #121212; font-size: 12px; transition: .15s; }
+.rel-dl a:hover { background: #121212; color: #fff; }
+.rel.is-latest .rel-dl a { background: #121212; color: #fff; }
+.rel-foot { margin: 20px auto 0; max-width: 820px; text-align: center; font-size: 12.5px; color: #808080; }
 
 .map iframe { display: block; width: 100%; height: 400px; border: 0; }
 .spacer { height: 100px; }
@@ -253,6 +274,16 @@ section[id] { scroll-margin-top: 70px; }
   .software { padding-bottom: 40px; }
   .head-page { padding-top: 70px; }
   .btn-dl { display: block; }
+  .releases { padding-bottom: 50px; } .releases .container { padding-top: 40px; }
+  .rel-lead { margin-bottom: 30px; }
+  .rel { grid-template-columns: 1fr; gap: 8px; padding-left: 22px; }
+  .rel::before { left: 4px; margin-left: 0; top: 14px; }
+  .rel-meta { text-align: left; }
+  .rel-ver { display: inline; font-size: 22px; margin-right: 8px; }
+  .rel-tag { margin-top: 0; vertical-align: 3px; }
+  .rel-body::before { display: none; }
+  .rel-meta::before { content: ""; position: absolute; left: 0; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: #fff; border: 1px solid #999; }
+  .rel.is-latest .rel-meta::before { background: #121212; border-color: #121212; }
   .contact-info dd { margin-bottom: 18px; }
   .form input[type=text], .form input[type=email], .form input[type=tel], .form select, .form textarea { font-size: 16px; }
   .map iframe { height: 300px; }
