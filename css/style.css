@@ -170,7 +170,9 @@ section[id] { scroll-margin-top: 70px; }
 .app-ver { margin-top: 2px; font-size: 13px; color: #808080; }
 .app-beta { display: block; margin-top: 10px; padding-left: 10px; border-left: 2px solid #121212; color: #555; }
 .app-beta a { text-decoration: underline; }
-.app-dl { margin: 6px 0 24px; }
+.app-dl { margin: 6px 0 8px; }
+.app-prev { margin: 0 0 24px; font-size: 13px; color: #808080; }
+.app-prev a { color: inherit; text-decoration: underline; }
 .btn-dl { display: inline-block; text-align: center; }
 .app-note { font-family: "Noto Sans KR", sans-serif; }
 .app-note strong { display: block; margin-bottom: 6px; color: #121212; }
