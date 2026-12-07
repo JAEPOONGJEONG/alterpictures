@@ -74,8 +74,8 @@
   "index.f_desc": "Project description",
   "index.f_budget": "Budget",
   "index.f_budget_1": "Under KRW 7 million",
-  "index.f_budget_2": "KRW 10 million or more",
-  "index.f_budget_3": "KRW 50 million or more",
+  "index.f_budget_2": "KRW 7–10 million",
+  "index.f_budget_3": "KRW 10–50 million",
   "index.f_period": "Preferred schedule",
   "index.f_period_hint": "Please let us know your preferred delivery date.",
   "index.f_name": "Contact name",
@@ -160,7 +160,10 @@
   "sw.rel_foot": "Please use a previous version only if you run into problems with the latest one. Full license keys also work with previous versions.",
   "privacy.title": "Privacy Policy · Alter Pictures",
   "privacy.meta_desc": "AlterPictures Privacy Policy (Website · Metadata Extractor License Server)",
-  "privacy.lead": "Privacy Policy"
+  "privacy.lead": "Privacy Policy",
+  "index.f_opt_edit": "Edit (Editorial)",
+  "index.f_opt_screening": "Screening Room Rental",
+  "index.f_budget_4": "KRW 50 million or more"
  },
  "ja": {
   "common.nav_home_aria": "Alter Pictures トップページ",
@@ -224,8 +227,8 @@
   "index.f_desc": "プロジェクトの概要",
   "index.f_budget": "ご予算",
   "index.f_budget_1": "700万ウォン未満",
-  "index.f_budget_2": "1,000万ウォン以上",
-  "index.f_budget_3": "5,000万ウォン以上",
+  "index.f_budget_2": "700万〜1,000万ウォン",
+  "index.f_budget_3": "1,000万〜5,000万ウォン",
   "index.f_period": "ご希望のスケジュール",
   "index.f_period_hint": "納品希望日をお知らせください。",
   "index.f_name": "ご担当者名",
@@ -310,7 +313,10 @@
   "sw.rel_foot": "過去のバージョンは、最新版に問題がある場合のみお使いください。製品版キーは過去のバージョンでもご利用いただけます。",
   "privacy.title": "個人情報保護方針 · Alter Pictures",
   "privacy.meta_desc": "AlterPictures 個人情報保護方針(ホームページ · Metadata Extractor ライセンスサーバー) / Privacy Policy",
-  "privacy.lead": "個人情報保護方針 · Privacy Policy"
+  "privacy.lead": "個人情報保護方針 · Privacy Policy",
+  "index.f_opt_edit": "Edit(編集)",
+  "index.f_opt_screening": "試写室レンタル",
+  "index.f_budget_4": "5,000万ウォン以上"
  },
  "zh": {
   "common.nav_home_aria": "Alter Pictures 首页",
@@ -374,8 +380,8 @@
   "index.f_desc": "项目说明",
   "index.f_budget": "预算",
   "index.f_budget_1": "不足700万韩元",
-  "index.f_budget_2": "1,000万韩元以上",
-  "index.f_budget_3": "5,000万韩元以上",
+  "index.f_budget_2": "700万～1,000万韩元",
+  "index.f_budget_3": "1,000万～5,000万韩元",
   "index.f_period": "期望日程",
   "index.f_period_hint": "请填写期望的交付日期。",
   "index.f_name": "联系人姓名",
@@ -460,7 +466,10 @@
   "sw.rel_foot": "请仅在最新版本出现问题时使用旧版本。正式密钥在旧版本中同样可用。",
   "privacy.title": "隐私政策 · Alter Pictures",
   "privacy.meta_desc": "AlterPictures 隐私政策（官网 · Metadata Extractor 许可证服务器）/ Privacy Policy",
-  "privacy.lead": "隐私政策 · Privacy Policy"
+  "privacy.lead": "隐私政策 · Privacy Policy",
+  "index.f_opt_edit": "Edit（剪辑）",
+  "index.f_opt_screening": "放映厅租赁",
+  "index.f_budget_4": "5,000万韩元以上"
  }
 };
 
