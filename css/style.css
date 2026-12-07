@@ -172,7 +172,11 @@ section[id] { scroll-margin-top: 70px; }
 .app-beta a { text-decoration: underline; }
 .app-dl { margin: 6px 0 8px; }
 .app-prev { margin: 0 0 24px; font-size: 13px; color: #808080; }
-.app-prev a { color: inherit; text-decoration: underline; }
+.app-prev strong { display: block; margin-bottom: 4px; color: #333; font-weight: 600; }
+.app-prev ul { list-style: none; margin: 0; padding: 0; }
+.app-prev li { padding: 3px 0; }
+.app-prev li a { color: inherit; text-decoration: underline; margin-right: 10px; }
+.app-prev p { margin: 6px 0 0; }
 .btn-dl { display: inline-block; text-align: center; }
 .app-note { font-family: "Noto Sans KR", sans-serif; }
 .app-note strong { display: block; margin-bottom: 6px; color: #121212; }
