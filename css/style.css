@@ -31,6 +31,19 @@ section[id] { scroll-margin-top: 70px; }
 .has-sub:hover .sub, .has-sub:focus-within .sub { opacity: 1; visibility: visible; transform: none; }
 .sub a { display: block; padding: 8px 20px; font-size: 13px; color: #000; white-space: nowrap; }
 .sub a:hover { background: #f5f5f5; }
+/* 언어 버튼: 기존 메뉴 글자·하위 메뉴 모양을 그대로 따름 */
+.lang { position: relative; }
+.lang-btn { display: flex; align-items: center; gap: 6px; padding: 0 15px; line-height: 50px; color: #000; letter-spacing: 1px; font-size: 13px; background: none; border: 0; }
+.lang-btn:hover, .lang.is-open .lang-btn { color: #8a8a8a; }
+.lang-btn .globe { flex: none; }
+.lang-btn .caret { margin-left: 0; }
+.lang-list { position: absolute; top: 100%; right: 0; min-width: 130px; padding: 6px 0; background: #fff; border: 1px solid rgba(0,0,0,.12); box-shadow: 0 6px 12px rgba(0,0,0,.12); opacity: 0; visibility: hidden; transform: translateY(4px); transition: .15s; }
+.lang.is-open .lang-list { opacity: 1; visibility: visible; transform: none; }
+.lang-list button { display: block; width: 100%; padding: 8px 20px; font-size: 13px; color: #000; text-align: left; white-space: nowrap; background: none; border: 0; }
+.lang-list button:hover { background: #f5f5f5; }
+.lang-list button.is-current { color: #8a8a8a; }
+html.i18n-wait body { visibility: hidden; }
+html[data-lang] .lang-sep { display: none; }
 .nav-toggle { display: none; width: 44px; height: 34px; padding: 9px 10px; background: none; border: 0; }
 .nav-toggle span { display: block; height: 2px; background: #000; border-radius: 1px; }
 .nav-toggle span + span { margin-top: 4px; }
@@ -244,6 +257,10 @@ section[id] { scroll-margin-top: 70px; }
   .menu > li > a { line-height: 44px; padding: 0 20px; }
   .sub { position: static; opacity: 1; visibility: visible; transform: none; border: 0; box-shadow: none; padding: 0 0 6px; }
   .sub a { padding: 9px 36px; color: #555; }
+  .lang-btn { width: 100%; line-height: 44px; padding: 0 20px; }
+  .lang-list { position: static; display: none; opacity: 1; visibility: visible; transform: none; border: 0; box-shadow: none; padding: 0 0 6px; }
+  .lang.is-open .lang-list { display: block; }
+  .lang-list button { padding: 9px 36px; color: #555; }
   section[id] { scroll-margin-top: 56px; }
   .hero { margin-top: 50px; }
   .head { padding: 10px 0 36px; } .head .container { padding-top: 24px; }
