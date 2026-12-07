@@ -176,6 +176,8 @@ section[id] { scroll-margin-top: 70px; }
 .app-note strong { display: block; margin-bottom: 6px; color: #121212; }
 .app-note ol { margin: 0 0 6px; padding-left: 18px; list-style: decimal; }
 .app-note li { margin-bottom: 2px; }
+.app-note ul { margin: 0 0 6px; padding-left: 18px; list-style: disc; }
+.app-note ol + strong { margin-top: 12px; }
 .app-note b { font-weight: 500; color: #121212; }
 .form-title { margin-bottom: 24px; font-size: 14px; font-weight: 700; color: #000; }
 
