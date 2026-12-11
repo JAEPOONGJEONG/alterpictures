@@ -3,375 +3,1322 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alter Pictures</title>
-<meta name="description" content="얼터픽쳐스(Alter Pictures) - DIT, 편집, 스토리보드·웹툰, 프로덕션, DI 색보정, CG/VFX, 기업 홍보 영상, 상영실 대관" data-i18n-attr="content:index.meta_desc">
-<meta property="og:title" content="Alter Pictures">
-<meta property="og:description" content="촬영 현장의 데이터 관리부터 편집, DI 색보정, CG/VFX, DCP 제작까지 함께하는 영상 제작·후반작업 스튜디오, 얼터픽쳐스입니다.">
+<title>AlterPictures</title>
+<meta name="description" content="얼터픽쳐스(AlterPictures) - DIT, DI 색보정, 제작, VFX, 편집, 콘티, 홍보 영상, 상영실 대관">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AlterPictures">
+<meta property="og:description" content="촬영 현장의 데이터 관리부터 편집, DI 색보정, VFX, DCP 제작까지 함께하는 영상 제작·후반작업 스튜디오, 얼터픽쳐스입니다.">
 <meta property="og:url" content="https://alterpictures.co.kr/">
 <meta property="og:image" content="https://alterpictures.co.kr/assets/img/hero-01.jpg">
+<link rel="canonical" href="https://alterpictures.co.kr/">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Open+Sans:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=261208j">
-<script>try{var l=(location.search.match(/[?&]lang=(en|ja|zh)\b/)||[])[1]||localStorage.getItem("ap-lang");if(l&&l!=="ko"){document.documentElement.className+=" i18n-wait";setTimeout(function(){document.documentElement.classList.remove("i18n-wait")},1500)}}catch(e){}</script>
-</head>
-<body>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<meta name="color-scheme" content="dark light">
+<style>
+  :root { --ink:var(--g-ec); --dim:var(--g-8a); --line:rgba(var(--fgc),.55); --ease:cubic-bezier(.22,1,.36,1); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:var(--g-00); color:var(--ink); font-family:Pretendard,"Apple SD Gothic Neo",sans-serif; -webkit-font-smoothing:antialiased; }
+  body { min-height:100vh; }
+  a { color:inherit; text-decoration:none; }
 
-<header class="nav" id="nav">
-  <div class="container nav-inner">
-    <a class="brand" href="#top" aria-label="Alter Pictures 첫 화면" data-i18n-attr="aria-label:common.nav_home_aria"><img src="assets/img/logo-black.png" alt="Alter Pictures"></a>
-    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu" data-i18n-attr="aria-label:common.nav_menu_open">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="menu" id="menu">
-      <li class="has-sub">
-        <a href="#portfolio">Portfolio <i class="caret" aria-hidden="true"></i></a>
-        <ul class="sub">
-          <li><a href="#dit">DIT</a></li>
-          <li><a href="#edit">EDIT</a></li>
-          <li><a href="#storyboard">Storyboard</a></li>
-          <li><a href="#production">Production</a></li>
-          <li><a href="#di">DI Color Grading</a></li>
-          <li><a href="#vfx">VFX</a></li>
-          <li><a href="#about">About</a></li>
-        </ul>
-      </li>
-      <li><a href="software/">Software</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li class="lang">
-        <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false"><svg class="globe" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5M12 2.5C9.4 5.1 8.1 8.3 8.1 12s1.3 6.9 3.9 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span data-i18n="common.lang_button">언어</span> <i class="caret" aria-hidden="true"></i></button>
-        <ul class="lang-list">
-          <li><button type="button" data-lang="ko" lang="ko">한국어</button></li>
-          <li><button type="button" data-lang="en" lang="en">English</button></li>
-          <li><button type="button" data-lang="ja" lang="ja">日本語</button></li>
-          <li><button type="button" data-lang="zh" lang="zh-Hans">中文</button></li>
-        </ul>
-      </li>
+  /* 시안 안내 띠 */
+  .draft-note { position:fixed; left:12px; bottom:12px; z-index:50; font-size:11px; letter-spacing:.02em; color:#bbb; background:rgba(30,30,30,.85); border:1px solid #333; border-radius:8px; padding:7px 10px; max-width:calc(100% - 24px); }
+
+  /* 메뉴 */
+  header { position:fixed; top:0; left:0; right:0; z-index:20; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:20px; padding:30px 28px 18px; background:linear-gradient(var(--g-00) 60%, rgba(var(--bgc),0)); }
+  body.on-home header { background:none; }
+  .mini-logo { justify-self:start; height:26px; opacity:.9; transition:opacity .3s; }
+  .mini-logo img { height:100%; width:auto; display:block; }
+  body.on-home .mini-logo { opacity:0; pointer-events:none; }
+  nav { display:flex; gap:10px; justify-content:center; }
+  nav a { min-width:100px; text-align:center; padding:11px 18px; border:1.5px solid var(--line); border-radius:12px; font-size:10px; font-weight:600; letter-spacing:.42em; text-indent:.42em; color:var(--g-d8); transition:background .25s, color .25s, border-color .25s; }
+  nav a:hover { border-color:var(--g-ff); color:var(--g-ff); }
+  nav a.is-on { background:var(--g-ff); color:var(--g-00); border-color:var(--g-ff); }
+  .lang { justify-self:end; position:relative; }
+  .lang > button { font:inherit; font-size:11px; font-weight:600; letter-spacing:.14em; color:var(--g-cf); background:none; border:1px solid var(--g-44); border-radius:999px; padding:8px 13px 8px 14px; cursor:pointer; display:flex; align-items:center; gap:7px; }
+  .lang > button:hover { border-color:var(--g-99); color:var(--g-ff); }
+  .lang > button svg { width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:1.4; }
+  .lang ul { position:absolute; right:0; top:calc(100% + 8px); list-style:none; min-width:132px; background:var(--g-11); border:1px solid var(--g-33); border-radius:10px; padding:6px; display:none; }
+  .lang.open ul { display:block; animation:fadeIn .25s var(--ease); }
+  .lang li button { width:100%; text-align:left; font:inherit; font-size:13px; color:var(--g-cc); background:none; border:0; border-radius:6px; padding:8px 10px; cursor:pointer; }
+  .lang li button:hover { background:var(--g-22); color:var(--g-ff); }
+  .lang li button.is-on { color:var(--g-ff); font-weight:600; }
+  .lang li button.is-on::after { content:" ✓"; color:var(--gold); }
+  .lang .note { font-size:10.5px; color:var(--g-77); padding:6px 10px 4px; line-height:1.5; }
+
+  /* 화면 전환 */
+  .screen { display:none; opacity:0; }
+  .screen.is-on { display:block; animation:fadeIn .55s var(--ease) forwards; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px);} to { opacity:1; transform:none; } }
+
+  /* HOME */
+  #home { position:relative; height:100vh; min-height:620px; overflow:hidden; }
+  .wall { position:absolute; inset:-10%; display:grid; grid-template-columns:repeat(8,1fr); gap:14px; transform:rotate(-8deg); opacity:.17; filter:grayscale(1) contrast(1.1); pointer-events:none; }
+  .wall .col { display:flex; flex-direction:column; gap:14px; animation:drift 70s linear infinite; }
+  .wall .col:nth-child(even) { animation-direction:reverse; animation-duration:85s; }
+  .wall img { width:100%; aspect-ratio:360/514; object-fit:cover; border-radius:4px; }
+  @keyframes drift { from { transform:translateY(0);} to { transform:translateY(-50%);} }
+  #home::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(var(--bgc),.55) 0%, rgba(var(--bgc),.92) 62%, var(--g-00) 100%); }
+  .hero { position:relative; z-index:2; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:120px 20px 40px; }
+  .hero .logo { width:min(340px,70vw); height:auto; margin-bottom:56px; }
+  .hero h1 { font-size:clamp(17px,2.1vw,24px); font-weight:500; letter-spacing:.38em; text-indent:.38em; color:var(--g-cf); }
+  .hero .h1b { margin-top:14px; }
+  .hero .city { margin-top:26px; font-size:clamp(12px,1.3vw,15px); font-weight:400; letter-spacing:.42em; text-indent:.42em; color:var(--g-a9); }
+  .hero .motto { margin-top:26px; font-size:11px; font-weight:700; letter-spacing:.5em; text-indent:.5em; color:var(--g-ff); }
+  .hero .motto small { display:block; margin-top:10px; font-size:10px; font-weight:500; letter-spacing:.08em; text-indent:0; color:var(--gold); }
+  .icons { display:flex; gap:16px; margin-top:42px; }
+  .icons a { width:36px; height:36px; border:1.5px solid var(--g-9a); border-radius:50%; display:grid; place-items:center; transition:border-color .2s, background .2s; }
+  .icons a:hover { border-color:var(--g-ff); background:rgba(var(--fgc),.08); }
+  .icons svg { width:15px; height:15px; fill:var(--g-cf); }
+  .scroll-hint { margin-top:34px; font-size:10px; letter-spacing:.3em; color:var(--g-6d); }
+
+  /* WORKS */
+  .page { padding:140px clamp(14px,3vw,40px) 90px; max-width:1500px; margin:0 auto; }
+  .page-title { text-align:center; font-size:17px; font-weight:500; letter-spacing:.5em; text-indent:.5em; color:var(--g-e6); }
+  .page-sub { text-align:center; margin-top:14px; font-size:12px; letter-spacing:.08em; color:var(--dim); }
+  .filters { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:34px 0 30px; }
+  .filters button { font:inherit; font-size:12px; letter-spacing:.06em; padding:8px 16px; border-radius:999px; border:1px solid var(--g-3a); background:none; color:var(--g-bd); cursor:pointer; transition:all .2s; }
+  .filters button:hover { border-color:var(--g-88); color:var(--g-ff); }
+  .filters button.is-on { background:var(--g-ff); color:var(--g-00); border-color:var(--g-ff); }
+  .filters b { font-weight:600; opacity:.55; margin-left:5px; }
+  .grid { width:100%; }
+  .row { display:flex; gap:6px; margin-bottom:6px; justify-content:center; }
+  .card { position:relative; flex:none; overflow:hidden; border-radius:3px; cursor:zoom-in; background:#111; animation:fadeIn .5s var(--ease); }
+  .card .play { position:absolute; left:50%; top:50%; width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%; background:rgba(0,0,0,.55); border:1.5px solid rgba(255,255,255,.8); }
+  .card .play::after { content:""; position:absolute; left:18px; top:14px; border-left:14px solid #fff; border-top:9px solid transparent; border-bottom:9px solid transparent; }
+  .card img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s var(--ease), filter .4s; }
+  .card .cap { position:absolute; inset:auto 0 0 0; padding:40px 12px 12px; background:linear-gradient(transparent, rgba(0,0,0,.92)); opacity:0; transform:translateY(8px); transition:all .35s var(--ease); }
+  .card .cap strong { display:block; font-size:14px; font-weight:600; line-height:1.35; }
+  .card .cap span { display:block; margin-top:4px; font-size:11px; color:#b5b5b5; }
+  .card .role { position:absolute; top:10px; left:10px; right:10px; display:flex; flex-wrap:wrap; gap:4px; opacity:0; transition:opacity .3s; }
+  .card .role i { font-style:normal; font-size:9.5px; font-weight:700; letter-spacing:.08em; padding:4px 7px; border-radius:4px; background:rgba(0,0,0,.75); color:#fff; }
+  .card:hover img { transform:scale(1.045); filter:brightness(.75); }
+  .card:hover .cap, .card:hover .role { opacity:1; transform:none; }
+  @media (hover:none) { .card .cap { opacity:1; transform:none; padding:24px 7px 7px; } .card .cap strong { font-size:11px; } .card .cap span { font-size:9.5px; } }
+
+  /* 크게 보기 */
+  .lightbox { position:fixed; inset:0; z-index:40; background:rgba(0,0,0,.94); display:none; align-items:center; justify-content:center; gap:40px; padding:30px; }
+  .lightbox.is-on { display:flex; animation:fadeIn .35s var(--ease); }
+  .lightbox img { max-height:82vh; max-width:52vw; border-radius:4px; box-shadow:0 30px 80px rgba(0,0,0,.6); }
+  .lb-info { max-width:300px; }
+  .lb-info .k { font-size:10px; letter-spacing:.35em; color:var(--dim); }
+  .lb-info h2 { margin:12px 0 10px; font-size:26px; font-weight:600; line-height:1.3; }
+  .lb-info p { font-size:14px; color:#bdbdbd; line-height:1.7; }
+  .lb-info .tags { margin-top:18px; display:flex; flex-wrap:wrap; gap:6px; }
+  .lb-info .tags span { font-size:11px; font-weight:700; letter-spacing:.08em; padding:5px 9px; border:1px solid #555; border-radius:5px; }
+  .lb-info small { font-size:11px; color:#777; }
+  .lb-info .watch { display:inline-block; margin:4px 0 8px; padding:9px 16px; border-radius:999px; background:#fff; color:#000; font-weight:600; font-size:13px; }
+  .lightbox.wide { flex-direction:column; gap:22px; }
+  .lightbox.wide img { max-width:86vw; max-height:66vh; }
+  .lightbox.wide .lb-info { max-width:none; text-align:center; }
+  .lightbox.wide .lb-info .tags { justify-content:center; }
+  .lightbox.wide .lb-info h2 { margin:8px 0 6px; font-size:22px; }
+  .lb-close, .lb-nav { position:absolute; background:none; border:0; color:#aaa; cursor:pointer; font-size:28px; padding:10px 16px; }
+  .lb-close { top:18px; right:18px; }
+  .lb-prev { left:10px; top:50%; transform:translateY(-50%); }
+  .lb-next { right:10px; top:50%; transform:translateY(-50%); }
+  .lb-close:hover, .lb-nav:hover { color:#fff; }
+
+  /* 나머지 화면(시안 범위 밖) */
+  .later { max-width:640px; margin:0 auto; text-align:center; }
+  .later p { margin-top:28px; font-size:15px; line-height:1.9; color:var(--g-bd); }
+  .later .tbd { margin-top:40px; display:inline-block; font-size:11px; letter-spacing:.06em; color:var(--gold); border:1px dashed var(--gold2); border-radius:8px; padding:9px 14px; }
+
+
+  /* 공통 */
+  .kicker { font-size:10px; letter-spacing:.4em; color:var(--dim); }
+  .sec { max-width:1180px; margin:0 auto; }
+  .sec + .sec { margin-top:110px; }
+  .sec-h { text-align:center; margin-bottom:44px; }
+  .sec-h h3 { margin-top:12px; font-size:22px; font-weight:500; letter-spacing:.04em; }
+  .btn-w { display:inline-flex; align-items:center; gap:8px; padding:13px 24px; border-radius:999px; background:var(--g-ff); color:var(--g-00); font-size:14px; font-weight:600; border:0; cursor:pointer; font-family:inherit; }
+  .btn-w:hover { background:var(--g-e0); }
+  .btn-o { display:inline-flex; padding:12px 22px; border-radius:999px; border:1.5px solid var(--g-66); color:var(--g-dd); font-size:13px; font-weight:500; }
+  .btn-o:hover { border-color:var(--g-ff); color:var(--g-ff); }
+
+  /* ABOUT */
+  .about-hero { position:relative; height:min(62vh,560px); min-height:360px; border-radius:6px; overflow:hidden; display:flex; align-items:flex-end; }
+  .about-hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:grayscale(.35) brightness(.55); }
+  .about-hero .txt { position:relative; padding:clamp(24px,5vw,60px); max-width:760px; }
+  .about-hero h3 { font-size:clamp(22px,3vw,36px); font-weight:600; line-height:1.4; letter-spacing:-.01em; }
+  .about-hero p { margin-top:16px; font-size:15px; line-height:1.85; color:#d0d0d0; }
+  .svc { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:1px; background:var(--g-26); border:1px solid var(--g-26); border-radius:6px; overflow:hidden; }
+  .svc a { display:block; background:var(--g-00); padding:30px 26px 28px; min-height:220px; transition:background .3s; position:relative; }
+  .svc a:hover { background:var(--g-0e); }
+  .svc a.cta { background:var(--g-0b); }
+  .svc a.cta h4 { color:var(--gold); }
+  .svc .no { font-size:10px; letter-spacing:.3em; color:var(--g-66); }
+  .svc h4 { margin-top:16px; font-size:19px; font-weight:600; letter-spacing:.02em; }
+  .svc h4 small { display:block; margin-top:4px; font-size:11px; font-weight:500; letter-spacing:.28em; color:var(--dim); }
+  .svc p { margin-top:14px; font-size:13.5px; line-height:1.8; color:var(--g-b5); }
+  .svc .go { position:absolute; right:22px; top:28px; font-size:11px; color:var(--g-77); letter-spacing:.06em; transition:color .2s; }
+  .svc a:hover .go { color:var(--g-ff); }
+  .room { display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center; }
+  .room .pics { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .room .pics img { width:100%; aspect-ratio:650/370; object-fit:cover; border-radius:4px; }
+  .room .pics img:first-child { grid-column:1 / -1; }
+  .room .pics img:nth-child(2) { grid-column:1 / -1; }
+  .room h3 { font-size:24px; font-weight:600; margin:12px 0 16px; }
+  .room p { font-size:15px; line-height:1.9; color:var(--g-bd); }
+  .room .btn-o { margin-top:26px; }
+
+  /* SOFTWARE */
+  .app { display:grid; grid-template-columns:1.25fr 1fr; gap:28px; align-items:start; }
+  .panel { border:1px solid var(--g-26); border-radius:10px; padding:clamp(22px,3vw,36px); background:var(--g-07); }
+  .app-head { display:flex; gap:18px; align-items:center; }
+  .app-head img { width:68px; height:68px; }
+  .app-head .nm { font-size:21px; font-weight:600; line-height:1.3; }
+  .app-head .vr { margin-top:5px; font-size:12.5px; color:var(--dim); }
+  .badge { display:inline-block; margin-left:8px; font-size:10px; font-weight:700; letter-spacing:.1em; color:var(--g-00); background:var(--gold); padding:3px 7px; border-radius:4px; vertical-align:middle; }
+  .app p.desc { margin-top:22px; font-size:14.5px; line-height:1.85; color:var(--g-cf); }
+  .app ul.feat { margin:18px 0 0; padding:0; list-style:none; display:grid; gap:9px; }
+  .app ul.feat li { font-size:13.5px; color:var(--g-bd); padding-left:18px; position:relative; line-height:1.6; }
+  .app ul.feat li::before { content:""; position:absolute; left:2px; top:9px; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  .dl-row { margin-top:28px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .dl-row small { font-size:12px; color:var(--g-77); }
+  .facts { margin-top:28px; display:grid; grid-template-columns:auto 1fr; gap:10px 20px; font-size:13px; border-top:1px solid var(--g-1f); padding-top:22px; }
+  .facts dt { color:var(--g-77); letter-spacing:.05em; }
+  .facts dd { color:var(--g-cf); line-height:1.7; }
+  details.how { margin-top:22px; border-top:1px solid var(--g-1f); padding-top:18px; font-size:13px; color:var(--g-bd); line-height:1.8; }
+  details.how summary { cursor:pointer; color:var(--g-ee); font-weight:600; list-style:none; }
+  details.how summary::before { content:"+ "; color:var(--gold); }
+  details.how[open] summary::before { content:"− "; }
+  details.how ol, details.how ul { margin:10px 0 10px 18px; }
+  .rel { margin-top:10px; }
+  .rel-item { display:grid; grid-template-columns:120px 1fr; gap:20px; padding:22px 0; border-top:1px solid var(--g-1d); }
+  .rel-item .v { font-size:22px; font-weight:600; }
+  .rel-item .d { display:block; margin-top:4px; font-size:11.5px; color:var(--g-77); letter-spacing:.06em; }
+  .rel-item ul { margin:0; padding-left:18px; font-size:13.5px; line-height:1.8; color:var(--g-bd); }
+  .rel-item .latest { font-size:9.5px; font-weight:700; letter-spacing:.12em; border:1px solid var(--gold); color:var(--gold); padding:2px 6px; border-radius:4px; margin-left:6px; vertical-align:middle; }
+
+  /* 양식 */
+  .form h4 { font-size:17px; font-weight:600; margin-bottom:22px; }
+  .fld { display:block; margin-bottom:18px; }
+  .fld > span { display:block; font-size:12px; letter-spacing:.04em; color:var(--g-9a); margin-bottom:8px; }
+  .fld > span em { font-style:normal; color:var(--gold); margin-left:3px; }
+  .fld input, .fld select, .fld textarea { width:100%; font:inherit; font-size:14px; color:var(--g-ee); background:var(--g-00); border:1px solid var(--g-33); border-radius:8px; padding:12px 13px; outline:none; transition:border-color .2s; }
+  .fld input:focus, .fld select:focus, .fld textarea:focus { border-color:var(--g-bb); }
+  .fld textarea { resize:vertical; min-height:120px; }
+  .fld select { appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--g-88) 50%),linear-gradient(135deg,var(--g-88) 50%,transparent 50%); background-position:calc(100% - 18px) 52%, calc(100% - 13px) 52%; background-size:5px 5px; background-repeat:no-repeat; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .em { display:grid; grid-template-columns:1fr auto 1fr 120px; gap:8px; align-items:center; }
+  .em i { font-style:normal; color:var(--g-77); }
+  .chk { display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--g-cf); cursor:pointer; }
+  .chk input { margin-top:3px; accent-color:var(--g-ff); }
+  .priv { font-size:12px; color:var(--g-88); line-height:1.7; margin-bottom:12px; }
+  .form-msg { min-height:20px; font-size:13px; color:var(--gold); margin:6px 0 10px; }
+
+  /* CONTACT */
+  .contact { display:grid; grid-template-columns:1fr 1.5fr; gap:28px; align-items:start; }
+  .info dl { display:grid; gap:22px; margin-top:6px; }
+  .info dt { font-size:10px; letter-spacing:.32em; color:var(--g-77); }
+  .info dd { margin-top:8px; font-size:16px; line-height:1.7; color:var(--g-ee); }
+  .info dd a:hover { text-decoration:underline; }
+  .info .map { margin-top:26px; display:block; border-radius:8px; overflow:hidden; border:1px solid var(--g-26); position:relative; aspect-ratio:16/9; background:var(--g-0b); background-image:linear-gradient(var(--g-16) 1px,transparent 1px),linear-gradient(90deg,var(--g-16) 1px,transparent 1px); background-size:28px 28px; }
+  .info .map span { position:absolute; inset:0; display:flex; flex-direction:column; gap:10px; align-items:center; justify-content:center; font-size:13px; color:var(--g-ee); letter-spacing:.04em; }
+  .info .map span::before { content:""; width:16px; height:16px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:var(--gold); box-shadow:0 0 0 6px rgba(224,169,74,.18); }
+  .info .map:hover { border-color:var(--g-55); }
+
+  /* 바닥글 */
+  footer { border-top:1px solid var(--g-16); padding:30px 20px 70px; line-height:1.9; }
+  footer a { color:var(--g-88); text-decoration:underline; }
+
+  @media (max-width:900px) {
+    .app, .contact, .room { grid-template-columns:1fr; }
+    .rel-item { grid-template-columns:1fr; gap:8px; }
+    .em { grid-template-columns:1fr auto 1fr; }
+    .em select { grid-column:1 / -1; }
+    .two { grid-template-columns:1fr; }
+  }
+
+  footer { text-align:center; padding:0 0 60px; font-size:10px; letter-spacing:.12em; color:var(--g-55); }
+  body.on-home footer { display:none; }
+
+  @media (max-width:980px) and (min-width:721px) {
+    header { grid-template-columns:1fr auto; grid-template-areas:"logo lang" "nav nav"; gap:14px; padding:18px 22px 14px; }
+    .mini-logo { grid-area:logo; } .lang { grid-area:lang; } nav { grid-area:nav; }
+    .page { padding-top:160px; }
+  }
+  @media (max-width:720px) {
+    header { grid-template-columns:1fr auto; grid-template-areas:"logo lang" "nav nav"; gap:12px 10px; padding:14px 12px 12px; }
+    .mini-logo { grid-area:logo; height:20px; }
+    body.on-home .mini-logo { opacity:0; }
+    .lang { grid-area:lang; }
+    .lang > button { padding:6px 10px; font-size:10px; }
+    nav { grid-area:nav; gap:5px; flex-wrap:nowrap; }
+    nav a { min-width:0; padding:9px 8px; font-size:8.5px; letter-spacing:.14em; text-indent:.14em; border-radius:9px; }
+    .page { padding-top:130px; }
+    .wall { grid-template-columns:repeat(4,1fr); }
+    .hero .logo { margin-bottom:40px; }
+    .hero h1 { font-size:13.5px; letter-spacing:.22em; text-indent:.22em; }
+    .page { padding-top:120px; }
+    .row { gap:4px; margin-bottom:4px; }
+    .card .role { display:none; }
+    .lightbox { flex-direction:column; gap:18px; }
+    .lightbox img { max-width:78vw; max-height:56vh; }
+    .lb-info { text-align:center; }
+    .lb-info .tags { justify-content:center; }
+    .lb-info h2 { font-size:20px; }
+  }
+
+  /* ---- 시안5 ---- */
+  /* 분류 단추: 위 메뉴와 같은 모양 */
+  .filters { gap:10px; margin:34px 0 34px; }
+  .filters button { min-width:96px; padding:10px 16px; border-radius:9px; border:2px solid var(--g-55); font-size:10.5px; font-weight:600; letter-spacing:.32em; text-indent:.32em; color:var(--g-dd); }
+  .filters button:hover { border-color:var(--g-99); color:var(--g-ff); }
+  .filters button.is-on { background:var(--g-ff); color:var(--g-00); border-color:var(--g-ff); }
+  /* 카드: 마우스 올리면 포스터가 커짐 (Notorious DIT 방식) */
+  .grid, .row { overflow:visible; }
+  .ad-rest { max-width:980px; margin:34px auto 0; text-align:center; font-size:13px; line-height:2; color:var(--g-8a); word-break:keep-all; }
+  .sub-h.top { margin-top:6px; }
+  .sub-h { margin:56px 0 18px; font-size:13px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--g-8a); text-align:center; }
+  .card { overflow:hidden; cursor:pointer; transition:transform .35s var(--ease), box-shadow .35s; will-change:transform; }
+  .card img, .card:hover img { transform:none !important; filter:none; }
+  .card:hover { transform:scale(1.165); z-index:3; box-shadow:0 18px 50px rgba(0,0,0,.75); }
+  .card .cap { inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:12px; background:rgba(0,0,0,.55); transform:none; }
+  .card .cap strong { font-size:12.5px; font-weight:600; letter-spacing:.12em; line-height:1.5; text-shadow:0 1px 8px rgba(0,0,0,.6); }
+  .card .cap span { margin-top:6px; font-size:9.5px; letter-spacing:.22em; color:#ddd; }
+  .card .cap em.kind { margin-top:7px; font-style:normal; font-size:9px; letter-spacing:.2em; color:#fff; padding:2px 7px 2px 8px; border:1px solid rgba(255,255,255,.55); border-radius:2px; }
+  .card .cap em.kind + span { margin-top:6px; }
+  .lb-ext { display:inline-block; margin-left:10px; padding:4px 12px; border:1px solid rgba(255,255,255,.6); border-radius:999px; font-size:11px; letter-spacing:.12em; color:#fff; text-decoration:none; transition:background .2s, color .2s; }
+  .lb-ext:hover { background:#fff; color:#000; }
+  .card .role { display:none; }
+  /* 영상 카드: 재생 단추 모양 */
+  .card { container-type:size; }
+  .row { gap:5px; margin-bottom:5px; justify-content:center; }
+  .row.ads { justify-content:flex-start; }
+  .row.ads .card img { width:100%; height:100%; object-fit:cover; }
+  .card { border-radius:11px; background:#0c0c0c; box-shadow:0 0 0 1px rgba(255,255,255,.04) inset; }
+  .card img { border-radius:inherit; }
+  @media (max-width:600px) { .row { gap:3px; margin-bottom:3px; } .card { border-radius:7px; } }
+  @media (hover:none) { @container (max-width:130px) { .card .cap { display:none; } } }
+  .grid.noanim .card { animation:none; }
+  .card .play { left:50%; top:50%; width:clamp(30px, 21cqw, 58px); height:auto; aspect-ratio:58/40; margin:0; transform:translate(-50%,-50%); border-radius:22% / 32%; background:rgba(0,0,0,.6); border:0; transition:left .3s var(--ease), top .3s var(--ease), width .3s var(--ease), background .25s, transform .3s var(--ease); z-index:2; }
+  .card .play::after { inset:0; left:0; top:0; border:0; background:#fff; clip-path:polygon(40% 27%, 40% 73%, 68% 50%); }
+  .card.is-video:hover { transform:scale(1.07); }
+  /* 올리면 단추가 작아져 왼쪽 위로 비켜서 제목을 가리지 않음 */
+  .card.is-video:hover .play { left:8px; top:8px; width:clamp(24px, 13cqw, 34px); transform:none; background:#e62117; }
+  .card.is-video .cap { background:linear-gradient(transparent 30%, rgba(0,0,0,.88)); justify-content:flex-end; padding:8px 8px 10px; }
+  .card.is-video .cap strong { font-size:clamp(9.5px, 4.6cqw, 12.5px); letter-spacing:.06em; line-height:1.4; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .card.is-video .cap em.kind { margin-top:5px; font-size:clamp(7.5px, 3.2cqw, 9px); padding:1px 5px 1px 6px; letter-spacing:.12em; }
+  .card.is-video .cap span { margin-top:4px; font-size:clamp(8px, 3.4cqw, 9.5px); letter-spacing:.14em; }
+  @media (hover:none) { .card:hover { transform:none; } .card .cap { opacity:1; background:linear-gradient(transparent 40%, rgba(0,0,0,.85)); justify-content:flex-end; } }
+  /* DI 쇼릴 */
+  .feature { position:relative; width:min(100%, 1200px); margin:0 auto 40px; aspect-ratio:2.4/1; border-radius:6px; overflow:hidden; background:#000; }
+  .feature iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .feature .feat-vid { position:absolute; inset:0; }
+  .feat-play { all:unset; position:absolute; inset:0; cursor:pointer; display:block; }
+  .feat-play img { width:100%; height:100%; object-fit:cover; display:block; filter:brightness(.7); transition:filter .3s; }
+  .feat-play:hover img { filter:brightness(.85); }
+  .bigplay { position:absolute; left:50%; top:50%; width:84px; height:58px; margin:-29px 0 0 -42px; border-radius:16px; background:rgba(0,0,0,.65); transition:background .25s, transform .25s; }
+  .bigplay::after { content:""; position:absolute; left:33px; top:16px; border-left:22px solid #fff; border-top:13px solid transparent; border-bottom:13px solid transparent; }
+  .feat-play:hover .bigplay { background:#e62117; transform:scale(1.08); }
+  .feat-cap { position:absolute; left:0; right:0; bottom:22px; text-align:center; font-size:11px; letter-spacing:.4em; text-indent:.4em; color:#eee; }
+  /* ABOUT: 가운데 정렬, 띠 사진 + 글 */
+  .ab-banner { position:relative; width:min(100%, 960px); margin:46px auto 0; min-height:min(56vw, 540px); overflow:hidden; border-radius:6px; display:grid; place-items:end center; }
+  .ab-over { position:relative; padding:clamp(36px,7vw,72px) 22px clamp(30px,7.4vw,86px); text-align:center; text-shadow:0 1px 14px rgba(var(--bgc),.6); }
+  .ab-banner .ab-text { margin-top:clamp(20px,3vw,34px); }
+  .ab-banner .ab-text p { color:#e2e2e2; word-break:keep-all; }
+  .ab-banner img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 60%; filter:brightness(.36) saturate(.8); }
+  .ab-banner span { display:block; text-align:center; font-size:clamp(20px,3.2vw,34px); font-weight:700; letter-spacing:.28em; text-indent:.28em; }
+  .ab-text { max-width:640px; margin:44px auto 0; text-align:center; }
+  .ab-text h3 { font-size:clamp(20px,2.6vw,28px); font-weight:600; line-height:1.5; }
+  .ab-text p { margin-top:18px; font-size:15px; line-height:1.95; color:var(--g-cf); }
+  .ab-text .btn-o { margin-top:26px; }
+  .ab-sec { margin-top:110px; }
+  .ab-h { text-align:center; margin-bottom:34px; }
+  .ab-h h3 { margin-top:10px; font-size:22px; font-weight:600; }
+  .svc-list { max-width:860px; margin:0 auto; border-top:1px solid var(--g-22); }
+  .svc-list a { display:grid; grid-template-columns:44px 210px 1fr 96px; gap:18px; align-items:baseline; padding:26px 6px; border-bottom:1px solid var(--g-22); transition:background .25s; }
+  .svc-list a:hover { background:var(--g-0b); }
+  .svc-list .no { font-size:10px; letter-spacing:.3em; color:var(--g-66); }
+  .svc-list h4 { font-size:18px; font-weight:600; }
+  .svc-list h4 small { display:block; margin-top:5px; font-size:10px; font-weight:500; letter-spacing:.26em; color:var(--dim); }
+  .svc-list p { font-size:14px; line-height:1.8; color:var(--g-b5); }
+  .svc-list .go { position:static; text-align:right; font-size:11px; color:var(--g-77); white-space:nowrap; }
+  .svc-list a:hover .go { color:var(--g-ff); }
+  .ab-room { position:relative; width:min(100%, 960px); margin:0 auto; aspect-ratio:3/2; overflow:hidden; border-radius:6px; }
+  .ab-room img { position:absolute; inset:0; opacity:0; transform:scale(1.04); transition:opacity 1.1s ease, transform 5s ease-out; }
+  .ab-room img.is-on { opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce) { .ab-room img { transition:opacity .3s; transform:none; } }
+  .ab-room img { width:100%; height:100%; object-fit:cover; object-position:center 55%; }
+  .ab-icons { justify-content:center; margin:90px 0 10px; }
+  @media (max-width:760px) {
+    .svc-list a { grid-template-columns:34px 1fr; }
+    .svc-list p, .svc-list .go { grid-column:2; }
+    .svc-list .go { text-align:left; }
+    .ab-room { aspect-ratio:3/2; }
+  }
+  /* SOFTWARE: 프로그램 목록 */
+  .apps { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:42px; }
+  .app-tile { font:inherit; color:inherit; display:flex; align-items:center; gap:14px; min-width:300px; padding:14px 18px; border:1px solid var(--g-2a); border-radius:12px; background:var(--g-07); cursor:pointer; text-align:left; transition:border-color .2s, background .2s; }
+  .app-tile img { width:44px; height:44px; }
+  .app-tile b { display:block; font-size:15px; font-weight:600; }
+  .app-tile small { display:block; margin-top:3px; font-size:11.5px; color:var(--dim); }
+  .app-tile em { margin-left:auto; font-style:normal; font-size:10px; font-weight:700; letter-spacing:.06em; padding:4px 8px; border-radius:5px; background:var(--gold); color:var(--g-00); }
+  .app-tile:hover { border-color:var(--g-55); }
+  .app-tile.is-on { border-color:var(--g-ff); background:var(--g-0e); }
+  .app-detail { display:none; }
+  .app-detail.is-on { display:block; }
+
+  /* 첫 화면 배경 영상 */
+  .hero-video { position:absolute; inset:0; overflow:hidden; z-index:0; }
+  .hero-video video { position:absolute; left:50%; top:50%; width:100%; height:100%; object-fit:cover; transform:translate(-50%,-50%) scale(1.36); filter:saturate(.85) brightness(.62); }
+  #home.has-video .wall { display:none; }
+  #home.has-video::after { background:radial-gradient(ellipse at center, rgba(var(--bgc),.35) 0%, rgba(var(--bgc),.78) 60%, var(--g-00) 100%); }
+  .motto-pick { margin-top:12px; display:flex; gap:6px; justify-content:center; }
+  .motto-pick button { font:inherit; font-size:10px; color:var(--g-bb); background:rgba(var(--bgc),.5); border:1px solid var(--g-55); border-radius:999px; padding:4px 10px; cursor:pointer; }
+  .motto-pick button.is-on { background:var(--gold); border-color:var(--gold); color:var(--g-00); font-weight:700; }
+
+  /* 언어별 글꼴 */
+  html[lang=ja] body { font-family:Pretendard,"Hiragino Sans","Yu Gothic",sans-serif; }
+  html[lang=zh] body { font-family:Pretendard,"PingFang SC","Microsoft YaHei",sans-serif; }
+  .gal { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:8px; }
+  .gal img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:4px; }
+  .sec.gal { margin-top:8px; }
+  @media (max-width:720px) { .gal { grid-template-columns:1fr 1fr; } .gal img:first-child { grid-column:1 / -1; } }
+  .about-hero img { filter:brightness(.5) !important; }
+  .room .pics img:nth-child(2) { grid-column:auto !important; }
+  .room .pics img { aspect-ratio:3/2 !important; }
+  /* 영상 크게 보기 */
+  .lightbox .vid { display:none; width:min(86vw, calc(70vh * 16 / 9)); aspect-ratio:16/9; background:#000; border-radius:6px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.6); }
+  .lightbox .vid iframe { width:100%; height:100%; border:0; display:block; }
+  /* 자체 영상 조작반: 유튜브 화면 위 가림을 없애고, 마우스 올렸을 때만 보임 */
+  .yp { position:relative; width:100%; height:100%; background:#000; outline:none; user-select:none; }
+  .yp-media, .yp-media iframe, .yp-media video { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+  .yp { overflow:hidden; }
+  /* 유튜브가 처음 몇 초 띄우는 제목줄·아래 줄을 틀 밖으로 밀어냄: 틀보다 위아래로 큰 화면이면 영상은 가운데 그대로, 줄은 잘려 나감 */
+  .lightbox .vid .yp-media iframe, .yp-media iframe { pointer-events:none; top:-300px; bottom:auto; height:calc(100% + 600px); }
+  .yp-click { position:absolute; inset:0; cursor:pointer; }
+  .yp.hide .yp-click { cursor:none; }
+  .yp-bar { position:absolute; left:0; right:0; bottom:0; padding:34px 14px 8px; background:linear-gradient(transparent, rgba(0,0,0,.7)); transition:opacity .15s; }
+  .yp.hide .yp-bar { opacity:0; pointer-events:none; }
+  .yp-prog { position:relative; height:4px; background:rgba(255,255,255,.25); cursor:pointer; margin-bottom:6px; transition:height .1s; }
+  .yp-prog:hover, .yp.drag .yp-prog { height:6px; }
+  .yp-buf { position:absolute; left:0; top:0; bottom:0; background:rgba(255,255,255,.35); }
+  .yp-play { position:absolute; left:0; top:0; bottom:0; background:#e62117; }
+  .yp-knob { position:absolute; top:50%; width:13px; height:13px; margin:-6.5px 0 0 -6.5px; border-radius:50%; background:#e62117; transform:scale(0); transition:transform .1s; }
+  .yp-prog:hover .yp-knob, .yp.drag .yp-knob { transform:scale(1); }
+  .yp-tip { position:absolute; bottom:14px; transform:translateX(-50%); font-size:11px; padding:2px 6px; background:rgba(0,0,0,.8); border-radius:3px; opacity:0; pointer-events:none; white-space:nowrap; }
+  .yp-prog:hover .yp-tip { opacity:1; }
+  .yp-row { display:flex; align-items:center; gap:4px; height:36px; }
+  .yp-b { width:36px; height:36px; padding:0; border:0; background:none; cursor:pointer; fill:#fff; display:flex; align-items:center; justify-content:center; }
+  .yp-b svg { width:30px; height:30px; }
+  .yp-set svg { transition:transform .25s; } .yp-set.spin svg { transform:rotate(30deg); }
+  .yp-vol { display:flex; align-items:center; }
+  .yp-vs { width:0; opacity:0; transition:width .2s, opacity .2s; accent-color:#fff; }
+  .yp-vol:hover .yp-vs { width:70px; opacity:1; margin-right:6px; }
+  .yp-time { font-size:12.5px; color:#eee; font-variant-numeric:tabular-nums; margin-left:4px; }
+  .yp-sp { flex:1; }
+  .yp-badge { font-size:9px; font-weight:700; color:#fff; background:#e62117; padding:0 3px; border-radius:2px; }
+  .yp-flash { position:absolute; left:50%; top:50%; width:56px; height:56px; margin:-28px 0 0 -28px; border-radius:50%; background:rgba(0,0,0,.45); fill:#fff; color:#fff; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; }
+  .yp-flash svg { width:36px; height:36px; }
+  .yp-flash.go { animation:ypFlash .45s ease-out; }
+  @keyframes ypFlash { from { opacity:1; transform:scale(.9); } to { opacity:0; transform:scale(1.3); } }
+  .yp-menu { position:absolute; right:12px; bottom:58px; min-width:220px; padding:6px 0; background:rgba(28,28,28,.92); border-radius:10px; font-size:13px; z-index:2; }
+  .yp-menu button { display:flex; justify-content:space-between; gap:16px; width:100%; padding:9px 16px; border:0; background:none; color:#fff; font:inherit; cursor:pointer; text-align:left; }
+  .yp-menu button:hover { background:rgba(255,255,255,.1); } .yp-menu button.on { font-weight:700; }
+  .yp-menu em { font-style:normal; color:#bbb; } .yp-menu p { margin:6px 16px 8px; font-size:11px; color:#aaa; line-height:1.5; }
+  .yp:fullscreen { width:100vw; height:100vh; }
+  .lightbox.video .vid { display:block; }
+  .lightbox.video #lb-img { display:none; }
+  #lb-img { object-fit:contain; transition:filter .45s var(--ease), opacity .3s var(--ease); }
+  #lb-img.lo { filter:blur(6px) brightness(.92); }
+  #lb-img.blank { opacity:0; }
+  .lightbox .flip { animation:lbFlip .32s var(--ease); }
+  @keyframes lbFlip { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .lightbox.video { flex-direction:column; gap:20px; }
+  .lightbox.video .lb-info { max-width:none; text-align:center; }
+  .lightbox.video .lb-info .tags { justify-content:center; }
+  .lightbox.video .lb-info h2 { margin:8px 0 6px; font-size:20px; }
+  .lb-tr { margin-top:20px; display:inline-flex; align-items:center; gap:9px; font:inherit; font-size:12.5px; font-weight:600; letter-spacing:.08em; color:#fff; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.45); border-radius:999px; padding:10px 18px 10px 15px; cursor:pointer; transition:background .2s, border-color .2s; }
+  .lb-tr[hidden] { display:none; }
+  #lb-tr { margin-right:8px; }
+  #lb-tr + #lb-tr2 { margin-top:10px; }
+  #lb-tr { margin-bottom:0; }
+  .lb-tr::before { content:""; border-left:9px solid #fff; border-top:6px solid transparent; border-bottom:6px solid transparent; }
+  .lightbox.trailer .lb-tr::before { border:0; content:"←"; }
+  .lb-tr:hover { background:rgba(255,255,255,.18); border-color:#fff; }
+  .lb-sb { display:none; margin-top:18px; }
+  .lightbox.has-sb .lb-sb { display:block; }
+  .lb-sb small { display:block; font-size:11px; letter-spacing:.16em; opacity:.6; margin-bottom:8px; }
+  .lightbox .lb-sb img { display:block; width:100%; height:auto; max-width:none; max-height:none; border-radius:3px; box-shadow:none; cursor:zoom-in; transition:opacity .2s; }
+  .lightbox .lb-sb img:hover { opacity:.85; }
+  .lightbox.video .lb-sb, .lightbox.wide .lb-sb { width:min(420px, 72vw); margin:14px auto 0; }
+  .lightbox.has-sb.video .vid { width:min(86vw, calc(56vh * 16 / 9)); }
+  .sb-zoom { position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.96); display:none; align-items:center; justify-content:center; padding:30px; cursor:zoom-out; }
+  .sb-zoom.on { display:flex; }
+  .sb-zoom img { max-width:96vw; max-height:90vh; border-radius:4px; }
+
+  :root { color-scheme:dark light; --g-00:#000000;--g-07:#070707;--g-0b:#0b0b0b;--g-0e:#0e0e0e;--g-11:#111111;--g-16:#161616;--g-1d:#1d1d1d;--g-1f:#1f1f1f;--g-22:#222222;--g-26:#262626;--g-2a:#2a2a2a;--g-33:#333333;--g-3a:#3a3a3a;--g-44:#444444;--g-55:#555555;--g-66:#666666;--g-6d:#6d6d6d;--g-77:#777777;--g-88:#888888;--g-8a:#8a8a8a;--g-99:#999999;--g-9a:#9a9a9a;--g-a9:#a9a9a9;--g-b5:#b5b5b5;--g-bb:#bbbbbb;--g-bd:#bdbdbd;--g-cc:#cccccc;--g-cf:#cfcfcf;--g-d8:#d8d8d8;--g-dd:#dddddd;--g-e0:#e0e0e0;--g-e6:#e6e6e6;--g-ec:#ececec;--g-ee:#eeeeee;--g-ff:#ffffff;--fgc:255,255,255;--bgc:0,0,0;--gold:#e0a94a;--gold2:#6b5326; }
+  @media (prefers-color-scheme: light) { :root { --g-00:#ffffff;--g-07:#f8f8f8;--g-0b:#f4f4f4;--g-0e:#f1f1f1;--g-11:#eeeeee;--g-16:#e9e9e9;--g-1d:#e2e2e2;--g-1f:#e0e0e0;--g-22:#dddddd;--g-26:#d9d9d9;--g-2a:#d5d5d5;--g-33:#cccccc;--g-3a:#c5c5c5;--g-44:#bbbbbb;--g-55:#aaaaaa;--g-66:#999999;--g-6d:#929292;--g-77:#888888;--g-88:#777777;--g-8a:#757575;--g-99:#666666;--g-9a:#656565;--g-a9:#565656;--g-b5:#4a4a4a;--g-bb:#444444;--g-bd:#424242;--g-cc:#333333;--g-cf:#303030;--g-d8:#272727;--g-dd:#222222;--g-e0:#1f1f1f;--g-e6:#191919;--g-ec:#131313;--g-ee:#111111;--g-ff:#000000;--fgc:0,0,0;--bgc:255,255,255;--gold:#a8700f;--gold2:#d9b877; }
+    .card, .lightbox, .sb-zoom, .feature, .draft-note, .ab-banner, .about-hero { --g-00:#000000;--g-07:#070707;--g-0b:#0b0b0b;--g-0e:#0e0e0e;--g-11:#111111;--g-16:#161616;--g-1d:#1d1d1d;--g-1f:#1f1f1f;--g-22:#222222;--g-26:#262626;--g-2a:#2a2a2a;--g-33:#333333;--g-3a:#3a3a3a;--g-44:#444444;--g-55:#555555;--g-66:#666666;--g-6d:#6d6d6d;--g-77:#777777;--g-88:#888888;--g-8a:#8a8a8a;--g-99:#999999;--g-9a:#9a9a9a;--g-a9:#a9a9a9;--g-b5:#b5b5b5;--g-bb:#bbbbbb;--g-bd:#bdbdbd;--g-cc:#cccccc;--g-cf:#cfcfcf;--g-d8:#d8d8d8;--g-dd:#dddddd;--g-e0:#e0e0e0;--g-e6:#e6e6e6;--g-ec:#ececec;--g-ee:#eeeeee;--g-ff:#ffffff;--fgc:255,255,255;--bgc:0,0,0;--gold:#e0a94a;--gold2:#6b5326; --ink:#ececec; --dim:#8a8a8a; --line:rgba(255,255,255,.55); color:#ececec; }
+    .mini-logo img, img.logo { filter:invert(1); }
+  }
+  body { background:transparent; }
+  .wall { opacity:.35; }
+  #bg-pat { position:fixed; inset:0; z-index:-1; pointer-events:none; background:#000 url(img3/bg-dark.jpg) center / cover no-repeat; }
+  @media (prefers-color-scheme: light) { #bg-pat { background:#fff url(img3/bg-light.jpg) center / cover no-repeat; } }
+</style>
+</head>
+<body class="on-home">
+<div id="bg-pat" aria-hidden="true"></div>
+<header>
+  <a class="mini-logo" href="#home" data-go="home" aria-label="처음으로"><img src="img/logo-white.png" alt="AlterPictures"></a>
+  <nav>
+    <a href="#home" data-go="home">HOME</a>
+    <a href="#about" data-go="about">ABOUT</a>
+    <a href="#credits" data-go="credits">CREDITS</a>
+    <a href="#software" data-go="software">SOFTWARE</a>
+    <a href="#contact" data-go="contact">CONTACT</a>
+  </nav>
+  <div class="lang" id="lang">
+    <button type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.6 4.2 2.6 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.4 5.7 5.4 8S6 12.5 8 14.5"/></svg><span id="lang-cur">KO</span></button>
+    <ul role="menu">
+      <li><button type="button" data-l="ko" class="is-on">한국어</button></li>
+      <li><button type="button" data-l="en">English</button></li>
+      <li><button type="button" data-l="ja">日本語</button></li>
+      <li><button type="button" data-l="zh">简体中文</button></li>
     </ul>
   </div>
 </header>
 
-<main id="top">
-
-  <!-- 첫 화면 슬라이드 -->
-  <section class="carousel hero" data-interval="3000" aria-label="대표 이미지" data-i18n-attr="aria-label:index.hero_aria">
-    <div class="slides">
-      <div class="slide is-active" data-interval="5500"><img src="assets/img/hero-01.webp?v=261208b" alt="" width="1920" height="913"></div>
-      <div class="slide" data-interval="3500"><img src="assets/img/hero-03.webp" alt="" width="1920" height="913" loading="lazy"></div>
-      <div class="slide" data-interval="3200"><img src="assets/img/hero-04.webp" alt="" width="1920" height="913" loading="lazy"></div>
-      <div class="slide" data-interval="3000"><img src="assets/img/hero-02.webp" alt="" width="1920" height="913" loading="lazy"></div>
-      <div class="slide" data-interval="2400"><img src="assets/img/hero-05.webp" alt="" width="1920" height="913" loading="lazy"></div>
-    </div>
-    <button class="arrow prev" type="button" aria-label="이전" data-i18n-attr="aria-label:common.prev"></button>
-    <button class="arrow next" type="button" aria-label="다음" data-i18n-attr="aria-label:common.next"></button>
-    <ol class="dots"></ol>
-  </section>
-
-  <!-- SOFTWARE 소개 배너 -->
-  <section class="sw-banner" aria-label="Software 소개" data-i18n-attr="aria-label:index.sw_aria">
-    <div class="container">
-      <a class="sw-box" href="software/">
-        <img src="assets/img/app-metadata-extractor.png" alt="" width="64" height="64">
-        <span class="sw-text">
-          <span class="sw-label" data-i18n="index.sw_label">SOFTWARE · 무료 베타</span>
-          <strong class="sw-name">AlterPictures Metadata Extractor 2.9</strong>
-          <span class="sw-desc" data-i18n="index.sw_desc">촬영 원본 클립을 읽어 편집실·후반 전달용 리포트를 만드는 macOS 앱</span>
-        </span>
-        <span class="btn sw-btn" data-i18n="index.sw_btn">자세히 보기</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- PORTFOLIO -->
-  <section class="head head-main" id="portfolio">
-    <div class="container">
-      <h2 class="title-xl">P O R T F O L I O</h2>
-      <p class="title-sub" data-i18n="index.portfolio_sub">사업분야</p>
-    </div>
-  </section>
-  <div class="divider"><div class="container"><hr></div></div>
-
-  <!-- DIT -->
-  <section class="head" id="dit">
-    <div class="container">
-      <h3 class="title">DIT <br>Digital Imaging Technician</h3>
-      <p class="lead" data-i18n="index.dit_lead">전문 데이터 매니저가 풍부한 현장 경험으로 촬영 데이터를 안전하게 백업·관리합니다. <br>또한 타임코드 제너레이터를 관리하고 동시녹음 사운드와 싱크를 맞춰 편집용으로 컨버팅해, 후반작업이 수월하도록 돕습니다.</p>
-    </div>
-  </section>
-  <section class="carousel showcase" data-interval="3500" aria-label="DIT 작품" data-i18n-attr="aria-label:index.dit_aria">
-    <div class="container">
-      <div class="slides">
-        <div class="slide is-active"><img src="assets/img/dit-00.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.dit_alt"></div>
-        <div class="slide"><img src="assets/img/dit-01.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.dit_alt"></div>
-        <div class="slide"><img src="assets/img/dit-02.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.dit_alt"></div>
-        <div class="slide"><img src="assets/img/dit-03.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.dit_alt"></div>
-        <div class="slide"><img src="assets/img/dit-04.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.dit_alt"></div>
-        <div class="slide"><img src="assets/img/dit-05.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.dit_alt"></div>
-        <div class="slide"><img src="assets/img/dit-06.webp" alt="DIT 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.dit_alt"></div>
+<main>
+  <section class="screen" id="home">
+    <div class="wall" aria-hidden="true"></div>
+    <div class="hero">
+      <img class="logo" src="img/logo-white.png" alt="AlterPictures" width="680" height="240">
+      <h1>DIT · DI · PRODUCTION</h1>
+      <h1 class="h1b">VFX · EDIT · STORYBOARD</h1>
+      <div class="city">SEOUL, KOREA</div>
+      <div class="motto" id="motto">WE KEEP WHAT YOU SHOOT.</div>
+      <div class="icons">
+        <a href="mailto:alterpictures@naver.com" aria-label="이메일"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg></a>
+        <a href="tel:01095555993" aria-label="전화"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></a>
+        <a href="https://www.youtube.com/@AlterPicturesKR" target="_blank" rel="noopener" aria-label="유튜브"><svg viewBox="0 0 24 24"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.3-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.8.3c-.4.1-1.4.1-2.3 1C1.2 5.6 1 7.2 1 7.2S.8 9 .8 10.9v1.8c0 1.9.2 3.7.2 3.7s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.6.2 7.6.2s4.6 0 7.8-.3c.4-.1 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.7v-1.8C23.2 9 23 7.2 23 7.2zM9.7 14.6V8.4l6 3.1-6 3.1z"/></svg></a>
       </div>
-      <button class="arrow prev" type="button" aria-label="이전" data-i18n-attr="aria-label:common.prev"></button>
-      <button class="arrow next" type="button" aria-label="다음" data-i18n-attr="aria-label:common.next"></button>
-      <ol class="dots"></ol>
+      <a class="scroll-hint" href="#credits" data-go="credits"><span data-t="hero.more">참여 작품 보기 →</span></a>
     </div>
   </section>
-  <div class="divider fade"><div class="container"><hr></div></div>
 
-  <!-- EDIT -->
-  <section class="head head-text" id="edit">
-    <div class="container">
-      <h3 class="title" data-i18n="index.edit_title">편집 EDIT</h3>
-      <p class="lead" data-i18n="index.edit_lead">오랜 경험을 바탕으로 촬영본에 작품의 호흡과 리듬을 불어넣는 편집을 합니다.</p>
-    </div>
-  </section>
-  <section class="carousel showcase" data-interval="3500" aria-label="편집 작품" data-i18n-attr="aria-label:index.edit_aria">
-    <div class="container">
-      <div class="slides">
-        <div class="slide is-active"><img src="assets/img/edit-01.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.edit_alt"></div>
-        <div class="slide"><img src="assets/img/edit-02.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.edit_alt"></div>
-        <div class="slide"><img src="assets/img/edit-03.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.edit_alt"></div>
-        <div class="slide"><img src="assets/img/edit-04.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.edit_alt"></div>
-        <div class="slide"><img src="assets/img/edit-05.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.edit_alt"></div>
-        <div class="slide"><img src="assets/img/edit-06.webp" alt="편집 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.edit_alt"></div>
+  <section class="screen" id="credits">
+    <div class="page">
+      <h2 class="page-title">CREDITS</h2>
+      <div class="filters" id="filters"></div>
+      <div class="feature" id="feature" hidden>
+        <button type="button" class="feat-play" id="feat-play" aria-label="DI 영상 재생"><img src="img2/di-z4aiRht-3kY.jpg" alt=""><span class="bigplay" aria-hidden="true"></span><span class="feat-cap"><span data-t="di.reel">DI 색보정 쇼릴</span></span></button>
       </div>
-      <button class="arrow prev" type="button" aria-label="이전" data-i18n-attr="aria-label:common.prev"></button>
-      <button class="arrow next" type="button" aria-label="다음" data-i18n-attr="aria-label:common.next"></button>
-      <ol class="dots"></ol>
+      <div class="grid" id="grid"></div>
     </div>
   </section>
-  <div class="divider"><div class="container"><hr></div></div>
 
-  <!-- STORYBOARD -->
-  <section class="head" id="storyboard">
-    <div class="container">
-      <h3 class="title">STORYBOARD (WEBTOON)</h3>
-      <p class="lead" data-i18n="index.sb_lead">영화·드라마 등 다양한 영상의 콘티(스토리보드)를 제작합니다. <br>애니메이션 기반의 웹툰 제작도 함께합니다.</p>
-    </div>
-  </section>
-  <section class="carousel showcase" data-interval="3500" aria-label="스토리보드 작품" data-i18n-attr="aria-label:index.sb_aria">
-    <div class="container">
-      <div class="slides">
-        <div class="slide is-active"><img src="assets/img/storyboard-01.webp" alt="스토리보드 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.sb_alt"></div>
-        <div class="slide"><img src="assets/img/storyboard-02.webp" alt="스토리보드 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.sb_alt"></div>
-        <div class="slide"><img src="assets/img/storyboard-03.webp" alt="스토리보드 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.sb_alt"></div>
-        <div class="slide"><img src="assets/img/storyboard-04.webp" alt="스토리보드 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.sb_alt"></div>
+  <section class="screen" id="about">
+    <div class="page">
+      <h2 class="page-title">ABOUT</h2>
+      <div class="ab-banner"><img src="img2/office-4.jpg" alt="얼터픽쳐스 로고 간판이 있는 회의실"><div class="ab-over"><span>ALTERPICTURES</span>
+      <div class="ab-text">
+        <h3 data-t="about.h">촬영 데이터는 안전하게,<br>워크플로는 매끄럽게.</h3>
+        <p data-t="about.p">얼터픽쳐스는 현장 DIT와 데이터 관리, 후반작업을 맡는 팀입니다. OTT·영화·드라마·예능·광고 현장에서 쌓은 경험으로 작품마다 맞는 워크플로를 설계하고, 촬영본을 마지막 화면까지 안전하게 지킵니다.</p>
+      </div></div></div>
+      <div class="ab-sec">
+        <div class="ab-h"><span class="kicker">WHAT WE DO</span><h3 data-t="about.wwd">하는 일</h3></div>
+        <div class="svc-list"><a href="#credits" data-go="credits" data-cat="DIT"><span class="no">01</span><h4>DIT<small>Digital Imaging Technician</small></h4><p data-t="svc.DIT.d">전문 데이터 매니저가 풍부한 현장 경험으로 촬영 데이터를 안전하게 백업·관리합니다. 타임코드 제너레이터를 관리하고 동시녹음 사운드와 싱크를 맞춰 편집용으로 컨버팅해, 후반작업이 수월하도록 돕습니다.</p><span data-t="svc.go" class="go">작품 보기 →</span></a><a href="#credits" data-go="credits" data-cat="DI"><span class="no">02</span><h4><span data-t="svc.DI.n">DI 색보정</span><small>COLOR GRADING</small></h4><p data-t="svc.DI.d">영화·영상물의 DI 색보정과 DCP 제작을 진행합니다.</p><span data-t="svc.go" class="go">작품 보기 →</span></a><a href="#credits" data-go="credits" data-cat="PROD"><span class="no">03</span><h4><span data-t="svc.PROD.n">제작</span><small>PRODUCTION</small></h4><p data-t="svc.PROD.d">최고의 현장을 지향합니다. 스태프가 촬영에 집중할 수 있는 환경을 만들고, 작품의 완성도를 높이는 제작(프로덕션)을 진행합니다.</p><span data-t="svc.go" class="go">작품 보기 →</span></a><a href="#credits" data-go="credits" data-cat="VFX"><span class="no">04</span><h4>CG · VFX<small>VISUAL EFFECTS</small></h4><p data-t="svc.VFX.d">VFX 슈퍼바이저가 프리프로덕션부터 포스트프로덕션까지 전 과정을 직접 맡아 완성도 높은 결과물을 만들고, VFX 프로듀서가 안정적인 일정 관리로 기한에 맞춰 납품합니다.</p><span data-t="svc.go" class="go">작품 보기 →</span></a><a href="#credits" data-go="credits" data-cat="EDIT"><span class="no">05</span><h4><span data-t="svc.EDIT.n">편집</span><small>EDITING</small></h4><p data-t="svc.EDIT.d">오랜 경험을 바탕으로 촬영본에 작품의 호흡과 리듬을 불어넣는 편집을 합니다.</p><span data-t="svc.go" class="go">작품 보기 →</span></a><a href="#credits" data-go="credits" data-cat="SB"><span class="no">06</span><h4><span data-t="svc.SB.n">콘티</span><small>STORYBOARD · WEBTOON</small></h4><p data-t="svc.SB.d">영화·드라마 등 다양한 영상의 콘티(스토리보드)를 제작합니다. 애니메이션 기반의 웹툰 제작도 함께합니다.</p><span data-t="svc.go" class="go">작품 보기 →</span></a><a href="#credits" data-go="credits" data-cat="PROMO"><span class="no">07</span><h4><span data-t="svc.PROMO.n">홍보 영상</span><small>CORPORATE VIDEO</small></h4><p data-t="svc.PROMO.d">기업 홍보 영상을 기획부터 제작까지 직접 맡아 진행합니다.</p><span data-t="svc.go" class="go">작품 보기 →</span></a></div>
       </div>
-      <button class="arrow prev" type="button" aria-label="이전" data-i18n-attr="aria-label:common.prev"></button>
-      <button class="arrow next" type="button" aria-label="다음" data-i18n-attr="aria-label:common.next"></button>
-      <ol class="dots"></ol>
-    </div>
-  </section>
-  <div class="divider"><div class="container"><hr></div></div>
-
-  <!-- PRODUCTION -->
-  <section class="head" id="production">
-    <div class="container">
-      <h3 class="title">PRODUCTION</h3>
-      <p class="lead" data-i18n="index.prod_lead">최고의 현장을 지향합니다. <br>스태프가 촬영에 집중할 수 있는 환경을 만들고, <br>작품의 완성도를 높이는 현장 제작(프로덕션)을 진행합니다.</p>
-    </div>
-  </section>
-  <section class="carousel showcase" data-interval="3500" aria-label="프로덕션 작품" data-i18n-attr="aria-label:index.prod_aria">
-    <div class="container">
-      <div class="slides">
-        <div class="slide is-active"><img src="assets/img/production-01.webp" alt="프로덕션 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.prod_alt"></div>
-        <div class="slide"><img src="assets/img/production-02.webp" alt="프로덕션 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.prod_alt"></div>
+      <div class="ab-sec">
+        <div class="ab-h"><span class="kicker">SCREENING ROOM</span><h3 data-t="room.t">상영실 대관</h3></div>
+        <div class="ab-room" id="ab-room"><img class="is-on" src="img2/office-3.jpg" alt="얼터픽쳐스 색보정실" loading="lazy"><img src="img2/office-2.jpg" alt="얼터픽쳐스 상영실" loading="lazy"></div>
+        <div class="ab-text"><p data-t="room.p">시네마 영사기를 갖춘 상영실을 대관해 드리며, 영화·영상물의 DI 색보정과 DCP 제작도 진행합니다.</p>
+          <a class="btn-o" href="#contact" data-go="contact"><span data-t="room.btn">대관 문의하기</span></a></div>
       </div>
-      <button class="arrow prev" type="button" aria-label="이전" data-i18n-attr="aria-label:common.prev"></button>
-      <button class="arrow next" type="button" aria-label="다음" data-i18n-attr="aria-label:common.next"></button>
-      <ol class="dots"></ol>
-    </div>
-  </section>
-  <div class="divider"><div class="container"><hr></div></div>
-
-  <!-- DI -->
-  <section class="head head-tight" id="di">
-    <div class="container">
-      <h3 class="title">DI Color grading</h3>
-    </div>
-  </section>
-  <section class="video-single">
-    <div class="container">
-      <div class="video-frame">
-        <iframe src="https://www.youtube-nocookie.com/embed/z4aiRht-3kY?rel=0" title="DI 컬러 그레이딩 영상" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen data-i18n-attr="title:index.di_iframe_title"></iframe>
-      </div>
-    </div>
-  </section>
-  <div class="divider"><div class="container"><hr></div></div>
-
-  <!-- VFX -->
-  <section class="head" id="vfx">
-    <div class="container">
-      <h3 class="title">CG / VFX</h3>
-      <p class="lead" data-i18n="index.vfx_lead">VFX 슈퍼바이저가 프리프로덕션부터 포스트프로덕션까지 전 과정을 직접 맡아 완성도 높은 결과물을 만들고, <br>VFX 프로듀서가 안정적인 스케줄 관리로 일정에 맞춰 납품합니다.</p>
-    </div>
-  </section>
-  <section class="carousel showcase" aria-label="CG / VFX 작품" data-i18n-attr="aria-label:index.vfx_aria">
-    <div class="container">
-      <div class="slides">
-        <div class="slide is-active"><img src="assets/img/vfx-01.webp" alt="CG / VFX 참여 작품" width="1920" height="757" loading="lazy" data-i18n-attr="alt:index.vfx_alt"></div>
-      </div>
-    </div>
-  </section>
-  <div class="divider"><div class="container"><hr></div></div>
-
-  <!-- 기업홍보 영상 -->
-  <section class="head head-60" id="promo">
-    <div class="container">
-      <h3 class="title" data-i18n="index.promo_title">기업 홍보 영상</h3>
-      <p class="lead" data-i18n="index.promo_lead">기업 홍보 영상을 기획부터 제작까지 직접 맡아 진행합니다.</p>
-    </div>
-  </section>
-  <section class="videos">
-    <div class="container">
-      <ul class="video-grid">
-        <li><a href="https://youtu.be/4vYU-fLFRQM" data-video="youtube:4vYU-fLFRQM"><span class="thumb" style="background-image:url(assets/img/thumb-746917486.jpg)"></span><span class="cap" data-i18n="index.cap_1">2022년 인천 메타버스</span></a></li>
-        <li><a href="https://youtu.be/AEmg8NTDonY" data-video="youtube:AEmg8NTDonY"><span class="thumb" style="background-image:url(assets/img/thumb-746917845.jpg)"></span><span class="cap" data-i18n="index.cap_2">2022년 OMG 워크샵</span></a></li>
-        <li><a href="https://youtu.be/YGyeEhNeDnw" data-video="youtube:YGyeEhNeDnw"><span class="thumb" style="background-image:url(assets/img/thumb-YGyeEhNeDnw.jpg)"></span><span class="cap">[PUMA] INCREDIBLE THUNDER</span></a></li>
-        <li><a href="https://youtu.be/2D9do8EglFY" data-video="youtube:2D9do8EglFY"><span class="thumb" style="background-image:url(assets/img/thumb-2D9do8EglFY.jpg)"></span><span class="cap">[PUMA] INCREDIBLE THUNDER</span></a></li>
-        <li><a href="https://youtu.be/PQu7YSJPDdc" data-video="youtube:PQu7YSJPDdc"><span class="thumb" style="background-image:url(assets/img/thumb-PQu7YSJPDdc.jpg)"></span><span class="cap" data-i18n="index.cap_5">[핸슨 포르투 소파] 나만의 휴식을 알기 시작한 나</span></a></li>
-        <li><a href="https://youtu.be/AJOjAuiZqyY" data-video="youtube:AJOjAuiZqyY"><span class="thumb" style="background-image:url(assets/img/thumb-AJOjAuiZqyY.jpg)"></span><span class="cap" data-i18n="index.cap_6">[핸슨 포르투 소파] 포기할 수 없는 편안함</span></a></li>
-        <li><a href="https://youtu.be/ZgaEZTelkVM" data-video="youtube:ZgaEZTelkVM"><span class="thumb" style="background-image:url(assets/img/thumb-ZgaEZTelkVM.jpg)"></span><span class="cap" data-i18n="index.cap_7">[CJ프레시웨이] 갓생 사는 직장인에겐 에이전트 프레시가 필요해</span></a></li>
-        <li><a href="https://youtu.be/9lsvdkGdHrg" data-video="youtube:9lsvdkGdHrg"><span class="thumb" style="background-image:url(assets/img/thumb-9lsvdkGdHrg.jpg)"></span><span class="cap" data-i18n="index.cap_8">[CJ프레시웨이] 몸이 열 개라도 부족한 사장님에겐 에이전트 프레시가 필요해</span></a></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 상영실 대관 -->
-  <section class="head head-60" id="screening">
-    <div class="container">
-      <h3 class="title" data-i18n="index.screening_title">상영실 대관</h3>
-      <p class="lead" data-i18n="index.screening_lead">BARCO 시네마 영사기를 갖춘 얼터픽쳐스 상영실을 대관해 드리며, <br>영화·영상물의 DI 색보정과 DCP 제작도 진행합니다.</p>
-    </div>
-  </section>
-  <section class="pair">
-    <div class="container">
-      <div class="pair-grid">
-        <img src="assets/img/screening-01.jpg" alt="얼터픽쳐스 상영실" width="650" height="370" loading="lazy" data-i18n-attr="alt:index.screening_alt">
-        <img src="assets/img/screening-02.jpg" alt="얼터픽쳐스 상영실" width="650" height="370" loading="lazy" data-i18n-attr="alt:index.screening_alt">
+      <div class="icons ab-icons">
+        <a href="mailto:alterpictures@naver.com" aria-label="이메일"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg></a>
+        <a href="tel:01095555993" aria-label="전화"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></a>
+        <a href="https://www.youtube.com/@AlterPicturesKR" target="_blank" rel="noopener" aria-label="유튜브"><svg viewBox="0 0 24 24"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.3-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.8.3c-.4.1-1.4.1-2.3 1C1.2 5.6 1 7.2 1 7.2S.8 9 .8 10.9v1.8c0 1.9.2 3.7.2 3.7s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.6.2 7.6.2s4.6 0 7.8-.3c.4-.1 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.7v-1.8C23.2 9 23 7.2 23 7.2zM9.7 14.6V8.4l6 3.1-6 3.1z"/></svg></a>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="about" id="about">
-    <div class="container">
-      <h2 class="title">A B O U T</h2>
-      <p class="lead" data-i18n="index.about_lead">얼터픽쳐스는 플랫폼에 얽매이지 않고, 현장과 후반작업에서 쌓은 경험으로 작품마다 맞는 해법을 찾습니다.</p>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="head head-contact" id="contact">
-    <div class="container">
-      <h2 class="title">C O N T A C T</h2>
-      <p class="lead" data-i18n="index.contact_lead">견적 문의를 남겨 주시면 확인 후 연락드리겠습니다.</p>
-    </div>
-  </section>
-  <section class="contact">
-    <div class="container contact-grid">
-      <div class="contact-info">
-        <p class="form-name"><strong data-i18n="index.contact_info_title">연락처</strong></p>
-        <dl>
-          <dt>TEL.</dt>
-          <dd>T. <a href="tel:01095555993">010-9555-5993</a></dd>
-          <dt>E-Mail.</dt>
-          <dd><a href="mailto:alterpictures@naver.com">alterpictures@naver.com</a></dd>
-          <dt>Address</dt>
-          <dd class="addr" data-i18n="index.address">서울특별시 영등포구 양평로 149 <br>우림라이온스밸리 A동 1406호</dd>
-        </dl>
+  <section class="screen" id="software">
+    <div class="page">
+      <h2 class="page-title">SOFTWARE</h2>
+      <p data-t="sw.lead2" class="page-sub">DIT 현장에서 직접 쓰며 다듬은 도구입니다. 무료로 내려받으실 수 있습니다.</p>
+      <div class="apps" id="apps">
+        <button type="button" class="app-tile is-on" data-app="mx"><img src="img2/app-metadata-extractor.png" alt=""><span><b>Metadata Extractor</b><small>v2.9 · macOS</small></span><em><span data-t="sw.badge2">무료 베타</span></em></button>
       </div>
-
-      <form class="form" id="inquiry" action="" method="post" novalidate data-subject-prefix-field="프로젝트 분야" data-subject="[견적 문의] " data-subject-field="담당자 성함" data-email-field="담당자 이메일" data-done="문의가 접수되었습니다. 빠르게 연락드리겠습니다." data-i18n-attr="data-done:index.f_done">
-        <label class="field">
-          <span class="label" data-i18n="index.f_field">의뢰 분야</span>
-          <select name="프로젝트 분야" required>
-            <option value="" data-i18n="index.f_select">선택하세요</option>
-            <option value="DIT (촬영 데이터 관리)" data-i18n="index.f_opt_dit">DIT (촬영 데이터 관리)</option>
-            <option value="Edit (편집)" data-i18n="index.f_opt_edit">Edit (편집)</option>
-            <option value="Storyboard (콘티·웹툰)" data-i18n="index.f_opt_sb">Storyboard (콘티·웹툰)</option>
-            <option value="Production (현장 제작)" data-i18n="index.f_opt_prod">Production (현장 제작)</option>
-            <option value="CG (컴퓨터 그래픽)" data-i18n="index.f_opt_cg">CG (컴퓨터 그래픽)</option>
-            <option value="VFX (시각효과)" data-i18n="index.f_opt_vfx">VFX (시각효과)</option>
-            <option value="DI (색보정·컬러 그레이딩)" data-i18n="index.f_opt_di">DI (색보정·컬러 그레이딩)</option>
-            <option value="기업 홍보 영상" data-i18n="index.f_opt_promo">기업 홍보 영상</option>
-            <option value="상영실 대관" data-i18n="index.f_opt_screening">상영실 대관</option>
-          </select>
-        </label>
-        <label class="field">
-          <span class="label" data-i18n="index.f_desc">프로젝트 설명</span>
-          <textarea name="프로젝트 설명" rows="6" required></textarea>
-        </label>
-        <label class="field">
-          <span class="label" data-i18n="index.f_budget">예산</span>
-          <select name="예산">
-            <option value="" data-i18n="index.f_select">선택하세요</option>
-            <option value="700만 원 미만" data-i18n="index.f_budget_1">700만 원 미만</option>
-            <option value="700만~1,000만 원" data-i18n="index.f_budget_2">700만~1,000만 원</option>
-            <option value="1,000만~5,000만 원" data-i18n="index.f_budget_3">1,000만~5,000만 원</option>
-            <option value="5,000만 원 이상" data-i18n="index.f_budget_4">5,000만 원 이상</option>
-          </select>
-        </label>
-        <label class="field">
-          <span class="label" data-i18n="index.f_period">희망 일정</span>
-          <span class="hint" data-i18n="index.f_period_hint">납품 희망일을 알려 주세요.</span>
-          <input type="text" name="기간">
-        </label>
-        <label class="field">
-          <span class="label" data-i18n="index.f_name">담당자 성함</span>
-          <input type="text" name="담당자 성함" autocomplete="name" required>
-        </label>
-        <div class="field">
-          <label class="label" for="email-id" data-i18n="index.f_email">담당자 이메일</label>
-          <div class="email-row">
-            <input type="text" id="email-id" class="em-id" placeholder="아이디" aria-label="이메일 아이디" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9._%+\-]+" required data-i18n-attr="placeholder:form.email_id_ph;aria-label:form.email_id_aria">
-            <span class="at" aria-hidden="true">@</span>
-            <input type="text" id="email-domain" class="em-domain" placeholder="직접 입력" aria-label="이메일 도메인" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" pattern="[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)+" required data-i18n-attr="placeholder:form.email_domain_ph;aria-label:form.email_domain_aria">
-            <select id="email-select" class="em-select" aria-label="이메일 도메인 선택" data-i18n-attr="aria-label:form.email_select_aria">
-              <option value="" data-i18n="form.email_direct">직접 입력</option>
-              <option>naver.com</option>
-              <option>gmail.com</option>
-              <option>daum.net</option>
-              <option>hanmail.net</option>
-              <option>kakao.com</option>
-              <option>nate.com</option>
-            </select>
+      <div class="app-detail is-on" data-app="mx">
+      <div class="sec app" style="margin-top:28px">
+        <div class="panel">
+          <div class="app-head"><img src="img2/app-metadata-extractor.png" alt="Metadata Extractor"><div><div class="nm">AlterPictures Metadata Extractor</div><div class="vr">Version 2.9<span data-t="sw.badge" class="badge">무료 베타</span></div></div></div>
+          <p data-t="sw.about2" class="desc">촬영 원본 클립을 읽어 Metadata CSV와 Clips Report · Thumbnails Report · Data Sheet PDF를 만듭니다.<br>썸네일 캡처에 카메라 기종별 LUT을 적용해 출력할 수 있습니다.</p>
+          <ul class="feat"><li data-t="r:맥의 코어와 하드웨어 디코더를 모두 써서 더 빠른 썸네일">맥의 코어와 하드웨어 디코더를 모두 써서 더 빠른 썸네일</li><li data-t="r:작업 일시정지 · 재개: 멈춘 자리에서 그대로 이어 가기">작업 일시정지 · 재개: 멈춘 자리에서 그대로 이어 가기</li><li data-t="r:시작 전에 원본 하드 연결 속도를 확인해 느리게(USB 2.0) 연결돼 있으면 먼저 알림">시작 전에 원본 하드 연결 속도를 확인해 느리게(USB 2.0) 연결돼 있으면 먼저 알림</li><li data-t="r:같은 촬영일 폴더가 여러 하드에 나뉘어 있어도 한 묶음 리포트">같은 촬영일 폴더가 여러 하드에 나뉘어 있어도 한 묶음 리포트</li><li data-t="r:결과 창에 소요 시간 표시 · 고른 저장 위치에 바로 저장">결과 창에 소요 시간 표시 · 고른 저장 위치에 바로 저장</li></ul>
+          <div class="dl-row"><a class="btn-w" href="https://github.com/JAEPOONGJEONG/alterpictures/releases/download/v2.9/AlterPictures-Metadata-Extractor-v2.9.dmg">↓ <span data-t="sw.dl2">다운로드</span></a><small>DMG · 63MB · <span data-t="sw.req2">macOS 10.15 Catalina 이상 · Apple Silicon / Intel</span></small></div>
+          <dl class="facts">
+            <dt data-t="sw.f1">무료 체험</dt><dd data-t="sw.trial2">설치 후 5일(120시간) 동안 모든 기능을 무료로 사용하실 수 있습니다. 계속 사용하시려면 라이선스 요청 양식을 보내 주십시오. 베타 기간에는 라이선스 키를 무료로 보내 드립니다.</dd>
+            <dt data-t="sw.f2">요금</dt><dd data-t="sw.price">2.x 버전은 무료 베타이며, 3.0 버전부터 유료로 전환됩니다.</dd>
+            <dt data-t="sw.f3">의견</dt><dd><a href="mailto:alterpictures@naver.com">alterpictures@naver.com</a></dd>
+          </dl>
+          <details class="how"><summary data-t="sw.how">설치 방법과 “확인되지 않은 개발자” 경고</summary>
+            <ol><li data-t="i1">DMG를 열고 <b>AlterPictures Metadata Extractor 설치</b>를 두 번 클릭합니다.</li><li data-t="i2">설치가 끝나면 응용 프로그램 폴더에서 <b>Metadata Extractor</b>를 실행합니다.</li></ol>
+            <ul><li data-t="w1"><b>macOS 13 Ventura 이상</b>: <b>시스템 설정 &gt; 개인정보 보호 및 보안</b>에서 해당 항목의 <b>“그래도 열기”</b>를 누릅니다.</li><li data-t="w2"><b>macOS 10.15 Catalina 〜 12 Monterey</b>: 설치 파일에서 <b>우클릭(Control+클릭) → 열기</b>를 선택하고, 다시 나타나는 창에서 <b>열기</b>를 누릅니다. 열기 버튼이 보이지 않으면 <b>시스템 환경설정 &gt; 보안 및 개인 정보 보호 &gt; 일반</b> 하단의 <b>“확인 없이 열기”</b>를 누릅니다.</li></ul>
+            <span data-t="wf">Apple 개발자 서명이 없는 앱이라 나타나는 안내로, 처음 한 번만 열어 주시면 이후에는 바로 실행됩니다.</span>
+          </details>
+        </div>
+        <form class="panel form" id="license-form" novalidate data-subject="[라이선스 요청] Metadata Extractor / " data-subject-field="성함" data-done="sw.f_done" onsubmit="return sendForm(this)">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <h4 data-t="sw.ft">라이선스 요청</h4>
+          <label class="fld"><span class="lb rq" data-n="성함"><span data-t="sw.f_name">성함</span><em>*</em></span><input type="text" autocomplete="name"></label>
+          <label class="fld"><span class="lb" data-n="회사 / 소속"><span data-t="sw.f_company">회사 / 소속</span></span><input type="text" autocomplete="organization"></label>
+          <div class="fld"><span class="lb rq" data-n="이메일"><span data-t="sw.f_email">이메일</span><em>*</em> · <span data-t="sw.eh">라이선스 키를 받으실 주소입니다.</span></span><div class="em"><input type="text" placeholder="아이디" data-tp="ph.id" aria-label="이메일 아이디"><i>@</i><input type="text" placeholder="직접 입력" data-tp="form.email_direct" aria-label="이메일 도메인" class="dom"><select aria-label="도메인 선택" class="dsel"><option value="" data-t="form.email_direct">직접 입력</option><option>naver.com</option><option>gmail.com</option><option>daum.net</option><option>hanmail.net</option><option>kakao.com</option><option>nate.com</option></select></div></div>
+          <div class="two">
+            <label class="fld"><span class="lb" data-n="연락처"><span data-t="sw.f_phone">연락처</span></span><input type="tel"></label>
+            <label class="fld"><span class="lb rq" data-n="필요한 기기 수"><span data-t="sw.f_devices">필요한 기기 수</span><em>*</em></span><select><option value="" data-t="sw.f_select">선택하세요</option><option data-t="sw.f_dev_1" value="1대">1대</option><option data-t="sw.f_dev_2" value="2대">2대</option><option data-t="sw.f_dev_3" value="3대 이상">3대 이상</option></select></label>
           </div>
-          <input type="hidden" name="담당자 이메일">
-        </div>
-        <label class="field">
-          <span class="label" data-i18n="index.f_phone">담당자 전화번호</span>
-          <input type="tel" name="담당자 전화번호" autocomplete="tel" required>
-        </label>
-        <div class="field">
-          <span class="label" data-i18n="index.f_privacy_title">개인정보 수집 및 이용 동의</span>
-          <div class="privacy" data-i18n="index.f_privacy_text">문의 답변을 위해 담당자 성함, 이메일, 전화번호를 수집하며, 문의 처리 목적이 끝나면 지체 없이 파기합니다. 자세한 내용은 <a href="privacy/">개인정보 처리방침</a>을 따릅니다.</div>
-          <label class="check"><input type="checkbox" name="개인정보 동의" value="동의" required> <span data-i18n="form.agree">개인정보 수집 및 이용에 동의합니다.</span></label>
-        </div>
-        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="form-msg" role="status" aria-live="polite"></p>
-        <div class="form-actions"><button type="submit" class="btn" data-i18n="index.f_submit">문의하기</button></div>
-      </form>
+          <label class="fld"><span class="lb" data-n="메모"><span data-t="sw.f_memo">메모</span></span><textarea rows="3" style="min-height:90px"></textarea></label>
+          <p class="form-msg"></p>
+          <button class="btn-w" type="submit"><span data-t="sw.sub">라이선스 요청</span></button>
+        </form>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span class="kicker">RELEASE NOTES</span><h3 data-t="sw.rel">버전 기록</h3></div>
+        <div class="rel"><div class="rel-item"><div><span class="v">2.9</span><span class=latest>LATEST</span><span class="d">2026.12.09</span></div><ul><li data-t="r:맥의 코어와 하드웨어 디코더를 모두 써서 더 빠른 썸네일">맥의 코어와 하드웨어 디코더를 모두 써서 더 빠른 썸네일</li><li data-t="r:작업 일시정지 · 재개: 멈춘 자리에서 그대로 이어 가기">작업 일시정지 · 재개: 멈춘 자리에서 그대로 이어 가기</li><li data-t="r:시작 전에 원본 하드 연결 속도를 확인해 느리게(USB 2.0) 연결돼 있으면 먼저 알림">시작 전에 원본 하드 연결 속도를 확인해 느리게(USB 2.0) 연결돼 있으면 먼저 알림</li><li data-t="r:같은 촬영일 폴더가 여러 하드에 나뉘어 있어도 한 묶음 리포트">같은 촬영일 폴더가 여러 하드에 나뉘어 있어도 한 묶음 리포트</li><li data-t="r:결과 창에 소요 시간 표시 · 고른 저장 위치에 바로 저장">결과 창에 소요 시간 표시 · 고른 저장 위치에 바로 저장</li></ul></div><div class="rel-item"><div><span class="v">2.8</span><span class="d">2026.12.07</span></div><ul><li data-t="r:출력물마다 파일 묶음 선택: 전체 롤 한 파일 · 캠별 한 파일 · 롤별 한 파일">출력물마다 파일 묶음 선택: 전체 롤 한 파일 · 캠별 한 파일 · 롤별 한 파일</li><li data-t="r:추가된 롤만 새로 읽어 기존 결과에 이어 붙이기">추가된 롤만 새로 읽어 기존 결과에 이어 붙이기</li><li data-t="r:출력 미리보기: 결과물 한 페이지를 바로 확인 (LUT 적용 전·후 비교)">출력 미리보기: 결과물 한 페이지를 바로 확인 (LUT 적용 전·후 비교)</li></ul></div><div class="rel-item"><div><span class="v">2.7</span><span class="d">2026.12.07</span></div><ul><li data-t="r:Data Sheet 항목을 Clips · Thumbnails Report와 통일">Data Sheet 항목을 Clips · Thumbnails Report와 통일</li><li data-t="r:라이선스 창: Enter 키로 등록 · 같은 이메일로 두 번째 정식 키 등록 지원">라이선스 창: Enter 키로 등록 · 같은 이메일로 두 번째 정식 키 등록 지원</li><li data-t="r:등록 기기 이름을 ‘MacBook Pro 16형 (2021)’처럼 표시">등록 기기 이름을 ‘MacBook Pro 16형 (2021)’처럼 표시</li><li data-t="r:사용권 계약 정비">사용권 계약 정비</li></ul></div><div class="rel-item"><div><span class="v">2.6</span><span class="d">2026.12.07</span></div><ul><li data-t="r:macOS 10.15 Catalina부터 설치 · 실행 지원">macOS 10.15 Catalina부터 설치 · 실행 지원</li><li data-t="r:설치 프로그램 안내 정비">설치 프로그램 안내 정비</li></ul></div><div class="rel-item"><div><span class="v">2.5</span><span class="d">2026.12.06</span></div><ul><li data-t="r:합본 Clips · Thumbnails Report에서 롤이 바뀌면 새 페이지에서 시작">합본 Clips · Thumbnails Report에서 롤이 바뀌면 새 페이지에서 시작</li><li data-t="r:카메라 표기 통일 (예: ARRI ALEXA 35)">카메라 표기 통일 (예: ARRI ALEXA 35)</li><li data-t="r:라이선스 등록 후 화면이 계속 로딩되던 문제 수정">라이선스 등록 후 화면이 계속 로딩되던 문제 수정</li></ul></div><div class="rel-item"><div><span class="v">2.4</span><span class="d">2026.12.05</span></div><ul><li data-t="r:홈페이지 첫 공개 버전">홈페이지 첫 공개 버전</li><li data-t="r:Metadata CSV · Clips Report · Thumbnails Report · Data Sheet PDF 출력">Metadata CSV · Clips Report · Thumbnails Report · Data Sheet PDF 출력</li><li data-t="r:카메라 기종별 LUT 적용 썸네일 캡처">카메라 기종별 LUT 적용 썸네일 캡처</li><li data-t="r:5일 무료 체험 · 라이선스 등록">5일 무료 체험 · 라이선스 등록</li></ul></div></div>
+      </div>
+      </div>
     </div>
   </section>
 
-  <section class="map">
-    <iframe src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C+%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC+%EC%96%91%ED%8F%89%EB%A1%9C+149&output=embed&hl=ko" title="오시는 길 지도" data-map loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-i18n-attr="title:index.map_title"></iframe>
+  <section class="screen" id="contact">
+    <div class="page">
+      <h2 class="page-title">CONTACT</h2>
+      <p data-t="ct.lead" class="page-sub">견적 문의를 남겨 주시면 확인 후 연락드리겠습니다.</p>
+      <div class="sec contact" style="margin-top:46px">
+        <div class="info panel">
+          <dl>
+            <dt>TEL</dt><dd><a href="tel:01095555993">010-9555-5993</a></dd>
+            <dt>E-MAIL</dt><dd><a href="mailto:alterpictures@naver.com">alterpictures@naver.com</a></dd>
+            <dt>ADDRESS</dt><dd data-t="ct.addr">서울특별시 영등포구 양평로 149 <br>우림라이온스밸리 A동 1406호</dd>
+          </dl>
+          <a class="map" href="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C+%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC+%EC%96%91%ED%8F%89%EB%A1%9C+149" target="_blank" rel="noopener"><span data-t="ct.map">지도에서 보기 ↗</span></a>
+        </div>
+        <form class="panel form" id="inquiry" novalidate data-subject="[견적 문의] " data-subject-prefix-field="의뢰 분야" data-subject-field="담당자 성함" data-done="index.f_done" onsubmit="return sendForm(this)">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <h4 data-t="ct.ft">견적 문의</h4>
+          <label class="fld"><span class="lb rq" data-n="의뢰 분야"><span data-t="index.f_field">의뢰 분야</span><em>*</em></span><select><option value="" data-t="index.f_select">선택하세요</option><option data-t="index.f_opt_dit" value="DIT (촬영 데이터 관리)">DIT (촬영 데이터 관리)</option><option data-t="index.f_opt_edit" value="편집">편집</option><option data-t="index.f_opt_sb" value="콘티·웹툰">콘티·웹툰</option><option data-t="index.f_opt_prod" value="제작">제작</option><option data-t="index.f_opt_cg" value="CG (컴퓨터 그래픽)">CG (컴퓨터 그래픽)</option><option data-t="index.f_opt_vfx" value="VFX (시각효과)">VFX (시각효과)</option><option data-t="index.f_opt_di" value="DI (색보정)">DI (색보정)</option><option data-t="index.f_opt_promo" value="기업 홍보 영상">기업 홍보 영상</option><option data-t="index.f_opt_screening" value="상영실 대관">상영실 대관</option></select></label>
+          <label class="fld"><span class="lb rq" data-n="프로젝트 설명"><span data-t="index.f_desc">프로젝트 설명</span><em>*</em></span><textarea rows="5"></textarea></label>
+          <div class="two">
+            <label class="fld"><span class="lb" data-n="예산"><span data-t="index.f_budget">예산</span></span><select><option value="" data-t="index.f_select">선택하세요</option><option data-t="index.f_budget_1" value="700만 원 미만">700만 원 미만</option><option data-t="index.f_budget_2" value="700만~1,000만 원">700만~1,000만 원</option><option data-t="index.f_budget_3" value="1,000만~5,000만 원">1,000만~5,000만 원</option><option data-t="index.f_budget_4" value="5,000만 원 이상">5,000만 원 이상</option></select></label>
+            <label class="fld"><span class="lb" data-n="희망 일정"><span data-t="index.f_period">희망 일정</span> · <span data-t="ct.ph">납품 희망일을 알려 주십시오.</span></span><input type="text"></label>
+          </div>
+          <div class="two">
+            <label class="fld"><span class="lb rq" data-n="담당자 성함"><span data-t="index.f_name">담당자 성함</span><em>*</em></span><input type="text" autocomplete="name"></label>
+            <label class="fld"><span class="lb rq" data-n="담당자 전화번호"><span data-t="index.f_phone">담당자 전화번호</span><em>*</em></span><input type="tel" autocomplete="tel"></label>
+          </div>
+          <div class="fld"><span class="lb rq" data-n="담당자 이메일"><span data-t="index.f_email">담당자 이메일</span><em>*</em></span><div class="em"><input type="text" placeholder="아이디" data-tp="ph.id" aria-label="이메일 아이디"><i>@</i><input type="text" placeholder="직접 입력" data-tp="form.email_direct" aria-label="이메일 도메인" class="dom"><select aria-label="도메인 선택" class="dsel"><option value="" data-t="form.email_direct">직접 입력</option><option>naver.com</option><option>gmail.com</option><option>daum.net</option><option>hanmail.net</option><option>kakao.com</option><option>nate.com</option></select></div></div>
+          <p class="priv" data-t="index.f_privacy_text">문의 답변을 위해 담당자 성함, 이메일, 전화번호를 수집하며, 문의 처리가 끝나면 지체 없이 파기합니다. 자세한 내용은 <a href="https://alterpictures.co.kr/privacy/" target="_blank" rel="noopener">개인정보 처리방침</a>에서 확인하실 수 있습니다.</p>
+          <label class="chk"><input type="checkbox"> <span data-t="ct.agree">개인정보 수집 및 이용에 동의합니다.</span></label>
+          <p class="form-msg"></p>
+          <button class="btn-w" type="submit"><span data-t="ct.sub">문의하기</span></button>
+        </form>
+      </div>
+    </div>
   </section>
-  <div class="spacer"></div>
 </main>
 
-<footer class="footer">
-  <div class="container">COPYRIGHT 2021. ALTERPICTURES ALL RIGHTS RESERVED. · <a href="privacy/" style="color:#fff" data-i18n="common.footer_privacy">개인정보 처리방침</a><br><span data-i18n="common.footer_bizno">사업자등록번호</span> 311-38-00733</div>
-</footer>
-
-<button class="to-top" type="button" aria-label="맨 위로" data-i18n-attr="aria-label:common.to_top"></button>
-
-<div class="lightbox" id="lightbox" hidden>
-  <button class="lb-close" type="button" aria-label="닫기" data-i18n-attr="aria-label:common.close"></button>
-  <div class="lb-frame"></div>
+<div class="lightbox" id="lb" role="dialog" aria-modal="true">
+  <button class="lb-close" type="button" aria-label="닫기">✕</button>
+  <button class="lb-nav lb-prev" type="button" aria-label="이전">‹</button>
+  <img id="lb-img" alt="">
+  <div class="vid"></div>
+  <div class="lb-info">
+    <div class="k" id="lb-k"></div>
+    <h2 id="lb-t"></h2>
+    <p id="lb-m"></p>
+    <div class="tags" id="lb-tags"></div>
+    <button class="lb-tr" id="lb-tr" type="button" hidden></button>
+    <button class="lb-tr" id="lb-tr2" type="button" hidden></button>
+    <div class="lb-sb" id="lb-sb"><small id="lb-sb-k"></small><img id="lb-sb-img" alt=""></div>
+  </div>
+  <button class="lb-nav lb-next" type="button" aria-label="다음">›</button>
 </div>
+<footer>© 2021 ALTERPICTURES. ALL RIGHTS RESERVED. · <a href="https://alterpictures.co.kr/privacy/" target="_blank" rel="noopener" data-t="foot.priv">개인정보 처리방침</a><br><span data-t="foot.biz">사업자등록번호</span> 311-38-00733</footer>
 
-<script src="js/main.js?v=261208k"></script>
-<script src="js/i18n.js?v=261209c"></script>
+<script>
+// ===== 유튜브와 비슷한 재생 도구 =====
+// 두 가지 방식: (1) 우리 영상 파일(mp4, 화질별) → 화질 선택 실제 동작, (2) 유튜브 영상 → 유튜브 화면 위에 같은 조작 도구(화질은 유튜브가 자동으로 정함)
+const PT = {
+  ko:{speed:"재생 속도",quality:"화질",normal:"보통",auto:"자동",ytq:"유튜브 영상은 화질을 유튜브가 자동으로 정합니다",play:"재생 (k)",pause:"일시정지 (k)",mute:"음소거 (m)",unmute:"음소거 해제 (m)",settings:"설정",full:"전체 화면 (f)",exitfull:"전체 화면 종료 (f)"},
+  en:{speed:"Playback speed",quality:"Quality",normal:"Normal",auto:"Auto",ytq:"YouTube picks the quality automatically for YouTube videos",play:"Play (k)",pause:"Pause (k)",mute:"Mute (m)",unmute:"Unmute (m)",settings:"Settings",full:"Full screen (f)",exitfull:"Exit full screen (f)"},
+  ja:{speed:"再生速度",quality:"画質",normal:"標準",auto:"自動",ytq:"YouTube 動画の画質は YouTube が自動で選びます",play:"再生 (k)",pause:"一時停止 (k)",mute:"ミュート (m)",unmute:"ミュート解除 (m)",settings:"設定",full:"全画面 (f)",exitfull:"全画面を終了 (f)"},
+  zh:{speed:"播放速度",quality:"画质",normal:"正常",auto:"自动",ytq:"YouTube 视频的画质由 YouTube 自动选择",play:"播放 (k)",pause:"暂停 (k)",mute:"静音 (m)",unmute:"取消静音 (m)",settings:"设置",full:"全屏 (f)",exitfull:"退出全屏 (f)"}
+};
+const ICON = {
+  play:'<svg viewBox="0 0 36 36"><path d="M12 26V10l14 8z"/></svg>',
+  pause:'<svg viewBox="0 0 36 36"><path d="M12 10h4v16h-4zM20 10h4v16h-4z"/></svg>',
+  vol:'<svg viewBox="0 0 36 36"><path d="M8 15h5l6-5v16l-6-5H8z"/><path d="M22 13.5a6 6 0 0 1 0 9M24.5 10.5a10 10 0 0 1 0 15" fill="none" stroke="#fff" stroke-width="2"/></svg>',
+  mute:'<svg viewBox="0 0 36 36"><path d="M8 15h5l6-5v16l-6-5H8z"/><path d="M22 14l8 8M30 14l-8 8" stroke="#fff" stroke-width="2"/></svg>',
+  gear:'<svg viewBox="0 0 36 36"><path d="M18 13.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm9.6 6 2.1 1.7-2 3.5-2.6-1a7.6 7.6 0 0 1-2.3 1.3L22.4 28h-4l-.4-2.9a7.6 7.6 0 0 1-2.3-1.3l-2.6 1-2-3.5 2.1-1.7a7.8 7.8 0 0 1 0-2.6l-2.1-1.7 2-3.5 2.6 1A7.6 7.6 0 0 1 18 11.5l.4-3h4l.4 2.9a7.6 7.6 0 0 1 2.3 1.3l2.6-1 2 3.5-2.1 1.7a7.8 7.8 0 0 1 0 2.6z" transform="translate(-2.4 0)"/></svg>',
+  full:'<svg viewBox="0 0 36 36"><path d="M10 16v-6h6M20 10h6v6M26 20v6h-6M16 26h-6v-6" fill="none" stroke="#fff" stroke-width="2.4"/></svg>',
+  exitfull:'<svg viewBox="0 0 36 36"><path d="M16 10v6h-6M26 16h-6v-6M20 26v-6h6M10 20h6v6" fill="none" stroke="#fff" stroke-width="2.4"/></svg>'
+};
+const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const m = Math.floor(s / 60), h = Math.floor(m / 60); return (h ? h + ":" + String(m % 60).padStart(2, "0") : m) + ":" + String(s % 60).padStart(2, "0"); };
+
+function makePlayer(box, item) {
+  const L = () => PT[LANG] || PT.ko;
+  box.innerHTML = `<div class="yp" tabindex="0">
+    <div class="yp-media"></div>
+    <div class="yp-click"></div>
+    <div class="yp-flash"></div>
+    <div class="yp-menu" hidden></div>
+    <div class="yp-bar">
+      <div class="yp-prog"><div class="yp-buf"></div><div class="yp-play"></div><div class="yp-knob"></div><div class="yp-tip"></div></div>
+      <div class="yp-row">
+        <button class="yp-b yp-pp"></button>
+        <div class="yp-vol"><button class="yp-b yp-mu"></button><input class="yp-vs" type="range" min="0" max="1" step="0.05" value="1"></div>
+        <span class="yp-time">0:00 / 0:00</span>
+        <span class="yp-sp"></span>
+        <span class="yp-badge"></span>
+        <button class="yp-b yp-set"></button>
+        <button class="yp-b yp-fs"></button>
+      </div>
+    </div></div>`;
+  const yp = box.querySelector(".yp"), media = yp.querySelector(".yp-media"), menu = yp.querySelector(".yp-menu");
+  const $ = s => yp.querySelector(s);
+  let st = { t: 0, d: 0, buf: 0, playing: false, rate: 1, vol: 1, muted: false, q: null };
+  let api;
+
+  if (item.src) {
+    // (1) 우리 영상 파일: 화질별 파일을 바꿔 끼움
+    const v = document.createElement("video"); v.playsInline = true; v.preload = "auto";
+    const qs = item.src; // [{label:"1080p", url}]
+    const pick = qs.find(q => q.h <= Math.max(720, Math.min(1080, innerHeight * devicePixelRatio))) || qs[0];
+    st.q = pick.label; v.src = pick.url; media.appendChild(v);
+    v.addEventListener("timeupdate", () => { st.t = v.currentTime; draw(); });
+    v.addEventListener("durationchange", () => { st.d = v.duration; draw(); });
+    v.addEventListener("progress", () => { if (v.buffered.length) st.buf = v.buffered.end(v.buffered.length - 1); draw(); });
+    v.addEventListener("play", () => { st.playing = true; draw(); idle(); });
+    v.addEventListener("pause", () => { st.playing = false; draw(); show(); });
+    v.addEventListener("ended", () => { st.playing = false; draw(); show(); });
+    api = {
+      play: () => v.play(), pause: () => v.pause(), seek: t => { v.currentTime = t; },
+      rate: r => { v.playbackRate = r; st.rate = r; }, volume: x => { v.volume = x; st.vol = x; }, mute: m => { v.muted = m; st.muted = m; },
+      qualities: () => qs.map(q => q.label),
+      setQ: label => { const q = qs.find(x => x.label === label); if (!q || q.label === st.q) return; const t = v.currentTime, p = !v.paused; v.src = q.url; v.currentTime = t; v.playbackRate = st.rate; if (p) v.play(); st.q = label; draw(); },
+      destroy: () => { v.pause(); v.removeAttribute("src"); v.load(); }
+    };
+    v.play().catch(() => {});
+  } else {
+    // (2) 유튜브: 유튜브 화면은 그대로, 조작 도구만 우리 것(유튜브 플레이어 API 메시지 사용)
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${item.yt}?enablejsapi=1&controls=0&disablekb=1&autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&fs=0&hl=${LANG}&origin=${encodeURIComponent(location.origin)}`;
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.referrerPolicy = "strict-origin-when-cross-origin"; f.title = item.t;
+    media.appendChild(f);
+    const send = (func, args = []) => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+    const onMsg = e => {
+      if (e.source !== f.contentWindow) return;
+      let d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (_) { return; }
+      const info = d && d.info; if (!info) return;
+      if (info.currentTime != null) st.t = info.currentTime;
+      if (info.duration) st.d = info.duration;
+      if (info.videoLoadedFraction != null && st.d) st.buf = info.videoLoadedFraction * st.d;
+      if (info.playerState != null) { const was = st.playing; st.playing = info.playerState === 1; if (st.playing && !was) { send("unloadModule", ["captions"]); send("unloadModule", ["cc"]); idle(); } }
+      if (info.playbackRate) st.rate = info.playbackRate;
+      if (info.volume != null) st.vol = info.volume / 100;
+      if (info.muted != null) st.muted = info.muted;
+      draw();
+    };
+    addEventListener("message", onMsg);
+    f.addEventListener("load", () => { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); });
+    st.q = "auto";
+    api = {
+      play: () => send("playVideo"), pause: () => send("pauseVideo"), seek: t => { send("seekTo", [t, true]); st.t = t; draw(); },
+      rate: r => { send("setPlaybackRate", [r]); st.rate = r; }, volume: x => { send("setVolume", [Math.round(x * 100)]); st.vol = x; }, mute: m => { send(m ? "mute" : "unMute"); st.muted = m; },
+      qualities: () => [], setQ: () => {}, destroy: () => removeEventListener("message", onMsg)
+    };
+  }
+
+  // 그리기
+  function draw() {
+    const p = st.d ? st.t / st.d * 100 : 0;
+    $(".yp-play").style.width = p + "%"; $(".yp-knob").style.left = p + "%";
+    $(".yp-buf").style.width = (st.d ? Math.min(100, st.buf / st.d * 100) : 0) + "%";
+    $(".yp-time").textContent = fmt(st.t) + " / " + fmt(st.d);
+    $(".yp-pp").innerHTML = st.playing ? ICON.pause : ICON.play; $(".yp-pp").title = st.playing ? L().pause : L().play;
+    $(".yp-mu").innerHTML = (st.muted || st.vol === 0) ? ICON.mute : ICON.vol; $(".yp-mu").title = st.muted ? L().unmute : L().mute;
+    $(".yp-vs").value = st.muted ? 0 : st.vol;
+    $(".yp-set").innerHTML = ICON.gear; $(".yp-set").title = L().settings;
+    const fs = document.fullscreenElement === yp; $(".yp-fs").innerHTML = fs ? ICON.exitfull : ICON.full; $(".yp-fs").title = fs ? L().exitfull : L().full;
+    $(".yp-badge").textContent = st.q && st.q !== "auto" && parseInt(st.q) >= 720 ? "HD" : "";
+    yp.classList.toggle("paused", !st.playing);
+  }
+  // 조작 도구 자동 숨김
+  let hideT;
+  // 마우스가 영상 위에서 움직일 때만 잠깐 보이고, 멈추면 1.2초 뒤, 영상 밖으로 나가면 바로 숨김
+  let over = false;
+  function hide() { if (menu.hidden && !yp.classList.contains("drag")) yp.classList.add("hide"); }
+  function show() { if (over) { yp.classList.remove("hide"); clearTimeout(hideT); } }
+  function idle() { if (!over) { hide(); return; } show(); hideT = setTimeout(hide, 1200); }
+  yp.classList.add("hide");
+  yp.addEventListener("mousemove", () => { over = true; idle(); });
+  yp.addEventListener("mouseleave", () => { over = false; clearTimeout(hideT); menu.hidden = true; hide(); });
+  function flash(icon) { const fl = $(".yp-flash"); fl.innerHTML = icon; fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go"); }
+  function toggle() { if (st.playing) { api.pause(); flash(ICON.pause); } else { api.play(); flash(ICON.play); } }
+
+  $(".yp-click").addEventListener("click", () => { if (!menu.hidden) { menu.hidden = true; return; } toggle(); });
+  $(".yp-click").addEventListener("dblclick", () => fsToggle());
+  $(".yp-pp").onclick = toggle;
+  $(".yp-mu").onclick = () => { api.mute(!st.muted); draw(); };
+  $(".yp-vs").oninput = e => { const x = +e.target.value; api.volume(x); api.mute(x === 0); draw(); };
+  function fsToggle() { if (document.fullscreenElement) document.exitFullscreen(); else yp.requestFullscreen && yp.requestFullscreen(); }
+  $(".yp-fs").onclick = fsToggle; document.addEventListener("fullscreenchange", draw);
+
+  // 진행 막대: 누르고 끌기, 마우스 올리면 시간 표시
+  const prog = $(".yp-prog"), tip = $(".yp-tip");
+  const at = e => { const r = prog.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); };
+  prog.addEventListener("mousemove", e => { const x = at(e); tip.textContent = fmt(x * st.d); tip.style.left = x * 100 + "%"; });
+  prog.addEventListener("pointerdown", e => {
+    prog.setPointerCapture(e.pointerId); yp.classList.add("drag");
+    const mv = ev => { const x = at(ev); st.t = x * st.d; draw(); };
+    const up = ev => { prog.removeEventListener("pointermove", mv); prog.removeEventListener("pointerup", up); yp.classList.remove("drag"); api.seek(at(ev) * st.d); };
+    prog.addEventListener("pointermove", mv); prog.addEventListener("pointerup", up); mv(e);
+  });
+
+  // 설정 메뉴: 재생 속도, 화질
+  function menuMain() {
+    const sp = st.rate === 1 ? L().normal : st.rate;
+    const ql = st.q === "auto" ? L().auto : st.q;
+    menu.innerHTML = `<button data-go="speed"><span>${L().speed}</span><em>${sp} ›</em></button><button data-go="quality"><span>${L().quality}</span><em>${ql} ›</em></button>`;
+    menu.querySelectorAll("[data-go]").forEach(b => b.onclick = e => { e.stopPropagation(); b.dataset.go === "speed" ? menuSpeed() : menuQ(); });
+  }
+  function menuSpeed() {
+    menu.innerHTML = `<button class="back">‹ ${L().speed}</button>` + SPEEDS.map(s => `<button data-s="${s}" class="${s === st.rate ? "on" : ""}">${s === 1 ? L().normal : s}</button>`).join("");
+    menu.querySelector(".back").onclick = e => { e.stopPropagation(); menuMain(); };
+    menu.querySelectorAll("[data-s]").forEach(b => b.onclick = e => { e.stopPropagation(); api.rate(+b.dataset.s); menuMain(); });
+  }
+  function menuQ() {
+    const qs = api.qualities();
+    menu.innerHTML = `<button class="back">‹ ${L().quality}</button>` + (qs.length
+      ? qs.map(q => `<button data-q="${q}" class="${q === st.q ? "on" : ""}">${q}${parseInt(q) >= 720 ? " <sup>HD</sup>" : ""}</button>`).join("")
+      : `<button class="on">${L().auto}</button><p>${L().ytq}</p>`);
+    menu.querySelector(".back").onclick = e => { e.stopPropagation(); menuMain(); };
+    menu.querySelectorAll("[data-q]").forEach(b => b.onclick = e => { e.stopPropagation(); api.setQ(b.dataset.q); menuMain(); });
+  }
+  $(".yp-set").onclick = e => { e.stopPropagation(); if (menu.hidden) { menuMain(); menu.hidden = false; $(".yp-set").classList.add("spin"); show(); } else { menu.hidden = true; $(".yp-set").classList.remove("spin"); } };
+
+  // 키보드 (유튜브와 같은 키)
+  const key = e => {
+    if (!box.isConnected) return;
+    const k = e.key.toLowerCase();
+    if (k === " " || k === "k") { e.preventDefault(); toggle(); }
+    else if (k === "j") { e.preventDefault(); api.seek(Math.max(0, st.t - 10)); }
+    else if (k === "l") { e.preventDefault(); api.seek(Math.min(st.d, st.t + 10)); }
+    else if (k === "m") { api.mute(!st.muted); draw(); }
+    else if (k === "f") fsToggle();
+    else if (e.key === ">" || e.key === "<") { const i = SPEEDS.indexOf(st.rate); const n = SPEEDS[Math.min(SPEEDS.length - 1, Math.max(0, i + (e.key === ">" ? 1 : -1)))]; api.rate(n); flash(`<b>${n}x</b>`); }
+    else return;
+    e.stopPropagation();
+  };
+  addEventListener("keydown", key, true);
+  draw(); show();
+  return { destroy() { removeEventListener("keydown", key, true); api.destroy(); box.innerHTML = ""; } };
+}
+
+
+const T = {"js.all": {"en": "All", "ja": "すべて", "zh": "全部"}, "js.watch": {"en": "▶ Watch video", "ja": "▶ 動画を見る", "zh": "▶ 观看视频"}, "js.watch_note": {"en": "On the final site, the video will play right here.", "ja": "本番サイトではこの場で再生されます。", "zh": "正式网站中将在此处直接播放。"}, "js.sb_part": {"en": "Storyboard excerpt", "ja": "絵コンテの一部", "zh": "分镜节选"}, "js.trailer": {"en": "Watch trailer", "ja": "予告編を見る", "zh": "观看预告片"}, "js.teaser": {"en": "Watch teaser", "ja": "ティザーを見る", "zh": "观看先导预告"}, "js.video": {"en": "Watch video", "ja": "動画を見る", "zh": "观看视频"}, "js.poster": {"en": "Back to poster", "ja": "ポスターに戻る", "zh": "返回海报"}, "js.sb_view": {"en": "Storyboard · click to enlarge", "ja": "絵コンテ · クリックで拡大", "zh": "分镜 · 点击放大"}, "form.msg_agree": {"en": "Please agree to the collection and use of your personal information.", "ja": "個人情報の収集・利用に同意してください。", "zh": "请同意收集及使用个人信息。"}, "form.msg_email": {"en": "Please enter a valid email address.", "ja": "メールアドレスをご確認ください。", "zh": "请检查邮箱地址。"}, "form.msg_required": {"en": "Please fill in all required fields.", "ja": "必須項目をご確認ください。", "zh": "请检查必填项。"}, "form.msg_sending": {"en": "Sending…", "ja": "送信しています…", "zh": "正在发送…"}, "form.msg_fail": {"en": "Something went wrong and your message was not sent. Please email us directly at {email}.", "ja": "送信できませんでした。{email} 宛てに直接お送りください。", "zh": "发送失败，请直接发送邮件至 {email}。"}, "index.f_done": {"en": "Your inquiry has been received. We will be in touch shortly.", "ja": "お問い合わせを受け付けました。追ってご連絡いたします。", "zh": "您的咨询已提交，我们会尽快与您联系。"}, "sw.f_done": {"en": "Your license request has been received. Once reviewed, we will send your license key to the email address you provided.", "ja": "ライセンスのお申し込みを受け付けました。確認後、ご入力のメールアドレスにライセンスキーをお送りします。", "zh": "许可证申请已提交。确认后，我们会将许可证密钥发送至您填写的邮箱。"}, "js.count": {"en": "{n} projects · click to enlarge", "ja": "参加作品 {n}本 · クリックで拡大", "zh": "参与作品 {n} 部 · 点击放大"}, "ph.id": {"en": "username", "ja": "ID", "zh": "用户名"}, "form.email_direct": {"en": "Enter manually", "ja": "直接入力", "zh": "手动输入"}, "index.f_select": {"en": "Please select", "ja": "選択してください", "zh": "请选择"}, "sw.f_select": {"en": "Please select", "ja": "選択してください", "zh": "请选择"}, "svc.DIT.d": {"en": "Our experienced DITs and data managers safely offload, back up and manage camera media on set. We also manage timecode generators, sync production sound and transcode dailies for editorial, so post-production runs smoothly.", "ja": "現場経験豊富な専任のデータマネージャーが、撮影データを安全にバックアップ・管理します。さらにタイムコードジェネレーターの管理、同録音声とのシンク合わせ、編集用素材への変換まで行い、ポストプロダクション作業がスムーズに進むようサポートします。", "zh": "专业数据管理员凭借丰富的现场经验，安全地备份和管理拍摄数据。同时负责管理时码器，将同期录音与画面进行声画同步并转码为剪辑用素材，让后期制作更加顺畅。"}, "svc.go": {"en": "View work →", "ja": "作品を見る →", "zh": "查看作品 →"}, "svc.DI.d": {"en": "We provide color grading (DI) and DCP mastering for films and other video content.", "ja": "映画・映像作品のDIカラーグレーディングとDCP作成を行います。", "zh": "为电影及影像作品提供 DI 调色与 DCP 制作。"}, "svc.DI.n": {"en": "Color Grading", "ja": "DIカラーグレーディング", "zh": "DI 调色"}, "svc.PROD.d": {"en": "We aim for the best possible set. We create an environment where the crew can focus on the shoot, and provide production services that raise the quality of every project.", "ja": "最高の現場を目指しています。スタッフが撮影に集中できる環境を整え、作品の完成度を高める現場制作(プロダクション)を行います。", "zh": "我们追求最理想的拍摄现场：为剧组人员营造能够专注拍摄的环境，以专业的现场制片提升作品的完成度。"}, "svc.PROD.n": {"en": "Production", "ja": "制作", "zh": "制片"}, "svc.VFX.d": {"en": "Our VFX supervisor oversees every stage from pre-production through post-production to deliver high-quality results, while our VFX producer keeps the schedule on track for on-time delivery.", "ja": "VFXスーパーバイザーがプリプロダクションからポストプロダクションまで全工程を自ら担当し、完成度の高い映像に仕上げます。VFXプロデューサーが確実なスケジュール管理を行い、納期どおりに納品します。", "zh": "由视效总监亲自负责从前期制作到后期制作的全过程，打造高完成度的成片；视效制片稳定把控进度，确保按期交付。"}, "svc.EDIT.d": {"en": "Drawing on years of experience, we shape the footage into a cut with the pacing and rhythm each project needs.", "ja": "長年の経験をもとに、撮影素材に作品の息づかいとリズムを吹き込む編集を行います。", "zh": "凭借多年经验，通过剪辑为拍摄素材注入作品应有的气息与节奏。"}, "svc.EDIT.n": {"en": "Editing", "ja": "編集", "zh": "剪辑"}, "svc.SB.d": {"en": "We create storyboards for feature films, drama series and all kinds of video content. We also produce animation-based webtoons.", "ja": "映画・ドラマなど、さまざまな映像の絵コンテ(ストーリーボード)を制作します。アニメーションをベースにした Webtoon(縦読み漫画)制作も手がけています。", "zh": "为电影、电视剧等各类影像作品绘制分镜（故事板）。同时承接以动画为基础的条漫（Webtoon）创作。"}, "svc.SB.n": {"en": "Storyboard", "ja": "絵コンテ", "zh": "分镜"}, "svc.PROMO.d": {"en": "We handle corporate videos in-house, from concept through production.", "ja": "企業PR映像を、企画から制作まで一貫して手がけます。", "zh": "企业宣传片从策划到制作全程由我们亲自负责。"}, "svc.PROMO.n": {"en": "Corporate Video", "ja": "企業PR映像", "zh": "企业宣传片"}, "svc.cta.go": {"en": "Contact us →", "ja": "お問い合わせ →", "zh": "联系我们 →"}, "svc.cta.n": {"en": "Start a project", "ja": "プロジェクトのご相談", "zh": "项目咨询"}, "svc.cta.d": {"en": "Tell us what you need and we will get back to you.", "ja": "ご依頼内容をお送りいただければ、確認のうえご連絡いたします。", "zh": "请留下您的需求，我们确认后会与您联系。"}, "r:맥의 코어와 하드웨어 디코더를 모두 써서 더 빠른 썸네일": {"en": "Faster thumbnails using all Mac cores and hardware decoders", "ja": "Mac の全コアとハードウェアデコーダを活用し、サムネイル作成を高速化", "zh": "利用 Mac 全部核心和硬件解码器，更快生成缩略图"}, "r:작업 일시정지 · 재개: 멈춘 자리에서 그대로 이어 가기": {"en": "Pause and resume: pick up exactly where you left off", "ja": "作業の一時停止・再開:止めたところからそのまま続行", "zh": "暂停 · 继续：从中断处接着处理"}, "r:시작 전에 원본 하드 연결 속도를 확인해 느리게(USB 2.0) 연결돼 있으면 먼저 알림": {"en": "Checks the source drive's connection speed before starting and warns you if it is on a slow connection (USB 2.0)", "ja": "開始前にソースドライブの接続速度を確認し、低速(USB 2.0)接続なら事前にお知らせ", "zh": "开始前检查源硬盘的连接速度，若以低速（USB 2.0）连接会提前提醒"}, "r:같은 촬영일 폴더가 여러 하드에 나뉘어 있어도 한 묶음 리포트": {"en": "One combined report even when the same shoot day's folders are split across multiple drives", "ja": "同じ撮影日のフォルダが複数のドライブに分かれていても1つのレポートに", "zh": "即使同一拍摄日的文件夹分散在多个硬盘中，也能合并为一份报告"}, "r:결과 창에 소요 시간 표시 · 고른 저장 위치에 바로 저장": {"en": "Elapsed time shown in the result window · saved directly to the chosen location", "ja": "結果画面に所要時間を表示 · 選んだ保存先に直接保存", "zh": "结果窗口显示所用时间 · 直接保存到所选位置"}, "r:출력물마다 파일 묶음 선택: 전체 롤 한 파일 · 캠별 한 파일 · 롤별 한 파일": {"en": "Choose file grouping for each output: one file for all rolls · one file per camera · one file per roll", "ja": "出力物ごとにファイルのまとめ方を選択:全ロールで1ファイル · カメラごとに1ファイル · ロールごとに1ファイル", "zh": "可为每种输出选择文件合并方式：全部卷合为一个文件 · 每个机位一个文件 · 每卷一个文件"}, "r:추가된 롤만 새로 읽어 기존 결과에 이어 붙이기": {"en": "Read only newly added rolls and append them to existing results", "ja": "追加されたロールだけを読み込み、既存の結果に追記", "zh": "仅读取新增的卷，并追加到已有结果中"}, "r:출력 미리보기: 결과물 한 페이지를 바로 확인 (LUT 적용 전·후 비교)": {"en": "Output preview: check a page of the output instantly (before/after LUT comparison)", "ja": "出力プレビュー:仕上がりの1ページをその場で確認(LUT 適用前・後を比較)", "zh": "输出预览：直接查看成品的一页（可对比套用 LUT 前后效果）"}, "r:Data Sheet 항목을 Clips · Thumbnails Report와 통일": {"en": "Data Sheet fields aligned with Clips and Thumbnails Reports", "ja": "Data Sheet の項目を Clips · Thumbnails Report と統一", "zh": "Data Sheet 的栏目与 Clips · Thumbnails Report 保持一致"}, "r:라이선스 창: Enter 키로 등록 · 같은 이메일로 두 번째 정식 키 등록 지원": {"en": "License window: press Enter to register · supports registering a second full license key with the same email", "ja": "ライセンス画面:Enter キーで登録 · 同じメールアドレスで2つ目の製品版キーの登録に対応", "zh": "许可证窗口：可按 Enter 键注册 · 支持用同一邮箱注册第二个正式密钥"}, "r:등록 기기 이름을 ‘MacBook Pro 16형 (2021)’처럼 표시": {"en": "Registered computers now shown by model name, e.g. ‘MacBook Pro (16-inch, 2021)’", "ja": "登録デバイス名を「MacBook Pro 16インチ (2021)」のように表示", "zh": "已注册设备名称显示为“MacBook Pro 16 英寸 (2021)”等形式"}, "r:사용권 계약 정비": {"en": "License Agreement revised", "ja": "使用許諾契約を改訂", "zh": "完善使用许可协议"}, "r:macOS 10.15 Catalina부터 설치 · 실행 지원": {"en": "Now installs and runs on macOS 10.15 Catalina or later", "ja": "macOS 10.15 Catalina 以降でのインストール・起動に対応", "zh": "支持在 macOS 10.15 Catalina 及以上版本安装和运行"}, "r:설치 프로그램 안내 정비": {"en": "Installer instructions improved", "ja": "インストーラの案内を改善", "zh": "完善安装程序说明"}, "r:합본 Clips · Thumbnails Report에서 롤이 바뀌면 새 페이지에서 시작": {"en": "Combined Clips and Thumbnails Reports now start each new roll on a new page", "ja": "まとめ版の Clips · Thumbnails Report で、ロールが変わると新しいページから開始", "zh": "合并版 Clips · Thumbnails Report 中，换卷时从新的一页开始"}, "r:카메라 표기 통일 (예: ARRI ALEXA 35)": {"en": "Consistent camera naming (e.g. ARRI ALEXA 35)", "ja": "カメラ表記を統一(例:ARRI ALEXA 35)", "zh": "统一摄影机名称写法（例：ARRI ALEXA 35）"}, "r:라이선스 등록 후 화면이 계속 로딩되던 문제 수정": {"en": "Fixed an issue where the screen kept loading after license registration", "ja": "ライセンス登録後に読み込み中のまま止まる問題を修正", "zh": "修复注册许可证后画面持续加载的问题"}, "r:홈페이지 첫 공개 버전": {"en": "First public release on our website", "ja": "ホームページでの初公開バージョン", "zh": "官网首次公开版本"}, "r:Metadata CSV · Clips Report · Thumbnails Report · Data Sheet PDF 출력": {"en": "Metadata CSV · Clips Report · Thumbnails Report · Data Sheet PDF output", "ja": "Metadata CSV · Clips Report · Thumbnails Report · Data Sheet PDF を出力", "zh": "输出 Metadata CSV · Clips Report · Thumbnails Report · Data Sheet PDF"}, "r:카메라 기종별 LUT 적용 썸네일 캡처": {"en": "Thumbnail frame grabs with LUT applied per camera model", "ja": "カメラ機種ごとの LUT を適用したサムネイル作成", "zh": "按摄影机型号套用 LUT 的缩略图截取"}, "r:5일 무료 체험 · 라이선스 등록": {"en": "5-day free trial · License registration", "ja": "5日間の無料体験・ライセンス登録", "zh": "5 天免费试用 · 许可证注册"}, "index.f_privacy_text": {"en": "We collect your name, email and phone number to respond to your inquiry, and delete them without delay once the inquiry has been handled. For details, see our <a href=\"https://alterpictures.co.kr/privacy/\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>.", "ja": "お問い合わせへの回答のため、ご担当者名・メールアドレス・電話番号をお預かりし、お問い合わせ対応の目的を達成した後は速やかに破棄します。詳しくは<a href=\"https://alterpictures.co.kr/privacy/\" target=\"_blank\" rel=\"noopener\">個人情報保護方針</a>をご覧ください。", "zh": "为答复咨询，我们将收集联系人姓名、邮箱和电话号码，咨询处理完毕后立即删除。详情请参阅<a href=\"https://alterpictures.co.kr/privacy/\" target=\"_blank\" rel=\"noopener\">隐私政策</a>。"}, "hero.more": {"en": "View our work →", "ja": "参加作品を見る →", "zh": "查看参与作品 →"}, "di.reel": {"en": "Color Grading Reel", "ja": "DI カラーグレーディング リール", "zh": "DI 调色作品集"}, "about.h": {"en": "Footage kept safe.<br>Workflows kept seamless.", "ja": "撮影データは安全に、<br>ワークフローはスムーズに。", "zh": "素材安全无忧，<br>流程顺畅高效。"}, "about.p": {"en": "AlterPictures is an on-set DIT, data management and post-production team. Drawing on experience across streaming series, films, TV dramas, variety shows and commercials, we tailor the workflow to each production and keep your footage secure all the way to the final picture.", "ja": "AlterPictures は、現場DIT・データ管理・ポストプロダクションを手がけるチームです。配信作品(OTT)・映画・ドラマ・バラエティ・CMの現場で培った経験をもとに、作品ごとに最適なワークフローを設計し、撮影素材を作品の完成まで安全にお守りします。", "zh": "AlterPictures 是一支负责现场 DIT、数据管理与后期制作的团队。凭借在流媒体剧集、电影、电视剧、综艺和广告现场积累的经验，我们为每部作品量身设计工作流程，将拍摄素材安全守护到最终成片。"}, "about.wwd": {"en": "Our Services", "ja": "事業内容", "zh": "业务领域"}, "room.t": {"en": "Screening Room Rental", "ja": "試写室レンタル", "zh": "放映厅租赁"}, "room.p": {"en": "Our screening room, equipped with a cinema projector, is available for rental. We also provide DI color grading and DCP mastering for films and video content.", "ja": "シネマプロジェクターを備えた試写室をお貸し出ししています。映画・映像作品のDIカラーグレーディングやDCP作成も承ります。", "zh": "提供配备影院放映机的放映厅租赁服务，并承接电影及各类影像作品的 DI 调色与 DCP 制作。"}, "room.btn": {"en": "Inquire about rental", "ja": "レンタルのお問い合わせ", "zh": "咨询租赁"}, "sw.lead2": {"en": "A tool we built and refined while working as DITs on set. Free to download.", "ja": "DITの現場で実際に使いながら磨いてきたツールです。無料でダウンロードいただけます。", "zh": "这是我们在 DIT 现场亲自使用、不断打磨的工具，可免费下载。"}, "sw.badge2": {"en": "Free beta", "ja": "無料ベータ版版版版版", "zh": "免费测试版"}, "sw.badge": {"en": "Free beta", "ja": "無料ベータ版版版版版", "zh": "免费测试版"}, "sw.about2": {"en": "Reads camera original clips and generates a Metadata CSV plus Clips Report, Thumbnails Report and Data Sheet PDFs.<br>Thumbnail frame grabs can be output with a LUT applied per camera model.", "ja": "撮影素材のクリップを読み込み、Metadata CSV と Clips Report · Thumbnails Report · Data Sheet の PDF を作成します。<br>サムネイルにはカメラ機種ごとの LUT を当てて出力できます。", "zh": "读取原始拍摄素材片段，生成 Metadata CSV 以及 Clips Report · Thumbnails Report · Data Sheet PDF。<br>截取缩略图时可按摄影机型号套用 LUT 后输出。"}, "sw.dl2": {"en": "Download", "ja": "ダウンロード", "zh": "下载"}, "sw.req2": {"en": "macOS 10.15 (Catalina) or later · Apple Silicon / Intel", "ja": "macOS 10.15 (Catalina) 以降 · Apple シリコン / Intel", "zh": "macOS 10.15 (Catalina) 或更高版本 · Apple Silicon / Intel"}, "sw.f1": {"en": "Free trial", "ja": "無料体験", "zh": "免费试用"}, "sw.trial2": {"en": "All features are free to use for 5 days (120 hours) after installation. To keep using the app, please submit the license request form. License keys are provided free of charge during the beta.", "ja": "インストール後5日間(120時間)、すべての機能を無料でお使いいただけます。継続してご利用の場合は、下記のフォームよりライセンスをお申し込みください。ベータ期間中はライセンスキーを無料でお送りします。", "zh": "安装后 5 天（120 小时）内可免费使用全部功能。如需继续使用，请提交许可证申请表。测试期间许可证密钥免费发放。"}, "sw.f2": {"en": "Pricing", "ja": "料金", "zh": "价格"}, "sw.price": {"en": "Version 2.x is a free beta; paid licensing begins with version 3.0.", "ja": "バージョン 2.x は無料ベータ版版版版版版で、バージョン 3.0 から有料となります。", "zh": "2.x 版本为免费测试版，自 3.0 版本起转为付费。"}, "sw.f3": {"en": "Feedback", "ja": "ご意見", "zh": "反馈"}, "sw.how": {"en": "Installation &amp; the “unidentified developer” warning", "ja": "インストール方法と「未確認の開発元」の警告", "zh": "安装方法与“身份不明的开发者”提示"}, "i1": {"en": "Open the DMG and double-click <b>AlterPictures Metadata Extractor 설치</b> (Installer).", "ja": "DMG を開き、<b>AlterPictures Metadata Extractor 설치</b>(インストーラ)をダブルクリックします。", "zh": "打开 DMG，双击 <b>AlterPictures Metadata Extractor 설치</b>（安装程序）。"}, "i2": {"en": "When installation is complete, launch <b>Metadata Extractor</b> from the Applications folder.", "ja": "インストールが終わったら、「アプリケーション」フォルダから <b>Metadata Extractor</b> を起動します。", "zh": "安装完成后，在“应用程序”文件夹中运行 <b>Metadata Extractor</b>。"}, "w1": {"en": "<b>macOS 13 Ventura or later</b>: Go to <b>System Settings &gt; Privacy &amp; Security</b> and click <b>“Open Anyway”</b> for the app.", "ja": "<b>macOS 13 Ventura 以降</b>:<b>システム設定 &gt; プライバシーとセキュリティ</b>で、該当する項目の<b>「このまま開く」</b>をクリックします。", "zh": "<b>macOS 13 Ventura 或更高版本</b>：在<b>系统设置 &gt; 隐私与安全性</b>中，点按该项目旁的<b>“仍要打开”</b>。"}, "w2": {"en": "<b>macOS 10.15 Catalina – 12 Monterey</b>: <b>Right-click (Control-click) the installer → Open</b>, then click <b>Open</b> in the dialog that appears. If there is no Open button, go to <b>System Preferences &gt; Security &amp; Privacy &gt; General</b> and click <b>“Open Anyway”</b> at the bottom.", "ja": "<b>macOS 10.15 Catalina 〜 12 Monterey</b>:インストーラを<b>右クリック(Control+クリック)</b>して<b>「開く」</b>を選び、再度表示されるダイアログで<b>「開く」</b>をクリックします。「開く」ボタンが表示されない場合は、<b>システム環境設定 &gt; セキュリティとプライバシー &gt; 一般</b>の下部にある<b>「このまま開く」</b>をクリックします。", "zh": "<b>macOS 10.15 Catalina 〜 12 Monterey</b>：在安装文件上<b>右键点按（Control-点按）→ 打开</b>，然后在再次弹出的窗口中点按<b>打开</b>。如看不到“打开”按钮，请前往<b>系统偏好设置 &gt; 安全性与隐私 &gt; 通用</b>，点按下方的<b>“仍要打开”</b>。"}, "wf": {"en": "This message appears because the app is not signed with an Apple Developer ID. Once you open it the first time, it will launch normally from then on.", "ja": "Apple のデベロッパ署名がないアプリのため表示される案内です。最初に一度開けば、次回からはそのまま起動できます。", "zh": "此提示是因为应用未经 Apple 开发者签名而出现。只需首次手动打开一次，之后即可直接运行。"}, "sw.ft": {"en": "License request", "ja": "ライセンスのお申し込み", "zh": "申请许可证"}, "sw.f_name": {"en": "Name", "ja": "お名前", "zh": "姓名"}, "sw.f_company": {"en": "Company / Organization", "ja": "会社名 / ご所属", "zh": "公司 / 所属单位"}, "sw.eh": {"en": "Your license key will be sent to this address.", "ja": "ライセンスキーをお送りするアドレスです。", "zh": "用于接收许可证密钥的地址。"}, "sw.f_email": {"en": "Email", "ja": "メールアドレス", "zh": "邮箱"}, "sw.f_phone": {"en": "Phone", "ja": "電話番号", "zh": "联系电话"}, "sw.f_devices": {"en": "Number of computers", "ja": "ご利用台数", "zh": "所需设备数量"}, "sw.f_dev_1": {"en": "1", "ja": "1台", "zh": "1台"}, "sw.f_dev_2": {"en": "2", "ja": "2台", "zh": "2台"}, "sw.f_dev_3": {"en": "3 or more", "ja": "3台以上", "zh": "3台及以上"}, "sw.f_memo": {"en": "Notes", "ja": "備考", "zh": "备注"}, "sw.sub": {"en": "Request license", "ja": "ライセンスを申し込む", "zh": "申请许可证"}, "sw.rel": {"en": "Version history", "ja": "更新履歴", "zh": "查看版本记录"}, "ct.lead": {"en": "Request a quote and we'll get back to you shortly.", "ja": "お見積りのご依頼をいただければ、内容を確認のうえご連絡いたします。", "zh": "请留下询价信息，我们确认后会尽快与您联系。"}, "ct.addr": {"en": "1406, Building A, Woolim Lions Valley, <br>149 Yangpyeong-ro, Yeongdeungpo-gu, Seoul", "ja": "ソウル特別市永登浦区楊坪路149 <br>友林ライオンズバレー A棟1406号", "zh": "首尔特别市永登浦区杨坪路 149 号<br>Woolim Lions Valley A 栋 1406 号"}, "ct.map": {"en": "Open in Google Maps ↗", "ja": "地図で見る ↗", "zh": "在地图中查看 ↗"}, "ct.ft": {"en": "Request a quote", "ja": "お見積りのご依頼", "zh": "报价咨询"}, "index.f_field": {"en": "Service", "ja": "ご依頼内容", "zh": "委托类别"}, "index.f_opt_dit": {"en": "DIT (On-set Data Management)", "ja": "DIT(撮影データ管理)", "zh": "DIT（拍摄数据管理）"}, "index.f_opt_edit": {"en": "Editing (Editorial)", "ja": "Edit(編集)", "zh": "Edit（剪辑）"}, "index.f_opt_sb": {"en": "Storyboard (Storyboards & Webtoons)", "ja": "Storyboard(絵コンテ・Webtoon)", "zh": "Storyboard（分镜、条漫）"}, "index.f_opt_prod": {"en": "Production (On-set)", "ja": "Production(制作)", "zh": "Production（现场制片）"}, "index.f_opt_cg": {"en": "CG (Computer Graphics)", "ja": "CG(コンピュータグラフィックス)", "zh": "CG（计算机图形）"}, "index.f_opt_vfx": {"en": "VFX (Visual Effects)", "ja": "VFX(視覚効果)", "zh": "VFX（视觉特效）"}, "index.f_opt_di": {"en": "DI (Color Grading)", "ja": "DI(カラーグレーディング)", "zh": "DI（调色）"}, "index.f_opt_promo": {"en": "Corporate Video", "ja": "企業PR映像", "zh": "企业宣传片"}, "index.f_opt_screening": {"en": "Screening Room Rental", "ja": "試写室レンタル", "zh": "放映厅租赁"}, "index.f_desc": {"en": "Project description", "ja": "プロジェクトの概要", "zh": "项目说明"}, "index.f_budget": {"en": "Budget", "ja": "ご予算", "zh": "预算"}, "index.f_budget_1": {"en": "Under KRW 7 million", "ja": "700万ウォン未満", "zh": "不足700万韩元"}, "index.f_budget_2": {"en": "KRW 7–10 million", "ja": "700万〜1,000万ウォン", "zh": "700万～1,000万韩元"}, "index.f_budget_3": {"en": "KRW 10–50 million", "ja": "1,000万〜5,000万ウォン", "zh": "1,000万～5,000万韩元"}, "index.f_budget_4": {"en": "KRW 50 million or more", "ja": "5,000万ウォン以上", "zh": "5,000万韩元以上"}, "ct.ph": {"en": "Please let us know your preferred delivery date.", "ja": "納品希望日をお知らせください。", "zh": "请填写期望的交付日期。"}, "index.f_period": {"en": "Preferred schedule", "ja": "ご希望の納期", "zh": "期望日程"}, "index.f_name": {"en": "Contact name", "ja": "ご担当者名", "zh": "联系人姓名"}, "index.f_phone": {"en": "Contact phone", "ja": "ご担当者の電話番号", "zh": "联系人电话"}, "index.f_email": {"en": "Contact email", "ja": "ご担当者のメールアドレス", "zh": "联系人邮箱"}, "ct.agree": {"en": "I agree to the collection and use of my personal information.", "ja": "個人情報の収集・利用に同意します。", "zh": "我同意收集及使用个人信息。"}, "ct.sub": {"en": "Send inquiry", "ja": "送信する", "zh": "提交咨询"}, "foot.priv": {"en": "Privacy Policy", "ja": "個人情報保護方針", "zh": "隐私政策"}, "foot.biz": {"en": "Business Registration No.", "ja": "事業者登録番号", "zh": "营业登记号"}};
+const ROLE = {"DIT": ["DIT", "DIT", "DIT", "DIT"], "DI": ["DI", "DI", "DI", "DI"], "PROD": ["제작", "Production", "制作", "制片"], "VFX": ["VFX", "VFX", "VFX", "VFX"], "EDIT": ["편집", "Editing", "編集", "剪辑"], "SB": ["콘티", "Storyboard", "絵コンテ", "分镜"], "PROMO": ["홍보 영상", "Corporate Video", "企業PR映像", "企业宣传片"]};
+const META = [["유튜브 공연 콘텐츠 (MBC 기획)", ["YouTube live music show (MBC)", "YouTube 音楽ライブ番組(MBC企画)", "YouTube 演出节目（MBC 策划）"]], ["유튜브 예능 콘텐츠", ["YouTube variety show", "YouTube バラエティ", "YouTube 综艺"]], ["DI 색보정 쇼릴", ["Color Grading Reel", "カラーグレーディング リール", "调色作品集"]], ["기업 홍보 영상", ["Corporate video", "企業PR映像", "企业宣传片"]], ["광고 영상", ["Commercial", "CM", "广告片"]], ["제품 광고", ["Product commercial", "商品CM", "产品广告"]], ["캠페인", ["Campaign", "キャンペーン", "公益宣传"]], ["뮤직비디오", ["Music video", "ミュージックビデオ", "MV"]], ["독립 단편영화", ["Independent short film", "インディーズ短編映画", "独立短片"]], ["독립 장편영화", ["Independent feature film", "インディーズ長編映画", "独立长片"]], ["왓챠 단편영화", ["Watcha short film", "Watcha 短編映画", "Watcha 短片"]], ["단편 영화", ["Short film", "短編映画", "短片"]], ["브랜디드 웹드라마", ["Branded web drama", "ブランデッド ウェブドラマ", "品牌网剧"]], ["삼성전자 다큐", ["Samsung Electronics documentary", "サムスン電子 ドキュメンタリー", "三星电子纪录片"]], ["웹드라마", ["Web drama", "ウェブドラマ", "网剧"]], ["단막극", ["Drama special", "単発ドラマ", "独幕剧"]], ["오리지널", ["Original", "オリジナル", "原创"]], ["드라마", ["Drama", "ドラマ", "电视剧"]], ["영화", ["Film", "映画", "电影"]], ["예능", ["Variety show", "バラエティ", "综艺"]], ["공연", ["Live performance", "公演", "演出"]], ["행사", ["Event", "イベント", "活动"]], ["광고", ["Commercial", "CM", "广告"]], ["디즈니+", ["Disney+", "Disney+", "Disney+"]], ["왓챠", ["Watcha", "Watcha", "Watcha"]], ["티빙", ["TVING", "TVING", "TVING"]], ["채널A", ["Channel A", "Channel A", "Channel A"]], ["카카오TV", ["Kakao TV", "Kakao TV", "Kakao TV"]]];
+const TITLE_T = {"[핸슨 포르투 소파] 나만의 휴식을 알기 시작한 나": {"en": "[Hanson Porto Sofa] Finally Learning to Rest My Way", "ja": "[Hanson Porto ソファ] 自分だけのくつろぎを知りはじめた私", "zh": "[Hanson Porto 沙发] 开始懂得属于自己的休息"}, "[핸슨 포르투 소파] 포기할 수 없는 편안함": {"en": "[Hanson Porto Sofa] Comfort I Can't Give Up", "ja": "[Hanson Porto ソファ] 譲れない心地よさ", "zh": "[Hanson Porto 沙发] 无法放弃的舒适"}, "[CJ프레시웨이] 갓생 사는 직장인에겐 에이전트 프레시가 필요해": {"en": "[CJ Freshway] Hustling Office Workers Need Agent Fresh", "ja": "[CJ FRESHWAY] 毎日を全力で生きる会社員には、エージェント・フレッシュが必要", "zh": "[CJ Freshway] 努力过好每一天的上班族，需要 Agent Fresh"}, "[CJ프레시웨이] 몸이 열 개라도 부족한 사장님에겐 에이전트 프레시가 필요해": {"en": "[CJ Freshway] Business Owners Stretched Too Thin Need Agent Fresh", "ja": "[CJ FRESHWAY] 体がいくつあっても足りないオーナーさんには、エージェント・フレッシュが必要", "zh": "[CJ Freshway] 分身乏术的老板，需要 Agent Fresh"}, "2022년 인천 메타버스": {"en": "2022 Incheon Metaverse", "ja": "2022年 仁川メタバース", "zh": "2022 仁川元宇宙"}, "2022년 OMG 워크샵": {"en": "2022 OMG Workshop", "ja": "2022年 OMG ワークショップ", "zh": "2022 OMG 工作坊"}, "DI 컬러 그레이딩 포트폴리오": {"en": "Color Grading Reel", "ja": "DI カラーグレーディング リール", "zh": "DI 调色作品集"}};
+let LANG = "ko";
+const ATTR = {"처음으로": {"en": "Home", "ja": "ホームへ", "zh": "返回首页"}, "전화": {"en": "Phone", "ja": "電話", "zh": "电话"}, "유튜브": {"en": "YouTube", "ja": "YouTube", "zh": "YouTube"}, "DI 영상 재생": {"en": "Play DI showreel", "ja": "DI映像を再生", "zh": "播放 DI 视频"}, "DI 컬러 그레이딩 포트폴리오": {"en": "Color Grading Reel", "ja": "DIカラーグレーディング ショーリール", "zh": "DI 调色作品集"}, "얼터픽쳐스 로고 간판이 있는 회의실": {"en": "Meeting room with the AlterPictures logo sign", "ja": "AlterPictures のロゴサインがある会議室", "zh": "挂有 AlterPictures 标志的会议室"}, "얼터픽쳐스 색보정실": {"en": "AlterPictures color grading suite", "ja": "AlterPictures のカラーグレーディングルーム", "zh": "AlterPictures 调色室"}, "얼터픽쳐스 상영실": {"en": "AlterPictures screening room", "ja": "AlterPictures の試写室", "zh": "AlterPictures 放映厅"}, "이메일 아이디": {"en": "Email username", "ja": "メールアドレスの@より前", "zh": "邮箱账号"}, "이메일 도메인": {"en": "Email domain", "ja": "メールアドレスのドメイン", "zh": "邮箱域名"}, "도메인 선택": {"en": "Select domain", "ja": "ドメインを選択", "zh": "选择域名"}, "닫기": {"en": "Close", "ja": "閉じる", "zh": "关闭"}, "이전": {"en": "Previous", "ja": "前へ", "zh": "上一张"}, "다음": {"en": "Next", "ja": "次へ", "zh": "下一张"}, "이메일": {"en": "Email", "ja": "メール", "zh": "邮箱"}};
+const R = Object.fromEntries(Object.entries(ROLE).map(([k, v]) => [k, v[0]]));
+function t(key, fallback) { return LANG === "ko" ? fallback : ((T[key] || {})[LANG] || fallback); }
+function roleName(r) { const v = ROLE[r]; return v[{ ko: 0, en: 1, ja: 2, zh: 3 }[LANG]]; }
+function metaTr(m) {
+  if (LANG === "ko") return m;
+  const li = { en: 0, ja: 1, zh: 2 }[LANG];
+  let out = m;
+  for (const [ko, arr] of META) out = out.split(ko).join(arr[li]);
+  return out.replace(/\s+/g, " ").trim();
+}
+function titleTr(ti) { return LANG === "ko" ? ti : ((TITLE_T[ti] || {})[LANG] || ti); }
+// 작품 종류(영화·드라마·광고 등): 분류 글(m)에서 뽑고, 애매한 것은 제목으로 지정
+const KIND = { film:["영화","Film","映画","电影"], drama:["드라마","Drama","ドラマ","电视剧"], web:["웹드라마","Web Drama","ウェブドラマ","网剧"], variety:["예능","Variety Show","バラエティ","综艺"], ad:["광고","Commercial","CM","广告"], mv:["뮤직비디오","Music Video","MV","MV"], event:["행사","Event","イベント","活动"], promo:["홍보 영상","Corporate Video","企業PR映像","企业宣传片"], docu:["다큐멘터리","Documentary","ドキュメンタリー","纪录片"], live:["공연 콘텐츠","Live Performance","ライブ映像","演出内容"], anim:["애니메이션","Animation","アニメ","动画"] };
+const KIND_BY_TITLE = { "사장돌마트":"anim" };
+function kindOf(w) {
+  if (KIND_BY_TITLE[w.t]) return KIND_BY_TITLE[w.t];
+  const m = w.m || "";
+  if (/웹드라마/.test(m)) return "web";
+  if (/뮤직비디오/.test(m)) return "mv";
+  if (/광고|캠페인/.test(m)) return "ad";
+  if (/홍보/.test(m)) return "promo";
+  if (/행사/.test(m)) return "event";
+  if (/다큐/.test(m)) return "docu";
+  if (/공연/.test(m)) return "live";
+  if (/예능/.test(m)) return "variety";
+  if (/드라마|단막극|오리지널/.test(m)) return "drama";
+  if (/영화/.test(m)) return "film";
+  return null;
+}
+function kindName(w) { const k = kindOf(w); return k ? KIND[k][{ ko: 0, en: 1, ja: 2, zh: 3 }[LANG]] : ""; }
+const P = (img,t,m,y,roles,o={}) => ({img,t,m,y:o.date?+o.date.slice(0,4):y,roles,w:o.w||360,h:o.h||514,full:o.full,yt:o.yt,date:o.date,hi:o.hi,thumb:o.thumb,sb:o.sb,tr:o.tr,trl:o.trl,tz:o.tz,tr2:o.tr2,feature:o.feature,ad:o.ad || /광고|캠페인|뮤직비디오|홍보|다큐/.test(m),ext:o.ext});  // 광고·뮤비·홍보·다큐는 아래 칸
+const W = [
+  P("img/p0-1.jpg","찬란한 너의 계절에","MBC 드라마",2026,["DIT"],{date:"2026-02-20",hi:"img3/w01.jpg",w:420,h:600,thumb:"img3/w01-t.jpg",tr:"scWRqoObKk8",tz:1}),
+  P("img/p0-2.jpg","놀아주는 여자","JTBC 드라마",2024,["DIT"],{date:"2024-06-12",hi:"img3/w02.jpg",w:421,h:600,thumb:"img3/w02-t.jpg",tr:"TFzcTmJwSzs",tz:1}),
+  P("img/p0-3.jpg","연모","KBS2 드라마",2021,["DIT","SB"],{sb:"img2/sb1-full.jpg",date:"2021-10-11",hi:"img3/w03.jpg",w:419,h:600,thumb:"img3/w03-t.jpg",tr:"e9ZRxER58Nk",tz:1}),
+  P("img/p0-4.jpg","지리산","tvN 드라마",2021,["DIT"],{date:"2021-10-23",hi:"img3/w04.jpg",w:400,h:600,thumb:"img3/w04-t.jpg",tr:"1ha5j9qNU6k",tz:1}),
+  P("img/p1-1.jpg","산양들","영화",2026,["DIT"],{date:"2026-07-29",hi:"img3/w05.jpg",w:400,h:600,thumb:"img3/w05-t.jpg",tr:"tMFkzLBGdK8"}),
+  P("img/p1-2.jpg","고양이키스 : 당신에게 마음을 여는 순간","영화",2025,["DIT"],{date:"2025-02-05",hi:"img3/w06.jpg",w:418,h:600,thumb:"img3/w06-t.jpg",tr:"nHPB0M_FMoY"}),
+  P("img/p1-3.jpg","보이스 클럽","왓챠 단편영화",2023,["DIT"],{date:"2023-06-30",hi:"img3/w07.jpg",w:400,h:600,thumb:"img3/w07-t.jpg",tr:"eVbESowx0Qo"}),
+  P("img/p1-4.jpg","NEW 사랑과 전쟁","카카오TV 드라마",2022,["DIT"],{date:"2021-11-18",hi:"img3/w08.jpg",w:424,h:600,thumb:"img3/w08-t.jpg",tr:"gRhpKJttYTs"}),
+  P("img/p2-1.jpg","소년비행 1, 2","seezn 오리지널",2022,["DIT"],{date:"2022-05-31",hi:"img3/w09.jpg",w:419,h:600,thumb:"img3/w09-t.jpg",tr:"f_zq-y63ulE"}),
+  P("img/p2-2.jpg","오늘의 웹툰","SBS 드라마",2022,["DIT"],{date:"2022-07-29",hi:"img3/w10.jpg",w:400,h:600,thumb:"img3/w10-t.jpg",tr:"pyEsn59gUUg",tz:1}),
+  P("img/p2-3.jpg","첫사랑만 세번째","단막극",2022,["DIT"],{date:"2022-02-11",hi:"img3/w11.jpg",w:400,h:600,thumb:"img3/w11-t.jpg",tr:"EIR9i-TBYtY"}),
+  P("img/p2-4.jpg","아파트는 아름다워","tvN 단막극",2022,["DIT","PROD","VFX"],{date:"2022-07-01",hi:"img3/w12.jpg",w:420,h:600,thumb:"img3/w12-t.jpg",tr:"4eijq74oMLs"}),
+  P("img/p3-1.jpg","사운드트랙 #1","디즈니+ 오리지널",2022,["DIT"],{date:"2022-03-23",hi:"img3/w13.jpg",w:400,h:600,thumb:"img3/w13-t.jpg",tr:"nzVbtOvojmk"}),
+  P("img/p3-2.jpg","크레이지 러브","KBS2 드라마",2022,["DIT"],{date:"2022-03-07",hi:"img3/w14.jpg",w:400,h:600,thumb:"img3/w14-t.jpg",tr:"Oy3sjMQB1M4"}),
+  P("img/p3-3.jpg","인민을 위해 복무하라","영화",2022,["DIT","DI","EDIT","PROD","VFX"],{date:"2022-02-23",hi:"img3/w15.jpg",w:420,h:600,thumb:"img3/w15-t.jpg",tr:"Xdf7ZW-AqXs"}),
+  P("img/p3-4.jpg","시맨틱 에러","왓챠 오리지널",2022,["DIT"],{date:"2022-02-16",hi:"img3/w16.jpg",w:400,h:600,thumb:"img3/w16-t.jpg",tr:"Sjnq-0Bb6HQ"}),
+  P("img/p4-1.jpg","너와 나의 경찰수업","디즈니+ 오리지널",2022,["DIT"],{date:"2022-01-26",hi:"img3/w17.jpg",w:400,h:600,thumb:"img3/w17-t.jpg",tr:"n76DSPplCy0"}),
+  P("img/p4-2.jpg","쇼윈도: 여왕의 집","채널A 드라마",2022,["DIT"],{date:"2021-11-29",hi:"img3/w18.jpg",w:400,h:600,thumb:"img3/w18-t.jpg",tr:"wL996eWbIc0",tz:1}),
+  P("img/p4-3.jpg","지금, 헤어지는 중입니다","SBS 드라마",2021,["DIT"],{date:"2021-11-12",hi:"img3/w19.jpg",w:400,h:600,thumb:"img3/w19-t.jpg",tr:"kxn8UXu0AgI",tz:1}),
+  P("img/p4-4.jpg","검은 태양","MBC 드라마",2021,["DIT"],{date:"2021-09-17",hi:"img3/w20.jpg",w:400,h:600,thumb:"img3/w20-t.jpg",tr:"BV6U1DFYxXk"}),
+  P("img/p5-1.jpg","럭키","tvN 단막극",2021,["DIT"],{date:"2021-04-21",hi:"img3/w21.jpg",w:433,h:600,thumb:"img3/w21-t.jpg",tr:"E42e9a9_rtw"}),
+  P("img/p5-2.jpg","마우스","tvN 드라마",2021,["DIT"],{date:"2021-03-03",hi:"img3/w22.jpg",w:423,h:600,thumb:"img3/w22-t.jpg",tr:"OIF_4eEH9lY",tz:1}),
+  P("img/p5-3.jpg","MBTI Inside - 미션파서블채널","유튜브 예능 콘텐츠",2021,["DIT"],{date:"2021-12-23",hi:"img3/w23.jpg",w:400,h:600,thumb:"img3/w23-t.jpg",tr:"hK1-TUjRWQQ"}),
+  P("img/p5-4.jpg","SF8 - 하얀 까마귀","wavve 오리지널",2020,["DIT","PROD"],{date:"2020-07-10",hi:"img3/w24.jpg",w:400,h:600,thumb:"img3/w24-t.jpg",tr:"xOTT6kE_41A"}),
+  P("img/p6-1.jpg","잇츠라이브","유튜브 공연 콘텐츠 (MBC 기획)",2022,["DIT"],{date:"2022-08-12",tr:"oKrRz02wlwI",tz:1,tr2:{id:"SVZhx-woT_g",label:"NewJeans - Attention"}}),
+  // 편집
+  P("img2/edit-01-1.jpg","나는보리","영화",2020,["EDIT"],{date:"2020-05-21",hi:"img3/w26.jpg",w:400,h:600,thumb:"img3/w26-t.jpg",tr:"jwg6h1f-4kw"}),
+  P("img2/edit-01-2.jpg","이공삼칠","영화",2022,["EDIT"],{date:"2022-06-08",hi:"img3/w27.jpg",w:418,h:600,thumb:"img3/w27-t.jpg",tr:"nNa894sLkOQ"}),
+  P("img2/edit-01-3.jpg","오! 마이 고스트","영화",2022,["EDIT"],{date:"2022-09-15",hi:"img3/w28.jpg",w:418,h:600,thumb:"img3/w28-t.jpg",tr:"GPYZO_eqIa0"}),
+  P("img2/edit-02-1.jpg","오늘도 위위","영화",2018,["EDIT"],{date:"2019-10-17",hi:"img3/w29.jpg",w:402,h:600,thumb:"img3/w29-t.jpg",tr:"BrVagvcnAXg"}),
+  P("img2/edit-02-2.jpg","개같다 거지같다 아름답다","tvN 단막극",2019,["EDIT"],{date:"2019-01-05",hi:"img3/w30.jpg",w:420,h:600,thumb:"img3/w30-t.jpg",tr:"6nchjms7Na0",tz:1}),
+  P("img2/edit-02-3.jpg","나는 나를 해고하지 않는다","영화",2019,["EDIT"],{date:"2021-01-28",hi:"img3/w31.jpg",w:400,h:600,thumb:"img3/w31-t.jpg",tr:"TawGJ9EiGQw"}),
+  P("img2/edit-02-4.jpg","UFO 스케치","영화",2019,["EDIT"],{date:"2021-03-04",hi:"img3/w32.jpg",w:419,h:600,thumb:"img3/w32-t.jpg",tr:"DlIwK7b5k58"}),
+  P("img2/edit-03-1.jpg","소년, 소녀를 만나다","영화",2016,["EDIT"],{date:"2016-06-23",hi:"img3/w33.jpg",w:400,h:600,thumb:"img3/w33-t.jpg",tr:"WNeYiadjg9c"}),
+  P("img2/edit-03-2.jpg","누에치던 방","영화",2016,["EDIT"],{date:"2018-01-31",hi:"img3/w34.jpg",w:400,h:600,thumb:"img3/w34-t.jpg",tr:"qOPKgr2NUZA"}),
+  P("img2/edit-03-3.jpg","동화","영화",2017,["EDIT"],{date:"2018-10-25",hi:"img3/w35.jpg",w:425,h:600,thumb:"img3/w35-t.jpg",tr:"HbjxfppeKeI"}),
+  P("img2/edit-03-4.jpg","타클라마칸","영화",2017,["EDIT"],{date:"2018-03-22",hi:"img3/w36.jpg",w:420,h:600,thumb:"img3/w36-t.jpg",tr:"wxEbmvNNGeE"}),
+  P("img2/edit-04-1.jpg","만찬","영화",2013,["EDIT"],{date:"2014-01-23",hi:"img3/w37.jpg",w:421,h:600,thumb:"img3/w37-t.jpg",tr:"WT0n3l6lOwQ"}),
+  P("img2/edit-04-2.jpg","악인은 살아 있다","영화",2014,["EDIT"],{date:"2015-07-16",hi:"img3/w38.jpg",w:419,h:600,thumb:"img3/w38-t.jpg",tr:"BJdyOxncTk8"}),
+  P("img2/edit-04-3.jpg","마돈나","영화",2015,["EDIT"],{date:"2015-07-02",hi:"img3/w39.jpg",w:402,h:600,thumb:"img3/w39-t.jpg",tr:"adl6ZXH20qM"}),
+  P("img2/edit-04-4.jpg","소시민","영화",2015,["EDIT"],{date:"2017-01-12",hi:"img3/w40.jpg",w:402,h:600,thumb:"img3/w40-t.jpg",tr:"LFYFg_OBFH0",tz:1}),
+  P("img2/edit-05-1.jpg","잘못된 만남","영화",2008,["EDIT"],{date:"2008-07-10",hi:"img3/w41.jpg",w:421,h:600,thumb:"img3/w41-t.jpg"}),
+  P("img2/edit-05-2.jpg","요가학원","영화",2009,["EDIT"],{date:"2009-08-20",hi:"img3/w42.jpg",w:420,h:600,thumb:"img3/w42-t.jpg",tr:"shDK-ZWdAG8"}),
+  P("img2/edit-05-3.jpg","지슬","영화",2012,["EDIT"],{date:"2013-03-21",hi:"img3/w43.jpg",w:400,h:600,thumb:"img3/w43-t.jpg",tr:"Msixbgf3PuQ"}),
+  P("img2/edit-05-4.jpg","명왕성","영화",2012,["EDIT"],{date:"2013-07-11",hi:"img3/w44.jpg",w:419,h:600,thumb:"img3/w44-t.jpg",tr:"C27WzWSJMO8"}),
+  P("img2/edit-06-1.jpg","외출","영화",2005,["EDIT"],{date:"2005-09-07",hi:"img3/w45.jpg",w:420,h:600,thumb:"img3/w45-t.jpg",tr:"cA1ws3yZT5I"}),
+  P("img2/edit-06-2.jpg","손님은 왕이다","영화",2005,["EDIT"],{date:"2006-02-23",hi:"img3/w46.jpg",w:400,h:600,thumb:"img3/w46-t.jpg",tr:"YY4MLAZW0jo"}),
+  P("img2/edit-06-3.jpg","소년 감독","영화",2006,["EDIT"],{date:"2008-10-30",hi:"img3/w47.jpg",w:418,h:600,thumb:"img3/w47-t.jpg",tr:"Mljc-QitGME"}),
+  P("img2/edit-06-4.jpg","처음 만난 사람들","영화",2007,["EDIT"],{date:"2009-06-04",hi:"img3/w48.jpg",w:400,h:600,thumb:"img3/w48-t.jpg",tr:"Ms--rSPxOgA"}),
+  // 콘티
+  P("img3/sb_dk-t.jpg","데스커 - 아이키","제품 광고",null,["SB"],{w:1066,h:600,hi:"img3/sb_dk-t.jpg",thumb:"img3/sb_dk-t.jpg",yt:"ArKp7tO3_gQ",sb:"img2/sb2-full.jpg",date:"2021-12-10"}),
+  P("img3/sb_ex-t.jpg","한국도로공사 졸음운전 - 김동현","캠페인",null,["SB"],{w:1066,h:600,hi:"img3/sb_ex-t.jpg",thumb:"img3/sb_ex-t.jpg",yt:"BfYvE1QqgHk",sb:"img2/sb3-full.jpg",date:"2021-09-01"}),
+  P("img3/sb_big-t.jpg","B.I.G - FLASHBACK","뮤직비디오",null,["SB"],{w:1066,h:600,hi:"img3/sb_big-t.jpg",thumb:"img3/sb_big-t.jpg",yt:"bJFb-0hhEOc",sb:"img2/sb4-full.jpg",date:"2021-11-23"}),
+  // 제작·VFX
+  P("img2/production-01-1.jpg","부릉부릉 천리마마트","tvN D 웹드라마",2019,["DIT","PROD"],{date:"2019-12-13",tr:"6JqgKAWK19w",tz:1}),
+  P("img2/production-02-1.jpg","소녀의 세계 (시즌2)","tvN D 웹드라마",2021,["DIT","PROD","VFX"],{date:"2021-12-15",hi:"img3/w53.jpg",w:419,h:600,thumb:"img3/w53-t.jpg",tr:"kJPHZhNdedg"}),
+  P("img2/production-02-2.jpg","너와의 여름밤","예능",2021,["PROD"],{w:383,h:497,date:"2021-09-12",hi:"img3/w54.jpg",thumb:"img3/w54-t.jpg",tr:"rX-xU1Vmic0",tz:2}),
+  // DI
+  P("img2/di-z4aiRht-3kY.jpg","DI 컬러 그레이딩 포트폴리오","DI 색보정 쇼릴",null,["DI"],{w:960,h:540,yt:"z4aiRht-3kY",date:"2026-11-28",feature:true}),
+  // 홍보 영상
+  P("img2/yt-4vYU-fLFRQM.jpg","2022년 인천 메타버스","기업 홍보 영상",2022,["PROMO"],{w:960,h:540,yt:"4vYU-fLFRQM"}),
+  P("img2/yt-AEmg8NTDonY.jpg","2022년 OMG 워크샵","기업 홍보 영상",2022,["PROMO"],{w:960,h:540,yt:"AEmg8NTDonY"}),
+  P("img2/yt-YGyeEhNeDnw.jpg","[PUMA] INCREDIBLE THUNDER","광고 영상",null,["PROMO"],{w:960,h:540,yt:"YGyeEhNeDnw",date:"2018-08-09"}),
+  P("img2/yt-2D9do8EglFY.jpg","[PUMA] INCREDIBLE THUNDER","광고 영상",null,["PROMO"],{w:960,h:540,yt:"2D9do8EglFY",date:"2019-09-23"}),
+  P("img2/yt-PQu7YSJPDdc.jpg","[핸슨 포르투 소파] 나만의 휴식을 알기 시작한 나","광고 영상",null,["PROMO"],{w:960,h:540,yt:"PQu7YSJPDdc",date:"2021-02-17"}),
+  P("img2/yt-AJOjAuiZqyY.jpg","[핸슨 포르투 소파] 포기할 수 없는 편안함","광고 영상",null,["PROMO"],{w:960,h:540,yt:"AJOjAuiZqyY",date:"2021-02-17"}),
+  P("img2/yt-ZgaEZTelkVM.jpg","[CJ프레시웨이] 갓생 사는 직장인에겐 에이전트 프레시가 필요해","광고 영상",null,["PROMO"],{w:960,h:540,yt:"ZgaEZTelkVM",date:"2022-08-24"}),
+  P("img2/yt-9lsvdkGdHrg.jpg","[CJ프레시웨이] 몸이 열 개라도 부족한 사장님에겐 에이전트 프레시가 필요해","광고 영상",null,["PROMO"],{w:960,h:540,yt:"9lsvdkGdHrg",date:"2022-08-24"}),
+  P("img3/lx1-t.jpg","렉서스 - All-New ES","광고",2026,["DIT"],{date:"2026-10-13",hi:"img3/lx1.jpg",w:1066,h:600,thumb:"img3/lx1-t.jpg",yt:"L4QCPI2uqxs",ad:true}),
+  P("img3/ch1-t.jpg","샤넬 - N°5 100주년 드론쇼","행사",2021,["DIT"],{date:"2021-12-23",hi:"img3/ch1.jpg",w:600,h:600,thumb:"img3/ch1-t.jpg",yt:"IgKfz3mX1GI",ad:true}),
+  P("img3/ae1-t.jpg","에스파 - Get Goin' (Fraggle Rock, Apple TV+)","뮤직비디오",2024,["DIT"],{date:"2024-03-29",hi:"img3/ae1.jpg",w:1066,h:600,thumb:"img3/ae1-t.jpg",yt:"wPnjKZFgeiE",ad:true}),
+  P("img3/tk1-t.jpg","Tokopedia - BTS","광고",2021,["DIT"],{date:"2021-10-22",hi:"img3/tk1.jpg",w:1066,h:600,thumb:"img3/tk1-t.jpg",yt:"I4jBgh_L2Lw",ad:true}),
+  P("img3/ad_cj2-t.jpg","CJ제일제당 - The더건강한 (박미선)","광고",2021,["DIT"],{date:"2021-06-18",hi:"img3/ad_cj2-t.jpg",w:1066,h:600,thumb:"img3/ad_cj2-t.jpg",yt:"B9RG7iHmOcE",ad:true}),
+  P("img3/ad_sp1-t.jpg","기아 - 스포티지","광고",2021,["DIT"],{date:"2021-07-05",hi:"img3/ad_sp1-t.jpg",w:1066,h:600,thumb:"img3/ad_sp1-t.jpg",yt:"dvE9Q1WLLcY",ad:true}),
+  P("img3/ad_jg1-t.jpg","정관장 - 추석의 바람","광고",2021,["DIT"],{date:"2021-08-26",hi:"img3/ad_jg1-t.jpg",w:1066,h:600,thumb:"img3/ad_jg1-t.jpg",yt:"W1RJi4etCLI",ad:true}),
+  P("img3/ad_dw1-t.jpg","다우니 - 항균파워","광고",2021,["DIT"],{date:"2021-08-05",hi:"img3/ad_dw1-t.jpg",w:1066,h:600,thumb:"img3/ad_dw1-t.jpg",yt:"o0bFfzxSV5k",ad:true}),
+  P("img3/ad_zb1-t.jpg","ASUS - 젠북 OLED","광고",2021,["DIT"],{date:"2021-11-24",hi:"img3/ad_zb1-t.jpg",w:1066,h:600,thumb:"img3/ad_zb1-t.jpg",yt:"vkj_-tdKgFQ",ad:true}),
+  P("img3/ad_gm1-t.jpg","젠틀몬스터 × 몽클레르","광고",2021,["DIT"],{date:"2021-09-25",hi:"img3/ad_gm1-t.jpg",w:1066,h:600,thumb:"img3/ad_gm1-t.jpg",yt:"BO3e3wb2Nhk",ad:true}),
+  P("img3/ad_vw1-t.jpg","폭스바겐 - The new Arteon","광고",2022,["DIT"],{date:"2022-01-05",hi:"img3/ad_vw1-t.jpg",w:1066,h:600,thumb:"img3/ad_vw1-t.jpg",yt:"3o-QRx6SEM8",ad:true}),
+  P("img3/ad_lgc-t.jpg","LG - CES 2022","광고",2022,["DIT"],{date:"2022-01-05",hi:"img3/ad_lgc-t.jpg",w:1066,h:600,thumb:"img3/ad_lgc-t.jpg",yt:"MSCeWAsDTM8",ad:true}),
+  P("img3/ad_hh1-t.jpg","현대해상 - 다이렉트 자동차보험","광고",2022,["DIT"],{date:"2022-01-07",hi:"img3/ad_hh1-t.jpg",w:1066,h:600,thumb:"img3/ad_hh1-t.jpg",yt:"p02NppVscxY",ad:true}),
+  P("img3/ad_mol-t.jpg","고용노동부 - 중장년 고용정책","광고",2022,["DIT"],{date:"2022-04-14",hi:"img3/ad_mol-t.jpg",w:1066,h:600,thumb:"img3/ad_mol-t.jpg",yt:"Ej_pCigx15Q",ad:true}),
+  P("img3/ad_em1-t.jpg","이마트 - 설 명절","광고",2022,["DIT"],{date:"2022-01-11",hi:"img3/ad_em1-t.jpg",w:1066,h:600,thumb:"img3/ad_em1-t.jpg",yt:"R1B6hi8ThZs",ad:true}),
+  P("img3/ad_lm1-t.jpg","롯데마트 - 조정석","광고",2022,["DIT"],{date:"2022-02-03",hi:"img3/ad_lm1-t.jpg",w:1066,h:600,thumb:"img3/ad_lm1-t.jpg",yt:"ggQQhLR8C3o",ad:true}),
+  P("img3/ad_s22-t.jpg","삼성 - 갤럭시 S22","광고",2022,["DIT"],{date:"2022-02-13",hi:"img3/ad_s22-t.jpg",w:1066,h:600,thumb:"img3/ad_s22-t.jpg",yt:"xpmnwOEeM7A",ad:true}),
+  P("img3/ad_ps1-t.jpg","포스코그룹 - 기업PR","광고",2022,["DIT"],{date:"2022-03-28",hi:"img3/ad_ps1-t.jpg",w:1066,h:600,thumb:"img3/ad_ps1-t.jpg",yt:"Lhc3DrMNJ5w",ad:true}),
+  P("img3/ad_ps2-t.jpg","포스코 - Green Tomorrow (장항준)","광고",2022,["DIT"],{date:"2022-07-27",hi:"img3/ad_ps2-t.jpg",w:1066,h:600,thumb:"img3/ad_ps2-t.jpg",yt:"D9ZuShYGAUQ",ad:true}),
+  P("img3/ad_me1-t.jpg","환경부 - 박은빈","광고",2022,["DIT"],{date:"2022-02-17",hi:"img3/ad_me1-t.jpg",w:1066,h:600,thumb:"img3/ad_me1-t.jpg",yt:"pSqDnS3ikhY",ad:true}),
+  P("img3/ad_cs1-t.jpg","세스코 - 공기살균기","광고",2022,["DIT"],{date:"2022-02-25",hi:"img3/ad_cs1-t.jpg",w:1066,h:600,thumb:"img3/ad_cs1-t.jpg",yt:"d3HQbhkY0T4",ad:true}),
+  P("img3/ad_wh1-t.jpg","더 히스토리 오브 후","광고",2022,["DIT"],{date:"2022-03-23",hi:"img3/ad_wh1-t.jpg",w:1066,h:600,thumb:"img3/ad_wh1-t.jpg",yt:"ZSfnmUAf1aA",ad:true}),
+  P("img3/ad_gb2-t.jpg","삼성 - 갤럭시 북2","광고",2022,["DIT"],{date:"2022-04-11",hi:"img3/ad_gb2-t.jpg",w:1066,h:600,thumb:"img3/ad_gb2-t.jpg",yt:"h_OsbT5GsjE",ad:true}),
+  P("img3/ad_sac-t.jpg","삼성 - 갤럭시 액세서리","광고",2022,["DIT"],{date:"2022-07-11",hi:"img3/ad_sac-t.jpg",w:1066,h:600,thumb:"img3/ad_sac-t.jpg",yt:"5xhTz1bvdrU",ad:true}),
+  P("img3/ad_kbo-t.jpg","KBO - 리그 40주년 브랜드 필름","광고",2022,["DIT"],{date:"2022-03-28",hi:"img3/ad_kbo-t.jpg",w:1066,h:600,thumb:"img3/ad_kbo-t.jpg",yt:"zh5kWSoO-yg",ad:true}),
+  P("img3/ad_mcr-t.jpg","마이크로 킥보드 - 션","광고",2022,["DIT"],{date:"2022-04-01",hi:"img3/ad_mcr-t.jpg",w:1066,h:600,thumb:"img3/ad_mcr-t.jpg",yt:"hVCwh_2B3sc",ad:true}),
+  P("img3/ad_sc1-t.jpg","쏘카 - SOCAR FOR PLAY","광고",2022,["DIT"],{date:"2022-04-06",hi:"img3/ad_sc1-t.jpg",w:1066,h:600,thumb:"img3/ad_sc1-t.jpg",yt:"GxbrJRsQy04",ad:true}),
+  P("img3/ad_kh1-t.jpg","한국수력원자력","광고",2024,["DIT"],{date:"2024-07-26",hi:"img3/ad_kh1-t.jpg",w:1066,h:600,thumb:"img3/ad_kh1-t.jpg",yt:"Zp1jds9q-p4",ad:true}),
+  P("img3/ad_kcf-t.jpg","K-Community Festival 2021","공연",2021,["DIT"],{date:"2021-11-02",hi:"img3/ad_kcf-t.jpg",w:1066,h:600,thumb:"img3/ad_kcf-t.jpg",yt:"RfgTGsD84ZE",ad:true}),
+  P("img3/ad_gsa-t.jpg","삼성 - GSA 2021","광고",2021,["DIT"],{date:"2021-11-01",hi:"img3/ad_gsa-t.jpg",w:1066,h:600,thumb:"img3/ad_gsa-t.jpg",yt:"iW1uaj70ogo",ad:true}),
+  P("img3/ad_gr1-t.jpg","삼성 - 비스포크 그랑데 AI","광고",2021,["DIT"],{date:"2021-08-17",hi:"img3/ad_gr1-t.jpg",w:1066,h:600,thumb:"img3/ad_gr1-t.jpg",yt:"ZuHZZsUIU5I",ad:true}),
+  // ADDED-BEGIN
+  P("img3/d1-t.jpg","슈퍼액션","tvN 예능",2022,["DIT", "DI"],{date:"2022-11-27",hi:"img3/d1.jpg",w:423,h:600,thumb:"img3/d1-t.jpg",tr:"4xlChjxtmZs",tz:1}),
+  P("img3/d2-t.jpg","크랭크인","독립 장편영화",2022,["DIT", "DI"],{date:"2022-11-03",hi:"img3/d2.jpg",w:405,h:600,thumb:"img3/d2-t.jpg",tr:"nZngElUjPcs"}),
+  P("img3/d3-t.jpg","스위트룸","독립 단편영화",2022,["DIT", "DI", "PROD"],{date:"2022-06-24",hi:"img3/d3.jpg",w:407,h:600,thumb:"img3/d3-t.jpg",tr:"video/sweetroom_trailer.mp4"}),
+  P("img3/n01-t.jpg","용감한 시민","영화",2023,["DIT"],{date:"2023-10-25",hi:"img3/n01.jpg",w:400,h:600,thumb:"img3/n01-t.jpg",tr:"ahe66SrDCSo"}),
+  P("img3/n02-t.jpg","비밀","영화",2023,["DIT"],{date:"2023-12-13",hi:"img3/n02.jpg",w:400,h:600,thumb:"img3/n02-t.jpg",tr:"dXuARZu1OmE"}),
+  P("img3/n04-t.jpg","프랑켄슈타인 아버지","영화",2025,["DIT"],{date:"2025-04-02",hi:"img3/n04.jpg",w:420,h:600,thumb:"img3/n04-t.jpg",tr:"qqOf23HxkTo"}),
+  P("img3/n05-t.jpg","오후 네시","영화",2024,["DIT"],{date:"2024-10-23",hi:"img3/n05.jpg",w:421,h:600,thumb:"img3/n05-t.jpg",tr:"FUW7ttTUioA"}),
+  P("img3/n07-t.jpg","비밀의 화원","영화",2025,["DIT"],{date:"2025-07-23",hi:"img3/n07.jpg",w:420,h:600,thumb:"img3/n07-t.jpg",tr:"Rf5o_6xbwxU"}),
+  P("img3/n08-t.jpg","폭로: 눈을 감은 아이","영화",2024,["DIT"],{date:"2024-10-03",hi:"img3/n08.jpg",w:420,h:600,thumb:"img3/n08-t.jpg",tr:"8L1uOkcNvQ8"}),
+  P("img3/n10-t.jpg","파과","영화",2025,["DIT"],{date:"2025-04-30",hi:"img3/n10.jpg",w:420,h:600,thumb:"img3/n10-t.jpg",tr:"zNVsIQ7lvCQ"}),
+  P("img3/n11-t.jpg","사장돌마트","티빙 오리지널",2023,["DIT"],{date:"2023-09-15",hi:"img3/n11.jpg",w:400,h:600,thumb:"img3/n11-t.jpg",tr:"yjaoNwKs0ic",tz:1}),
+  P("img3/n12-t.jpg","사막의 왕","왓챠 오리지널",2022,["DIT"],{date:"2022-12-16",hi:"img3/n12.jpg",w:400,h:600,thumb:"img3/n12-t.jpg",tr:"o79bS6gBOdk"}),
+  P("img3/n13-t.jpg","대도시의 사랑법","티빙 오리지널",2024,["DIT"],{date:"2024-10-21",hi:"img3/n13.jpg",w:400,h:600,thumb:"img3/n13-t.jpg",tr:"-IgIkIaoi3E"}),
+  P("img3/n14-t.jpg","제주 많은 해수","브랜디드 웹드라마",2019,["DIT"],{date:"2019-03-30",hi:"img3/n14.jpg",w:1066,h:600,thumb:"img3/n14-t.jpg",yt:"CGLcLnQMzSo",ad:true}),
+  P("img3/n15-t.jpg","펜스 밖은 해피엔딩","웹드라마",2022,["DIT"],{date:"2022-11-24",hi:"img3/n15.jpg",w:426,h:600,thumb:"img3/n15-t.jpg",tr:"gAapmN5nL8E",tz:1}),
+  P("img3/n17-t.jpg","VOG Good Lock","삼성전자 다큐",2021,["DIT"],{date:"2021-07-14",hi:"img3/n17.jpg",w:728,h:410,thumb:"img3/n17-t.jpg"}),
+  P("img3/n18-t.jpg","영재 (GOT7) - Vibin","뮤직비디오",2021,["DIT"],{date:"2021-10-05",hi:"img3/n18.jpg",w:1066,h:600,thumb:"img3/n18-t.jpg",yt:"_bG7boB0IgI",ad:true}),
+  P("img3/n19-t.jpg","노라조 - 고민은 배송만 늦출 뿐","뮤직비디오",2021,["DIT"],{date:"2021-09-23",hi:"img3/n19.jpg",w:1066,h:600,thumb:"img3/n19-t.jpg",yt:"-dHFzkoR_wU",ad:true}),
+  P("img3/n16-t.jpg","크래비티 파크","예능",2021,["DIT"],{date:"2021-10-18",hi:"img3/n16.jpg",w:408,h:600,thumb:"img3/n16-t.jpg",tr:"aRqYaeYtTN8",tz:2}),
+  P("img3/c01-t.jpg","경기도일자리재단 - 이수근","광고",2020,["DIT"],{date:"2020-12-21",hi:"img3/c01.jpg",w:1066,h:600,thumb:"img3/c01-t.jpg",yt:"WPWtIHc3ohI",ad:true}),
+  P("img3/c06-t.jpg","허쉬스 - 최유정","광고",2021,["DIT"],{date:"2021-09-20",hi:"img3/c06.jpg",w:1066,h:600,thumb:"img3/c06-t.jpg",yt:"_sZHcx1m3gg",ad:true}),
+  P("img3/c07-t.jpg","밀레 - 이문세","광고",2021,["DIT"],{date:"2021-12-10",hi:"img3/c07.jpg",w:1066,h:600,thumb:"img3/c07-t.jpg",yt:"yWFOPUlUmbk",ad:true}),
+  P("img3/c09-t.jpg","디지몬슈퍼럼블","광고",2021,["DIT"],{date:"2021-10-01",hi:"img3/c09.jpg",w:640,h:360,thumb:"img3/c09-t.jpg",yt:"DI0HFKH-xqA",ad:true}),
+  P("img3/c11-t.jpg","쿠쿠밥솥 - 성시경","광고",2021,["DIT"],{date:"2021-09-10",hi:"img3/c11.jpg",w:640,h:360,thumb:"img3/c11-t.jpg",yt:"qEa4qPdWhrE",ad:true}),
+  P("img3/c12-t.jpg","워너랩 - 청하","광고",2021,["DIT"],{date:"2021-08-31",hi:"img3/c12.jpg",w:1066,h:600,thumb:"img3/c12-t.jpg",yt:"J-4lNt3Uey4",ad:true}),
+  P("img3/c14-t.jpg","SKT - B tv, Apple TV","광고",2021,["DIT"],{date:"2021-11-04",hi:"img3/c14.jpg",w:1066,h:600,thumb:"img3/c14-t.jpg",yt:"XZ6sse9HXAg",ad:true}),
+  P("img3/c18-t.jpg","BALAAN - 김혜수","광고",2021,["DIT"],{date:"2021-11-25",hi:"img3/c18.jpg",w:1066,h:600,thumb:"img3/c18-t.jpg",yt:"en04jihDb70",ad:true}),
+  P("img3/c19-t.jpg","코웨이-정수기 - BTS","광고",2021,["DIT"],{date:"2021-03-26",hi:"img3/c19.jpg",w:1066,h:600,thumb:"img3/c19-t.jpg",yt:"bLfltR510QE",ad:true}),
+  P("img3/c20-t.jpg","코웨이-청정기","광고",2021,["DIT"],{date:"2021-04-23",hi:"img3/c20.jpg",w:1066,h:600,thumb:"img3/c20-t.jpg",yt:"SNOE9ql958Y",ad:true}),
+  P("img3/ad_ew1-t.jpg","쿠팡이츠 - 2021 EATS WEEK (차승원)","광고",2021,["DIT"],{date:"2021-12-01",hi:"img3/ad_ew1-t.jpg",w:1066,h:600,thumb:"img3/ad_ew1-t.jpg",yt:"MTZTeWYMbG4",ad:true}),
+  P("img3/c24-t.jpg","가벼운학습지 - 신민아","광고",2021,["DIT"],{date:"2021-12-03",hi:"img3/c24.jpg",w:1066,h:600,thumb:"img3/c24-t.jpg",yt:"AmrduM8IbdE",ad:true}),
+  P("img3/c27-t.jpg","Bettra - 유지태","광고",2022,["DIT"],{date:"2022-11-14",hi:"img3/c27.jpg",w:640,h:360,thumb:"img3/c27-t.jpg",yt:"YcBmB8lxGUY",ad:true}),
+  P("img3/c29-t.jpg","신한 - 머니버스 - 정호연","광고",2022,["DIT"],{date:"2022-01",hi:"img3/c29.jpg",w:1066,h:600,thumb:"img3/c29-t.jpg",yt:"KXXUslWAmP4",ad:true}),
+  P("img3/c33-t.jpg","템포","광고",2022,["DIT"],{date:"2022-02-07",hi:"img3/c33.jpg",w:1066,h:600,thumb:"img3/c33-t.jpg",yt:"-HRgr5KlwYA",ad:true}),
+  P("img3/c36-t.jpg","기아 - 니로","광고",2022,["DIT"],{date:"2022-01-18",hi:"img3/c36.jpg",w:1066,h:600,thumb:"img3/c36-t.jpg",yt:"kgwMNtzKjW4",ad:true}),
+  P("img3/c40-t.jpg","참존-마스크 - EXO카이","광고",2022,["DIT"],{date:"2022-02-18",hi:"img3/c40.jpg",w:1066,h:600,thumb:"img3/c40-t.jpg",yt:"_vNiSpO12Vo",ad:true}),
+  P("img3/c41-t.jpg","와이드앵글","광고",2022,["DIT"],{date:"2022-03-04",hi:"img3/c41.jpg",w:1066,h:600,thumb:"img3/c41-t.jpg",yt:"F0KerS-HEzQ",ad:true}),
+  P("img3/c43-t.jpg","LG-틔운 - 자이언티","광고",2022,["DIT"],{date:"2022-04-01",hi:"img3/c43.jpg",w:1066,h:600,thumb:"img3/c43-t.jpg",yt:"Ft7O7D7xZiA",ad:true}),
+  P("img3/c44-t.jpg","라그나로크 - 싸이","광고",2022,["DIT"],{date:"2022-05-25",hi:"img3/c44.jpg",w:1066,h:600,thumb:"img3/c44-t.jpg",yt:"gR79SSPVa_w",ad:true}),
+  P("img3/c46-t.jpg","LG-휘센","광고",2022,["DIT"],{date:"2022-04-29",hi:"img3/c46.jpg",w:1066,h:600,thumb:"img3/c46-t.jpg",yt:"Y2DvishsBSQ",ad:true}),
+  P("img3/c47-t.jpg","스키니랩","광고",2022,["DIT"],{date:"2022-09-20",hi:"img3/c47.jpg",w:640,h:360,thumb:"img3/c47-t.jpg",yt:"3iTPvXnhMlg",ad:true}),
+  P("img3/c52-t.jpg","센시아 - 수영,유이","광고",2022,["DIT"],{date:"2022-04-27",hi:"img3/c52.jpg",w:1066,h:600,thumb:"img3/c52-t.jpg",yt:"88lOB7j7Vbg",ad:true}),
+  P("img3/c54-t.jpg","롯데월드-부산","광고",2022,["DIT"],{date:"2022-05-20",hi:"img3/c54.jpg",w:640,h:360,thumb:"img3/c54-t.jpg",yt:"DEG9MyyB4G0",ad:true}),
+  P("img3/c55-t.jpg","LG전자 울트라기어","광고",2022,["DIT"],{date:"2022-02-17",hi:"img3/c55.jpg",w:1066,h:600,thumb:"img3/c55-t.jpg",yt:"NhGmR3hGxsg",ad:true}),
+  P("img3/c56-t.jpg","뉴케어액티브 - 고수","광고",2023,["DIT"],{date:"2023-01-11",hi:"img3/c56.jpg",w:1066,h:600,thumb:"img3/c56-t.jpg",yt:"xYZswsVc5xE",ad:true}),
+  P("img3/c57-t.jpg","토요타 - RAV4","광고",2022,["DIT"],{date:"2022-06-03",hi:"img3/c57.jpg",w:640,h:360,thumb:"img3/c57-t.jpg",yt:"H9uIw6zHuY8",ad:true}),
+  P("img3/c58-t.jpg","LG전자 공기청정기","광고",2022,["DIT"],{date:"2022-03-29",hi:"img3/c58.jpg",w:1066,h:600,thumb:"img3/c58-t.jpg",yt:"jeNBa4ZZhF8",ad:true}),
+  P("img3/c59-t.jpg","퀸잇 - 김희선","광고",2022,["DIT"],{date:"2022-04-15",hi:"img3/c59.jpg",w:1066,h:600,thumb:"img3/c59-t.jpg",yt:"WA-V9hxa7uI",ad:true}),
+  P("img3/e3-t.jpg","2022 서울패션위크","행사",2022,["DIT"],{date:"2022-03-03",hi:"img3/e3.jpg",w:1066,h:600,thumb:"img3/e3-t.jpg",yt:"VO_3bxndyKk",ad:true}),
+  // ADDED-END
+];
+const AD_REST = [];
+const LANDHI = {"w10": ["img3/LH-w10.jpg", 1600, 900], "w11": ["img3/LH-w11.jpg", 1600, 900], "w12": ["img3/LH-w12.jpg", 1600, 900], "w13": ["img3/LH-w13.jpg", 1600, 900], "w17": ["img3/LH-w17.jpg", 1600, 900], "w20": ["img3/LH-w20.jpg", 1396, 784], "n02": ["img3/LH-n02.jpg", 1600, 900], "n11": ["img3/LH-n11.jpg", 1600, 900]};
+const LAND = {"w01": "img3/L-w01.jpg", "w02": "img3/L-w02.jpg", "w03": "img3/L-w03.jpg", "w04": "img3/L-w04.jpg", "w05": "img3/L-w05.jpg", "w08": "img3/L-w08.jpg", "w09": "img3/L-w09.jpg", "w10": "img3/L-w10.jpg", "w11": "img3/L-w11.jpg", "w12": "img3/L-w12.jpg", "w13": "img3/L-w13.jpg", "w14": "img3/L-w14.jpg", "w16": "img3/L-w16.jpg", "w17": "img3/L-w17.jpg", "w18": "img3/L-w18.jpg", "w19": "img3/L-w19.jpg", "w20": "img3/L-w20.jpg", "w21": "img3/L-w21.jpg", "w22": "img3/L-w22.jpg", "w44": "img3/L-w44.jpg", "w45": "img3/L-w45.jpg", "n02": "img3/L-n02.jpg", "n05": "img3/L-n05.jpg", "n10": "img3/L-n10.jpg", "n11": "img3/L-n11.jpg", "n12": "img3/L-n12.jpg", "n13": "img3/L-n13.jpg", "n15": "img3/L-n15.jpg"};
+
+W.forEach((w,i)=>w.o=i);
+// 가로 이미지가 있는 작품은 카드를 16:9 가로로
+const LAND_ = (typeof LAND !== "undefined") ? LAND : {};
+const LANDHI_ = (typeof LANDHI !== "undefined") ? LANDHI : {};
+W.forEach(w => { const id = ((w.hi || w.img).split("/").pop().replace(/(-t)?\.jpg$/, "")).replace(/\W/g, "_"); const L = LAND_[id]; w.cimg = L ? L : (w.thumb || w.img); w.cw = L ? 16 : w.w; w.ch = L ? 9 : w.h; w.land = !!L; const H = LANDHI_[id]; if (L && H) { w.lhi = H[0]; w.lw = H[1]; w.lh = H[2]; } });
+const dkey = w => w.date || (w.y ? String(w.y) : "");
+W.sort((a,b)=> (dkey(b).localeCompare(dkey(a))) || a.o-b.o);
+
+// 첫 화면 뒤 포스터 벽
+const posters = W.filter(w => w.h > w.w);
+const wall = document.querySelector(".wall");
+for (let c = 0; c < 8; c++) {
+  const col = document.createElement("div"); col.className = "col";
+  const pick = posters.filter((_, i) => i % 8 === c).slice(0, 7);
+  [...pick, ...pick].forEach(w => { const im = new Image(); im.src = w.thumb || w.img; im.alt = ""; im.loading = "lazy"; col.appendChild(im); });
+  wall.appendChild(col);
+}
+
+// 작품 카드
+const grid = document.getElementById("grid");
+W.forEach((w, i) => {
+  const a = document.createElement("figure"); a.className = "card"; a.dataset.i = i;
+  a.addEventListener("click", () => openLb(i));
+  w.el = a;
+});
+function renderCards() {
+  W.forEach(w => {
+    w.el.innerHTML = `<img src="${w.cimg}" alt="${w.t}" loading="lazy" width="${w.cw}" height="${w.ch}">`
+      + (w.yt || w.ext ? `<span class="play" aria-hidden="true"></span>` : "")
+      + `<figcaption class="cap"><strong>${titleTr(w.t)}</strong>${kindName(w) ? `<em class="kind">${kindName(w)}</em>` : ""}<span>${w.roles.map(roleName).join(" · ")}${w.y ? " · " + w.y : ""}</span></figcaption>`;
+    w.el.classList.toggle("is-video", !!(w.yt || w.ext));
+  });
+}
+
+// 분야 단추
+let cat = "DIT";
+const fl = document.getElementById("filters");
+function renderFilters() {
+  fl.textContent = "";
+  Object.keys(ROLE).forEach(k => {
+    const b = document.createElement("button"); b.type = "button";
+    b.textContent = roleName(k);
+    b.classList.toggle("is-on", k === cat);
+    b.onclick = () => { cat = k; stopFeature(); renderFilters(); grid.classList.remove("noanim"); layout(); };
+    fl.appendChild(b);
+  });
+}
+
+// 줄 맞춤 배치
+function visible() { const v = W.map((w, i) => i).filter(i => W[i].roles.includes(cat) && !W[i].feature); return [...v.filter(i => !W[i].ad), ...v.filter(i => W[i].ad)]; }  // 화면에 놓인 순서: 포스터 먼저, 광고 구역은 뒤
+// DI 쇼릴: DI 분류에서만 위에 크게, 누르면 그 자리에서 재생
+const feat = document.getElementById("feature"), featBtn = document.getElementById("feat-play");
+let featPlayer = null;
+function stopFeature() { if (featPlayer) { featPlayer.destroy(); featPlayer = null; } const v = feat.querySelector(".feat-vid"); if (v) v.remove(); featBtn.hidden = false; }
+// DI 영상도 다른 영상과 같은 재생기로 재생
+featBtn.onclick = () => {
+  const reel = W.find(w => w.feature); if (!reel) return;
+  const v = document.createElement("div"); v.className = "feat-vid";
+  featBtn.hidden = true; feat.appendChild(v);
+  featPlayer = makePlayer(v, { yt: reel.yt, t: reel.t });
+};
+function layout() {
+  feat.hidden = cat !== "DI" || !W.some(w => w.feature);
+  const box = grid.clientWidth; if (!box) return;
+  let target = box < 600 ? 118 : box < 1000 ? 180 : Math.round(Math.min(240, Math.max(200, box * .15))), gap = box < 600 ? 3 : 5;
+  grid.textContent = "";
+  let row = [], sum = 0;
+  // 참고 사이트처럼: 줄마다 높이는 같게, 폭은 늘리지 않고 가운데 정렬 → 줄 끝이 들쑥날쑥
+  const flush = (last) => {
+    if (!row.length) return;
+    const h = Math.min(target, (box - gap * (row.length - 1)) / sum);
+    const r = document.createElement("div"); r.className = "row" + (last ? " last" : "");
+    row.forEach(i => { const w = W[i]; w.el.style.width = (h * w.cw / w.ch) + "px"; w.el.style.height = h + "px"; r.appendChild(w.el); });
+    grid.appendChild(r); row = []; sum = 0;
+  };
+  const vis = visible(), main = vis.filter(i => !W[i].ad), ads = vis.filter(i => W[i].ad);
+  // cap 이 있으면 줄마다 n장, n-1장을 번갈아 놓아 벽돌처럼 엇갈리게 함(광고 칸)
+  const run = (list, tg, cap) => { let k = 0; list.forEach(i => { const r = W[i].cw / W[i].ch, lim = cap ? (k % 2 ? cap - 1 : cap) : Infinity; if (row.length && ((sum + r) * tg + gap * row.length > box || row.length >= lim)) { flush(false); k++; } row.push(i); sum += r; }); flush(true); };
+  if (main.length) { const hm = document.createElement("h3"); hm.className = "sub-h top"; hm.textContent = MAIN_H[LANG] || MAIN_H.ko; grid.appendChild(hm); }
+  run(main, target);
+  if (ads.length) {
+    const hd = document.createElement("h3"); hd.className = "sub-h"; hd.textContent = ADS_H[LANG] || ADS_H.ko; grid.appendChild(hd);
+    const keep = target; target = box < 600 ? Math.floor((box - gap) / 2 * 9 / 16) - 1 : Math.round(target * .82); const n = Math.max(2, Math.floor((box + gap) / (target * 16 / 9 + gap)));
+    // 바둑판: 모든 칸을 같은 크기(16:9)로, 줄마다 n칸씩 열을 맞춤. 마지막 줄은 왼쪽부터 채움
+    const cw = (box - gap * (n - 1)) / n, chh = cw * 9 / 16;
+    for (let k = 0; k < ads.length; k += n) {
+      const r = document.createElement("div"); r.className = "row ads" + (k + n >= ads.length ? " last" : "");
+      ads.slice(k, k + n).forEach(i => { const w = W[i]; w.el.style.width = cw + "px"; w.el.style.height = chh + "px"; r.appendChild(w.el); });
+      grid.appendChild(r);
+    }
+    target = keep;
+    if (typeof AD_REST !== "undefined" && AD_REST.length) { const p = document.createElement("p"); p.className = "ad-rest"; p.textContent = AD_REST.join("  ·  "); grid.appendChild(p); }
+  }
+}
+const MAIN_H = { ko: "OTT · 영화 · 드라마 · 예능", en: "Streaming · Films · TV Dramas · Variety", ja: "OTT · 映画 · ドラマ · バラエティ", zh: "流媒体 · 电影 · 电视剧 · 综艺" };
+const ADS_H = { ko: "광고 · 뮤직비디오 · 다큐멘터리 · 행사", en: "Commercials · Music Videos · Documentaries · Events", ja: "CM · MV · ドキュメンタリー · イベント", zh: "广告 · MV · 纪录片 · 活动" };
+// 창 크기를 바꿀 때는 카드가 다시 떠오르는 효과 없이 자리만 옮김(깜빡임 방지)
+new ResizeObserver(() => { grid.classList.add("noanim"); layout(); }).observe(grid);
+
+// 크게 보기 (영상은 이 자리에서 바로 재생: 유튜브 플레이어 조작 도구 그대로, 속도·화질은 톱니바퀴)
+const lb = document.getElementById("lb"); const vid = lb.querySelector(".vid"); let cur = 0;
+const lbImg = document.getElementById("lb-img"), lbInfo = lb.querySelector(".lb-info");
+const hiCache = {}; let lbTok = 0;
+const hiSrc = w => w.fullHi || w.full || w.lhi || w.hi || w.img;
+// 다음·이전 작품의 큰 그림을 미리 받아 둠
+function warm(w) { if (!w || w.yt) return; const s = hiSrc(w); if (!hiCache[s]) { const im = new Image(); im.decoding = "async"; im.src = s; hiCache[s] = im; } if (!w.full) { const lt = w.lhi ? w.cimg : w.thumb; if (lt) new Image().src = lt; } }
+// 그림과 글자가 함께 살짝 떠오르며 바뀜
+function flip() { [lbImg, lbInfo, vid].forEach(el => { el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip"); }); }
+let yplayer = null;
+function stopPlayer() { if (yplayer) { yplayer.destroy(); yplayer = null; } vid.innerHTML = ""; }
+function closeLb() { lb.classList.remove("is-on", "video", "has-sb", "trailer"); stopPlayer(); sbZoom.classList.remove("on"); }
+const sbZoom = document.createElement("div"); sbZoom.className = "sb-zoom"; sbZoom.innerHTML = "<img alt=\"\">"; document.body.appendChild(sbZoom);
+sbZoom.onclick = () => sbZoom.classList.remove("on");
+document.getElementById("lb-sb-img").onclick = e => { e.stopPropagation(); sbZoom.querySelector("img").src = e.target.src; sbZoom.classList.add("on"); };
+// 포스터 작품의 예고편: 겉 카드에는 표시 없이, 크게 본 뒤 단추로만 재생
+const lbTr = document.getElementById("lb-tr");
+lbTr.onclick = e => {
+  e.stopPropagation(); const w = W[cur]; if (!w || !w.tr) return;
+  if (lb.classList.contains("trailer")) { stopPlayer(); lb.classList.remove("video", "trailer"); lbTr.textContent = w.trl || (w.tz === 2 ? t("js.video", "영상 보기") : w.tz ? t("js.teaser", "티저 보기") : t("js.trailer", "예고편 보기")); lbTr2.hidden = !w.tr2; }
+  else playTr(w, w.tr);
+  flip();
+};
+// 두 번째 영상 단추(작품에 tr2:{id,label} 가 있을 때만): 재생 중에는 숨기고 첫 단추가 '포스터 보기'가 됨
+const lbTr2 = document.getElementById("lb-tr2");
+function playTr(w, id) { lb.classList.add("video", "trailer"); yplayer = makePlayer(vid, /\.mp4$/.test(id) ? { src: [{ label: "1080p", h: 1080, url: id }], t: w.t } : { yt: id, t: w.t }); lbTr.textContent = t("js.poster", "포스터 보기"); lbTr2.hidden = true; }
+lbTr2.onclick = e => { e.stopPropagation(); const w = W[cur]; if (!w || !w.tr2) return; playTr(w, w.tr2.id); flip(); };
+function openLb(i) {
+  cur = i; const w = W[i];
+  stopPlayer();
+  lb.classList.remove("trailer"); lbTr.hidden = !w.tr || !!w.yt; lbTr.textContent = w.trl || (w.tz === 2 ? t("js.video", "영상 보기") : w.tz ? t("js.teaser", "티저 보기") : t("js.trailer", "예고편 보기")); lbTr2.hidden = lbTr.hidden || !w.tr2; if (w.tr2) lbTr2.textContent = w.tr2.label;
+  lb.classList.toggle("video", !!w.yt);
+  if (w.yt && !/^https?:/.test(w.yt)) {
+    yplayer = makePlayer(vid, { yt: w.yt, t: w.t });
+  } else if (w.yt) {
+    const f = document.createElement("iframe");
+    f.src = /^https?:/.test(w.yt) ? w.yt : `https://www.youtube-nocookie.com/embed/${w.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl=${LANG}`;
+    f.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+    f.allowFullscreen = true; f.title = w.t; f.referrerPolicy = "strict-origin-when-cross-origin";
+    vid.appendChild(f);
+  }
+  lb.classList.toggle("wide", !w.yt && (!!w.full || (w.lw || w.w) > (w.lh || w.h)));
+  const tok = ++lbTok;
+  if (!w.yt) {
+    // 글자와 같은 순간에 그림 자리가 바뀌도록: 이미 받아 둔 작은 그림을 먼저 흐리게 보이고, 큰 그림이 준비되면 선명하게 바꿈
+    const im = lbImg, s = hiSrc(w), c = hiCache[s];
+    im.alt = w.t; im.style.width = im.style.height = "";
+    if (!w.full) {
+      const cs = getComputedStyle(im), r = (w.lw || w.w) / (w.lh || w.h);
+      const hh = Math.min(parseFloat(cs.maxHeight), parseFloat(cs.maxWidth) / r);
+      im.style.height = hh + "px"; im.style.width = (hh * r) + "px";
+    }
+    if (c && c.complete && c.naturalWidth) { im.src = s; im.classList.remove("lo", "blank"); }
+    else {
+      const lo = w.full ? "" : (w.lhi ? w.cimg : (w.thumb || w.img));
+      if (lo) { im.src = lo; im.classList.add("lo"); im.classList.remove("blank"); } else im.classList.add("lo", "blank");
+      const h = c || (hiCache[s] = Object.assign(new Image(), { src: s }));
+      (h.decode ? h.decode() : Promise.resolve()).catch(() => {}).then(() => { if (tok !== lbTok) return; im.src = s; im.classList.remove("lo", "blank"); });
+    }
+  }
+  document.getElementById("lb-k").textContent = (w.date ? w.date.replace(/-/g, ".") : (w.y || "")) + (w.date || w.y ? " · " : "") + metaTr(w.m);
+  document.getElementById("lb-t").textContent = titleTr(w.t);
+  lb.classList.toggle("has-sb", !!w.sb);
+  if (w.sb) { document.getElementById("lb-sb-img").src = w.sb; document.getElementById("lb-sb-k").textContent = t("js.sb_view", "콘티 작업 · 누르면 크게 보기"); }
+  document.getElementById("lb-m").innerHTML = w.full ? `<small>${t("js.sb_part", "콘티 작업 일부")}</small>` : "";
+  document.getElementById("lb-tags").innerHTML = w.roles.map(r => `<span>${roleName(r)}</span>`).join("")
+    + (w.ext ? `<a class="lb-ext" href="${w.ext}" target="_blank" rel="noopener">${{ ko: "페이스북에서 영상 보기", en: "Watch on Facebook", ja: "Facebookで見る", zh: "在 Facebook 观看" }[LANG]} ↗</a>` : "");
+  lb.classList.add("is-on");
+  flip();
+  const v = visible(), p = v.indexOf(i);
+  if (p > -1) [1, -1, 2].forEach(d => warm(W[v[(p + d + v.length) % v.length]]));
+}
+function step(d) { const v = visible(); const p = v.indexOf(cur); openLb(v[(p + d + v.length) % v.length]); }
+lb.querySelector(".lb-close").onclick = closeLb;
+lb.querySelector(".lb-prev").onclick = e => { e.stopPropagation(); step(-1); };
+lb.querySelector(".lb-next").onclick = e => { e.stopPropagation(); step(1); };
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+addEventListener("keydown", e => {
+  if (!lb.classList.contains("is-on")) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") step(1);
+});
+
+// 언어 전환
+const lang = document.getElementById("lang");
+lang.querySelector(":scope > button").onclick = e => { e.stopPropagation(); const o = lang.classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", o); };
+addEventListener("click", e => { if (!lang.contains(e.target)) lang.classList.remove("open"); });
+function setLang(l) {
+  LANG = l;
+  document.documentElement.lang = l;
+  document.getElementById("lang-cur").textContent = l.toUpperCase();
+  lang.querySelectorAll("[data-l]").forEach(x => x.classList.toggle("is-on", x.dataset.l === l));
+  document.querySelectorAll("[data-t]").forEach(el => {
+    if (el.dataset.ko === undefined) el.dataset.ko = el.innerHTML;
+    el.innerHTML = l === "ko" ? el.dataset.ko : ((T[el.dataset.t] || {})[l] || el.dataset.ko);
+  });
+  document.querySelectorAll("[aria-label], [alt], [title]").forEach(el => {
+    for (const a of ["aria-label", "alt", "title"]) {
+      if (!el.hasAttribute(a)) continue;
+      const kk = "ko" + a.replace("-", ""); if (el.dataset[kk] === undefined) el.dataset[kk] = el.getAttribute(a);
+      const ko = el.dataset[kk]; el.setAttribute(a, l === "ko" ? ko : ((ATTR[ko] || {})[l] || ko));
+    }
+  });
+  document.querySelectorAll("[data-tp]").forEach(el => {
+    if (el.dataset.kop === undefined) el.dataset.kop = el.placeholder;
+    el.placeholder = l === "ko" ? el.dataset.kop : ((T[el.dataset.tp] || {})[l] || el.dataset.kop);
+  });
+  renderCards(); renderFilters(); layout();
+  if (lb.classList.contains("is-on")) openLb(cur);
+  try { localStorage.setItem("ap-lang", l); } catch (e) {}
+  lang.classList.remove("open");
+}
+lang.querySelectorAll("[data-l]").forEach(b => b.onclick = () => setLang(b.dataset.l));
+
+// 상영실 대관 그림 두 장을 4초마다 부드럽게 바꿈
+(function () {
+  const im = document.querySelectorAll("#ab-room img"); if (im.length < 2) return;
+  let k = 0; setInterval(() => { if (document.hidden) return; im[k].classList.remove("is-on"); k = (k + 1) % im.length; im[k].classList.add("is-on"); }, 4000);
+})();
+// 첫 화면 구호 후보(시안용)
+const MOTTOS = [["FROM SET TO SCREEN.", "현장에서 스크린까지"], ["EVERY FRAME, SAFE AND TRUE.", "모든 프레임을 안전하고 정확하게"], ["WE KEEP WHAT YOU SHOOT.", "찍은 것은 저희가 지킵니다"]];
+document.querySelectorAll("#motto-pick [data-m]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#motto-pick [data-m]").forEach(x => x.classList.toggle("is-on", x === b));
+  const m = MOTTOS[+b.dataset.m]; document.getElementById("motto").firstChild.textContent = m[0];
+});
+if (document.querySelector(".hero-video video")) document.getElementById("home").classList.add("has-video");
+
+// 하는 일 → 해당 분야 작품
+document.querySelectorAll("[data-cat]").forEach(a => a.addEventListener("click", () => { cat = a.dataset.cat; renderFilters(); setTimeout(layout, 30); }));
+// 프로그램 목록 → 해당 프로그램 안내
+document.querySelectorAll(".app-tile").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".app-tile").forEach(x => x.classList.toggle("is-on", x === b));
+  document.querySelectorAll(".app-detail").forEach(d => d.classList.toggle("is-on", d.dataset.app === b.dataset.app));
+});
+
+// 이메일 도메인 고르기
+document.querySelectorAll(".dsel").forEach(sel => sel.onchange = () => {
+  const d = sel.parentNode.querySelector(".dom"); d.value = sel.value; d.readOnly = !!sel.value;
+});
+// 문의·라이선스 요청 전송 (지금 홈페이지와 같은 Web3Forms)
+const FORM_ENDPOINT = "https://api.web3forms.com/submit", FORM_KEY = "0c53d610-6f25-4c3b-b085-41646b07fa04", CONTACT_EMAIL = "alterpictures@naver.com";
+function sendForm(f) {
+  const msg = f.querySelector(".form-msg"), btn = f.querySelector('button[type="submit"]');
+  const say = (text, ok) => { msg.textContent = text; msg.classList.toggle("ok", !!ok); };
+  const data = {}; let bad = null, badKind = "";
+  f.querySelectorAll(".is-invalid").forEach(x => x.classList.remove("is-invalid"));
+  f.querySelectorAll(".fld").forEach(fl => {
+    const lb = fl.querySelector(".lb"); if (!lb) return;
+    const name = lb.dataset.n, req = lb.classList.contains("rq"), em = fl.querySelector(".em");
+    let val = "", el = null, invalid = false;
+    if (em) {
+      const id = em.querySelector("input:not(.dom)"), dom = em.querySelector(".dom");
+      id.value = id.value.replace(/\s+/g, ""); dom.value = dom.value.replace(/\s+/g, "").replace(/^@+/, "").toLowerCase();
+      el = !id.value ? id : dom; val = id.value && dom.value ? id.value + "@" + dom.value : "";
+      invalid = (req || id.value || dom.value) && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(val);
+      if (invalid) { el.classList.add("is-invalid"); if (!bad) { bad = el; badKind = "email"; } }
+      f.dataset.email = val;
+    } else {
+      el = fl.querySelector("input, select, textarea"); if (!el) return;
+      val = el.value.trim(); invalid = req && !val;
+      if (invalid) { el.classList.add("is-invalid"); if (!bad) { bad = el; badKind = "required"; } }
+    }
+    if (val) data[name] = val;
+  });
+  const chk = f.querySelector('.chk input[type="checkbox"]');
+  if (!bad && chk && !chk.checked) { bad = chk; badKind = "agree"; }
+  if (bad) {
+    say(badKind === "agree" ? t("form.msg_agree", "개인정보 수집 및 이용에 동의해 주세요.") : badKind === "email" ? t("form.msg_email", "이메일 주소를 확인해 주세요.") : t("form.msg_required", "필수 항목을 확인해 주세요."));
+    bad.focus(); return false;
+  }
+  if (f.elements._gotcha && f.elements._gotcha.value) return false;   // 자동 입력 프로그램 차단
+  const pre = f.dataset.subjectPrefixField;
+  const payload = Object.assign({}, data, { access_key: FORM_KEY, subject: f.dataset.subject + (pre && data[pre] ? data[pre] + " / " : "") + (data[f.dataset.subjectField] || ""), from_name: "AlterPictures 홈페이지", replyto: f.dataset.email || "" });
+  if (chk) payload["개인정보 수집 및 이용 동의"] = "동의";
+  btn.disabled = true; say(t("form.msg_sending", "보내는 중입니다…"), true);
+  fetch(FORM_ENDPOINT, { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "application/json", Accept: "application/json" } })
+    .then(r => r.json().then(j => { if (!r.ok || !j.success) throw new Error(r.status); }))
+    .then(() => { f.reset(); f.querySelectorAll(".dom").forEach(d => d.readOnly = false); say(f.dataset.done === "sw.f_done" ? t("sw.f_done", "라이선스 요청이 접수되었습니다. 확인 후 입력하신 이메일로 라이선스 키를 보내 드립니다.") : t("index.f_done", "문의가 접수되었습니다. 빠르게 연락드리겠습니다."), true); })
+    .catch(() => say(t("form.msg_fail", "전송에 실패했습니다. {email}으로 직접 보내 주세요.").replace("{email}", CONTACT_EMAIL)))
+    .then(() => { btn.disabled = false; });
+  return false;
+}
+
+// 화면 전환
+function show(id) {
+  if (!document.getElementById(id)) id = "home";
+  if (lb.classList.contains("is-on")) closeLb();
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("is-on", s.id === id));
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("is-on", a.dataset.go === id));
+  document.body.classList.toggle("on-home", id === "home");
+  scrollTo(0, 0);
+  if (id !== "credits") stopFeature();
+  if (id === "credits") requestAnimationFrame(layout);
+}
+document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); history.replaceState(null, "", "#" + a.dataset.go); show(a.dataset.go);
+}));
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+let start = "ko";
+try { start = new URLSearchParams(location.search).get("lang") || localStorage.getItem("ap-lang") || "ko"; } catch (e) {}
+setLang(["ko","en","ja","zh"].includes(start) ? start : "ko");
+show(location.hash.slice(1) || "home");
+</script>
 </body>
 </html>
