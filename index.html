@@ -315,7 +315,7 @@
   .feat-play:hover .bigplay { background:#e62117; transform:scale(1.08); }
   .feat-cap { position:absolute; left:0; right:0; bottom:22px; text-align:center; font-size:11px; letter-spacing:.4em; text-indent:.4em; color:#eee; }
   /* ABOUT: 가운데 정렬, 띠 사진 + 글 */
-  .ab-banner { position:relative; width:min(100%, 960px); margin:46px auto 0; min-height:min(56vw, 540px); overflow:hidden; border-radius:6px; display:grid; place-items:end center; }
+  .ab-banner { position:relative; width:min(100%, 960px); margin:46px auto 0; min-height:min(56vw, 540px); overflow:hidden; border-radius:11px; display:grid; place-items:end center; }
   .ab-over { position:relative; padding:clamp(36px,7vw,72px) 22px clamp(30px,7.4vw,86px); text-align:center; text-shadow:0 1px 14px rgba(var(--bgc),.6); }
   .ab-banner .ab-text { margin-top:clamp(20px,3vw,34px); }
   .ab-banner .ab-text p { color:#e2e2e2; word-break:keep-all; }
@@ -337,9 +337,10 @@
   .svc-list p { font-size:14px; line-height:1.8; color:var(--g-b5); }
   .svc-list .go { position:static; text-align:right; font-size:11px; color:var(--g-77); white-space:nowrap; }
   .svc-list a:hover .go { color:var(--g-ff); }
-  .ab-room { position:relative; width:min(100%, 960px); margin:0 auto; aspect-ratio:3/2; overflow:hidden; border-radius:6px; }
+  .ab-room { position:relative; width:min(100%, 960px); margin:0 auto; aspect-ratio:3/2; overflow:hidden; border-radius:11px; }
   .ab-room img { position:absolute; inset:0; opacity:0; transform:scale(1.04); transition:opacity 1.1s ease, transform 5s ease-out; }
   .ab-room img.is-on { opacity:1; transform:none; }
+  @media (max-width:600px) { .ab-banner, .ab-room { border-radius:7px; } }
   @media (prefers-reduced-motion: reduce) { .ab-room img { transition:opacity .3s; transform:none; } }
   .ab-room img { width:100%; height:100%; object-fit:cover; object-position:center 55%; }
   .ab-icons { justify-content:center; margin:90px 0 10px; }
