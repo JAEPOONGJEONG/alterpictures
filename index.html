@@ -92,8 +92,8 @@
   .card .cap span { display:block; margin-top:4px; font-size:11px; color:#b5b5b5; }
   .card .role { position:absolute; top:10px; left:10px; right:10px; display:flex; flex-wrap:wrap; gap:4px; opacity:0; transition:opacity .3s; }
   .card .role i { font-style:normal; font-size:9.5px; font-weight:700; letter-spacing:.08em; padding:4px 7px; border-radius:4px; background:rgba(0,0,0,.75); color:#fff; }
-  .card:hover img { transform:scale(1.045); filter:brightness(.75); }
-  .card:hover .cap, .card:hover .role { opacity:1; transform:none; }
+  @media (hover:hover) {.card:hover img { transform:scale(1.045); filter:brightness(.75); }}
+  @media (hover:hover) {.card:hover .cap, .card:hover .role { opacity:1; transform:none; }}
   @media (hover:none) { .card .cap { opacity:1; transform:none; padding:24px 7px 7px; } .card .cap strong { font-size:11px; } .card .cap span { font-size:9.5px; } }
 
   /* 크게 보기 */
@@ -274,7 +274,7 @@
   .sub-h { margin:56px 0 18px; font-size:13px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--g-8a); text-align:center; }
   .card { overflow:hidden; cursor:pointer; transition:transform .35s var(--ease), box-shadow .35s; will-change:transform; }
   .card img, .card:hover img { transform:none !important; filter:none; }
-  .card:hover { transform:scale(1.165); z-index:3; box-shadow:0 18px 50px rgba(0,0,0,.75); }
+  @media (hover:hover) {.card:hover { transform:scale(1.165); z-index:3; box-shadow:0 18px 50px rgba(0,0,0,.75); }}
   .card .cap { inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:12px; background:rgba(0,0,0,.55); transform:none; }
   .card .cap strong { font-size:12.5px; font-weight:600; letter-spacing:.12em; line-height:1.5; text-shadow:0 1px 8px rgba(0,0,0,.6); }
   .card .cap span { margin-top:6px; font-size:9.5px; letter-spacing:.22em; color:#ddd; }
@@ -295,9 +295,9 @@
   .grid.noanim .card { animation:none; }
   .card .play { left:50%; top:50%; width:clamp(30px, 21cqw, 58px); height:auto; aspect-ratio:58/40; margin:0; transform:translate(-50%,-50%); border-radius:22% / 32%; background:rgba(0,0,0,.6); border:0; transition:left .3s var(--ease), top .3s var(--ease), width .3s var(--ease), background .25s, transform .3s var(--ease); z-index:2; }
   .card .play::after { inset:0; left:0; top:0; border:0; background:#fff; clip-path:polygon(40% 27%, 40% 73%, 68% 50%); }
-  .card.is-video:hover { transform:scale(1.07); }
+  @media (hover:hover) {.card.is-video:hover { transform:scale(1.07); }}
   /* 올리면 단추가 작아져 왼쪽 위로 비켜서 제목을 가리지 않음 */
-  .card.is-video:hover .play { left:8px; top:8px; width:clamp(24px, 13cqw, 34px); transform:none; background:#e62117; }
+  @media (hover:hover) {.card.is-video:hover .play { left:8px; top:8px; width:clamp(24px, 13cqw, 34px); transform:none; background:#e62117; }}
   .card.is-video .cap { background:linear-gradient(transparent 30%, rgba(0,0,0,.88)); justify-content:flex-end; padding:8px 8px 10px; }
   .card.is-video .cap strong { font-size:clamp(9.5px, 4.6cqw, 12.5px); letter-spacing:.06em; line-height:1.4; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
   .card.is-video .cap em.kind { margin-top:5px; font-size:clamp(7.5px, 3.2cqw, 9px); padding:1px 5px 1px 6px; letter-spacing:.12em; }
@@ -309,10 +309,10 @@
   .feature .feat-vid { position:absolute; inset:0; }
   .feat-play { all:unset; position:absolute; inset:0; cursor:pointer; display:block; }
   .feat-play img { width:100%; height:100%; object-fit:cover; display:block; filter:brightness(.7); transition:filter .3s; }
-  .feat-play:hover img { filter:brightness(.85); }
+  @media (hover:hover) {.feat-play:hover img { filter:brightness(.85); }}
   .bigplay { position:absolute; left:50%; top:50%; width:84px; height:58px; margin:-29px 0 0 -42px; border-radius:16px; background:rgba(0,0,0,.65); transition:background .25s, transform .25s; }
   .bigplay::after { content:""; position:absolute; left:33px; top:16px; border-left:22px solid #fff; border-top:13px solid transparent; border-bottom:13px solid transparent; }
-  .feat-play:hover .bigplay { background:#e62117; transform:scale(1.08); }
+  @media (hover:hover) {.feat-play:hover .bigplay { background:#e62117; transform:scale(1.08); }}
   .feat-cap { position:absolute; left:0; right:0; bottom:22px; text-align:center; font-size:11px; letter-spacing:.4em; text-indent:.4em; color:#eee; }
   /* ABOUT: 가운데 정렬, 띠 사진 + 글 */
   .ab-banner { position:relative; width:min(100%, 960px); margin:46px auto 0; min-height:min(56vw, 540px); overflow:hidden; border-radius:11px; display:grid; place-items:end center; }
