@@ -452,6 +452,8 @@
   .info dl { gap:0; }
   .info dt:not(:first-child) { margin-top:30px; }
   .info dd { margin-top:10px; }
+  .yp-native .yp-click, .yp-native .yp-flash, .yp-native .yp-menu, .yp-native .yp-bar { display:none !important; }
+  .lightbox .vid .yp-native .yp-media iframe, .yp-native .yp-media iframe { pointer-events:auto; top:0; bottom:0; height:100%; }
   /* 터치 첫 탭 효과 */
   .card.is-tap img { transform:scale(1.045); filter:brightness(.75); }
   .card.is-tap .cap, .card.is-tap .role { opacity:1; transform:none; }
@@ -724,8 +726,11 @@ function makePlayer(box, item) {
   } else {
     // (2) 유튜브: 유튜브 화면은 그대로, 조작 도구만 우리 것(유튜브 플레이어 API 메시지 사용)
     const f = document.createElement("iframe");
+    // 터치 기기(휴대폰·태블릿): 아이폰은 페이지가 대신 누르는 소리 있는 재생을 막아 여러 번 눌러야 했음 → 유튜브 자체 화면·버튼을 그대로 쓰고, 열리자마자 소리 없이 바로 재생(소리는 유튜브 버튼 한 번)
+    const TOUCH = matchMedia("(hover:none)").matches;
+    if (TOUCH) { yp.classList.add("yp-native"); f.src = `https://www.youtube-nocookie.com/embed/${item.yt}?enablejsapi=1&autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&hl=${LANG}&origin=${encodeURIComponent(location.origin)}`; f.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture"; f.allowFullscreen = true; } else
     f.src = `https://www.youtube-nocookie.com/embed/${item.yt}?enablejsapi=1&controls=0&disablekb=1&autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&fs=0&hl=${LANG}&origin=${encodeURIComponent(location.origin)}`;
-    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.referrerPolicy = "strict-origin-when-cross-origin"; f.title = item.t;
+    if (!TOUCH) f.allow = "autoplay; encrypted-media; picture-in-picture"; f.referrerPolicy = "strict-origin-when-cross-origin"; f.title = item.t;
     media.appendChild(f);
     const send = (func, args = []) => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
     const onMsg = e => {
