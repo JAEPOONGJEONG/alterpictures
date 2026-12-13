@@ -94,7 +94,6 @@
   .card .role i { font-style:normal; font-size:9.5px; font-weight:700; letter-spacing:.08em; padding:4px 7px; border-radius:4px; background:rgba(0,0,0,.75); color:#fff; }
   @media (hover:hover) {.card:hover img { transform:scale(1.045); filter:brightness(.75); }}
   @media (hover:hover) {.card:hover .cap, .card:hover .role { opacity:1; transform:none; }}
-  @media (hover:none) { .card .cap { opacity:1; transform:none; padding:24px 7px 7px; } .card .cap strong { font-size:11px; } .card .cap span { font-size:9.5px; } }
 
   /* 크게 보기 */
   .lightbox { position:fixed; inset:0; z-index:40; background:rgba(0,0,0,.94); display:none; align-items:center; justify-content:center; gap:40px; padding:30px; }
@@ -291,7 +290,7 @@
   .card { border-radius:11px; background:#0c0c0c; box-shadow:0 0 0 1px rgba(255,255,255,.04) inset; }
   .card img { border-radius:inherit; }
   @media (max-width:600px) { .row { gap:3px; margin-bottom:3px; } .card { border-radius:7px; } }
-  @media (hover:none) { @container (max-width:130px) { .card .cap { display:none; } } }
+  @container (max-width:130px) { .card .cap { padding:6px; } .card .cap strong { font-size:10px; letter-spacing:.04em; } .card .cap span { font-size:8px; letter-spacing:.1em; } .card .cap em.kind { font-size:7.5px; padding:1px 4px; letter-spacing:.1em; } }
   .grid.noanim .card { animation:none; }
   .card .play { left:50%; top:50%; width:clamp(30px, 21cqw, 58px); height:auto; aspect-ratio:58/40; margin:0; transform:translate(-50%,-50%); border-radius:22% / 32%; background:rgba(0,0,0,.6); border:0; transition:left .3s var(--ease), top .3s var(--ease), width .3s var(--ease), background .25s, transform .3s var(--ease); z-index:2; }
   .card .play::after { inset:0; left:0; top:0; border:0; background:#fff; clip-path:polygon(40% 27%, 40% 73%, 68% 50%); }
@@ -302,7 +301,7 @@
   .card.is-video .cap strong { font-size:clamp(9.5px, 4.6cqw, 12.5px); letter-spacing:.06em; line-height:1.4; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
   .card.is-video .cap em.kind { margin-top:5px; font-size:clamp(7.5px, 3.2cqw, 9px); padding:1px 5px 1px 6px; letter-spacing:.12em; }
   .card.is-video .cap span { margin-top:4px; font-size:clamp(8px, 3.4cqw, 9.5px); letter-spacing:.14em; }
-  @media (hover:none) { .card:hover { transform:none; } .card .cap { opacity:1; background:linear-gradient(transparent 40%, rgba(0,0,0,.85)); justify-content:flex-end; } }
+  @media (hover:none) { .card:hover { transform:none; } }
   /* DI 쇼릴 */
   .feature { position:relative; width:min(100%, 1200px); margin:0 auto 40px; aspect-ratio:2.4/1; border-radius:6px; overflow:hidden; background:#000; }
   .feature iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
