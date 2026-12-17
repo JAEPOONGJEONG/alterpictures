@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>재생 시험 (AlterPictures)</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#0b0b0b; color:#eee; font:15px/1.5 -apple-system, "Apple SD Gothic Neo", sans-serif; padding:18px 14px 60px; }
+  h1 { font-size:18px; margin:0 0 6px; }
+  h2 { font-size:16px; margin:28px 0 6px; }
+  p { margin:4px 0 10px; color:#bbb; }
+  .box { position:relative; width:100%; aspect-ratio:16/9; background:#000; overflow:hidden; border-radius:8px; }
+  /* 유튜브 화면을 위아래로 크게 만들어 버튼·제목·로고를 잘라냄(홈페이지 컴퓨터 재생기와 같은 방식) */
+  .box iframe, .box > div[id] { position:absolute; left:0; top:-50%; width:100%; height:200%; border:0; }
+  .ov { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+  .ov span { background:rgba(0,0,0,.55); padding:10px 16px; border-radius:999px; font-size:15px; }
+  .ov.catch { pointer-events:auto; cursor:pointer; }
+  .ov.catch span { opacity:0; transition:opacity .2s; }
+  .ov.catch.paused span { opacity:1; }
+  .st { margin-top:8px; padding:8px 10px; background:#1a1a1a; border-radius:6px; font-size:13px; color:#9fe39f; }
+  button.big { margin-top:8px; font-size:16px; padding:10px 18px; border-radius:999px; border:0; background:#fff; color:#000; }
+  button.big[hidden] { display:none; }
+</style>
+</head>
+<body>
+<h1>영상 재생 시험 페이지</h1>
+<p>재풍님, 아이폰·아이패드에서 아래 두 방식을 각각 한 번씩 눌러 보시고, 몇 번 눌러서 <b>소리와 함께</b> 재생됐는지, 유튜브 버튼·로고가 보였는지 알려 주세요. 회색 상자 글씨가 지금 상태입니다(재생 중인지, 소리가 켜졌는지).</p>
+
+<h2>방식 1 — 영상을 한 번 누르면 소리와 함께 재생</h2>
+<p>처음 한 번은 손가락이 유튜브 영상에 바로 닿습니다. 재생이 시작된 뒤에는 영상을 누르면 멈춤·다시 재생입니다.</p>
+<div class="box"><div id="p1"></div><div class="ov" id="ov1"><span>▶ 눌러서 재생</span></div></div>
+<div class="st" id="st1">준비 중…</div>
+
+<h2>방식 2 — 소리 없이 바로 재생 → 소리 켜기 단추</h2>
+<p>열리자마자 소리 없이 재생됩니다. 아래 "소리 켜기"를 눌러 소리가 나오는지 봐 주세요.</p>
+<div class="box"><div id="p2"></div><div class="ov catch" id="ov2"><span>❚❚ 멈춤</span></div></div>
+<button class="big" id="un2">🔊 소리 켜기</button>
+<div class="st" id="st2">준비 중…</div>
+
+<script>
+const VID = "z4aiRht-3kY";   // DI 색보정 쇼릴
+const S = { "-1":"시작 전", 0:"끝남", 1:"재생 중", 2:"멈춤", 3:"불러오는 중", 5:"준비됨(아직 재생 안 됨)" };
+const taps = { 1:0, 2:0 };
+function vars(extra) { return Object.assign({ controls:0, disablekb:1, fs:0, rel:0, iv_load_policy:3, cc_load_policy:0, modestbranding:1, playsinline:1, hl:"ko", origin:location.origin }, extra); }
+function noCC(p) { try { p.unloadModule("captions"); p.unloadModule("cc"); } catch (e) {} }   // 자막(CC) 끔
+function stat(n, p) {
+  let m = ""; try { m = p.isMuted() ? "소리 꺼짐" : "소리 켜짐"; } catch (e) {}
+  document.getElementById("st" + n).textContent = `상태: ${S[p.getPlayerState()] ?? p.getPlayerState()} · ${m}`;
+}
+let p1, p2;
+window.onYouTubeIframeAPIReady = () => {
+  // 방식 1
+  const ov1 = document.getElementById("ov1");
+  document.getElementById("p1").parentNode.addEventListener("touchstart", () => { taps[1]++; setTimeout(() => stat(1, p1), 50); }, { capture:true, passive:true });
+  document.getElementById("p1").parentNode.addEventListener("mousedown", () => { if (!matchMedia("(hover:none)").matches) { taps[1]++; } }, true);
+  p1 = new YT.Player("p1", { host:"https://www.youtube-nocookie.com", videoId:VID, playerVars:vars({ autoplay:0 }),
+    events: {
+      onReady: () => stat(1, p1),
+      onStateChange: e => {
+        if (e.data === 1) { noCC(p1); ov1.classList.add("catch"); ov1.classList.remove("paused"); ov1.querySelector("span").textContent = "❚❚ 멈춤"; }
+        if (e.data === 2) { ov1.classList.add("paused"); ov1.querySelector("span").textContent = "▶ 다시 재생"; }
+        stat(1, p1);
+      } } });
+  ov1.addEventListener("click", () => { if (!ov1.classList.contains("catch")) return; taps[1]++; p1.getPlayerState() === 1 ? p1.pauseVideo() : p1.playVideo(); setTimeout(() => stat(1, p1), 300); });
+
+  // 방식 2
+  const ov2 = document.getElementById("ov2");
+  p2 = new YT.Player("p2", { host:"https://www.youtube-nocookie.com", videoId:VID, playerVars:vars({ autoplay:1, mute:1 }),
+    events: {
+      onReady: e => { e.target.mute(); e.target.playVideo(); stat(2, p2); },
+      onStateChange: e => { if (e.data === 1) noCC(p2); ov2.classList.toggle("paused", e.data === 2); ov2.querySelector("span").textContent = e.data === 2 ? "▶ 다시 재생" : "❚❚ 멈춤"; stat(2, p2); } } });
+  ov2.addEventListener("click", () => { taps[2]++; p2.getPlayerState() === 1 ? p2.pauseVideo() : p2.playVideo(); setTimeout(() => stat(2, p2), 300); });
+  document.getElementById("un2").addEventListener("click", () => { taps[2]++; p2.unMute(); p2.setVolume(100); if (p2.getPlayerState() !== 1) p2.playVideo(); setTimeout(() => stat(2, p2), 400); setTimeout(() => stat(2, p2), 1500); });
+  setInterval(() => { p1 && p1.getPlayerState && stat(1, p1); p2 && p2.getPlayerState && stat(2, p2); }, 1000);
+};
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
