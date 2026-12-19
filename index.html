@@ -1625,5 +1625,19 @@ show(location.hash.slice(1) || "home");
   window.addEventListener('scroll', function(){ if (cur && Math.abs(scrollY - y0) > 200) clear(); }, {passive:true});
 })();
 </script>
+<script>
+/* 다운로드 횟수: 앱 이름만 보냄. 공개 주소에서만 셈 */
+(function(){
+  var HOST = /(^|\.)alterpictures\.co\.kr$/, last = {};
+  function count(e){
+    if (e.type === "auxclick" && e.button !== 1) return;
+    var a = e.target.closest && e.target.closest('a[href*="/releases/download/"]'); if (!a || !HOST.test(location.hostname) || !navigator.sendBeacon) return;
+    var d = a.closest(".app-detail"), app = d && d.dataset.app === "dc" ? "drive-checkup" : "metadata-extractor", now = Date.now();
+    if (now - (last[app] || 0) < 5000) return; last[app] = now;   // 잇따라 누른 것은 한 번으로
+    try { navigator.sendBeacon("https://metadata-extractor-license.metadata-extractor-license.workers.dev/api/download", app); } catch (_) {}
+  }
+  addEventListener("click", count); addEventListener("auxclick", count);
+})();
+</script>
 </body>
 </html>
