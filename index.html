@@ -548,10 +548,11 @@
   html[lang=ko] .x-shots .x-en, html:not([lang=ko]) .x-shots .x-ko, .x-scr button[hidden], .x-shots:not([data-dev=win]) .x-o-win, .x-has-win[data-dev=win] .x-o-mac { display:none; }
   .x-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:10px; } .x-tabs button { font:inherit; font-size:11.5px; line-height:1.4; padding:0 0 4px; border:0; background:none; color:var(--g-a9); cursor:pointer; text-align:center; overflow-wrap:break-word; -webkit-tap-highlight-color:transparent; }
   .x-tabs .x-th { display:block; aspect-ratio:16/10; margin-bottom:6px; border:1px solid var(--g-2a); border-radius:6px; overflow:hidden; background:var(--g-0e); transition:border-color .2s; } .x-th img { display:block; width:100%; height:100%; object-fit:cover; opacity:.5; transition:opacity .2s; } .x-tabs button:hover img { opacity:.85; } .x-tabs button[aria-pressed=true] { color:var(--g-ff); font-weight:600; } .x-tabs button[aria-pressed=true] .x-th { border-color:var(--g-ff); } .x-tabs button[aria-pressed=true] img { opacity:1; }
-  .x-lb { position:fixed; inset:0; z-index:300; display:grid; place-items:center; padding:64px 24px 24px; background:rgba(0,0,0,.9); opacity:0; visibility:hidden; transition:opacity .2s, visibility 0s .2s; cursor:zoom-out; overscroll-behavior:contain; } .x-lb.is-on { opacity:1; visibility:visible; transition:opacity .2s; }
+  .x-lb { position:fixed; inset:0; z-index:300; display:grid; place-items:center; padding:64px 76px 24px; background:rgba(0,0,0,.9); opacity:0; visibility:hidden; transition:opacity .2s, visibility 0s .2s; cursor:zoom-out; overscroll-behavior:contain; } .x-lb.is-on { opacity:1; visibility:visible; transition:opacity .2s; }
   .x-lb img { display:block; width:auto; height:auto; max-width:100%; max-height:calc(100vh - 88px); max-height:calc(100dvh - 88px); border-radius:8px; transform:scale(.97); transition:transform .2s; } .x-lb.is-on img { transform:none; }
-  .x-lb button { position:fixed; top:max(10px,env(safe-area-inset-top)); right:max(12px,env(safe-area-inset-right)); width:46px; height:46px; padding:0; border-radius:50%; border:1px solid #777; background:rgba(0,0,0,.6); cursor:pointer; } .x-lb button:hover { border-color:#fff; } .x-lb button::before, .x-lb button::after { content:""; position:absolute; left:13px; top:21px; width:18px; height:2px; background:#fff; transform:rotate(45deg); } .x-lb button::after { transform:rotate(-45deg); }
-  @media (max-width:720px) { .x-lb { padding:64px 8px 20px; } } @media (max-height:500px) { .x-lb { padding:8px 64px; } .x-lb img { max-height:calc(100vh - 16px); max-height:calc(100dvh - 16px); } } @media (prefers-reduced-motion:reduce) { .x-lb, .x-lb.is-on, .x-lb img { transition:none; } }
+  .x-lb button { position:fixed; top:max(10px,env(safe-area-inset-top)); right:max(12px,env(safe-area-inset-right)); width:46px; height:46px; padding:0; border-radius:50%; border:1px solid #777; background:rgba(0,0,0,.6); cursor:pointer; } .x-lb button:hover { border-color:#fff; } .x-lb .x-x::before, .x-lb .x-x::after { content:""; position:absolute; left:13px; top:21px; width:18px; height:2px; background:#fff; transform:rotate(45deg); } .x-lb .x-x::after { transform:rotate(-45deg); }
+  .x-lb .x-pv, .x-lb .x-nx { top:calc(50% - 3px); -webkit-tap-highlight-color:transparent; touch-action:manipulation; } .x-lb .x-pv { right:auto; left:max(12px,env(safe-area-inset-left)); } .x-lb .x-pv::before, .x-lb .x-nx::before { content:""; position:absolute; left:15px; top:16px; width:11px; height:11px; border:solid #fff; border-width:2px 2px 0 0; transform:rotate(45deg); } .x-lb .x-pv::before { left:19px; transform:rotate(-135deg); }
+  @media (max-width:720px) and (min-height:501px) { .x-lb { padding:64px 8px 84px; } .x-lb img { max-height:calc(100vh - 148px); max-height:calc(100dvh - 148px); } .x-lb .x-pv, .x-lb .x-nx { top:auto; bottom:max(24px,env(safe-area-inset-bottom)); } .x-lb .x-pv { left:calc(50% - 58px); } .x-lb .x-nx { right:calc(50% - 58px); } } @media (max-height:500px) { .x-lb { padding:8px 64px; } .x-lb img { max-height:calc(100vh - 16px); max-height:calc(100dvh - 16px); } .x-lb .x-pv, .x-lb .x-nx { top:calc(50% - 23px); } } @media (prefers-reduced-motion:reduce) { .x-lb, .x-lb.is-on, .x-lb img { transition:none; } }
   .x-ex { margin:10px 0 26px; font-size:12px; line-height:1.5; color:var(--g-99); text-align:center; }
   .x-fd { border-top:1px solid var(--g-22); } .facts + .x-fd { margin-top:26px; }
   .x-fd > summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:14px; min-height:52px; font-size:13.5px; font-weight:600; line-height:1.5; } .x-fd > summary::-webkit-details-marker { display:none; }
@@ -1484,18 +1485,25 @@ function setRelOs(r, o) {
 }
 document.querySelectorAll(".x-rel").forEach(r => r.querySelectorAll(".x-seg button").forEach(b => b.onclick = () => setRelOs(r, b.dataset.os)));
 setDevice(guessDevice());
-// 앱 화면: 작은 그림을 누르면 큰 그림이 바뀜. 큰 그림을 누르면 같은 페이지 위에 크게 열리고, 그림·바깥·X·Esc·뒤로가기로 닫힘
+// 앱 화면: 작은 그림을 누르면 큰 그림이 바뀜. 큰 그림을 누르면 같은 페이지 위에 크게 열리고, 그림·바깥·X·Esc·뒤로가기로 닫힘. 양옆 버튼과 키보드 ←·→로 이전·다음
 (() => {
-  let box, img, x, from, pushed = false, closing = false;
+  let box, img, x, pv, nx, from, pushed = false, closing = false;
   const on = () => box && box.classList.contains("is-on"), root = document.documentElement;
   const hide = () => { box.classList.remove("is-on"); root.style.overflow = root.style.paddingRight = ""; pushed = closing = false; const f = from; setTimeout(() => f && f.isConnected && f.focus({ preventScroll: true }), 0); };
   const close = () => { if (!on() || closing) return; if (pushed) { closing = true; history.back(); } else hide(); };
+  // 같은 기기·언어의 그림 네 장(순서대로)
+  const set = b => [...b.closest(".x-scr").querySelectorAll("button")].filter(a => a.className === b.className);
+  const fill = b => { from = b; img.removeAttribute("src"); img.src = b.dataset.l; img.alt = b.querySelector("img").alt; box.setAttribute("aria-label", img.alt); const v = set(b), i = v.indexOf(b); [1, v.length - 1].forEach(d => { new Image().src = v[(i + d) % v.length].dataset.l; }); };
+  // 이전·다음: 끝에서는 처음으로 돌아감. 아래 작은 그림 선택도 같이 바뀌어, 닫으면 보던 그림이 그대로 보임
+  const step = d => { if (!on() || closing) return; const v = set(from), n = v[(v.indexOf(from) + d + v.length) % v.length]; n.closest(".x-shots").querySelector('.x-tabs button[data-s="' + n.dataset.s + '"]').click(); fill(n); };
   const open = b => {
     if (!box) {
       box = document.createElement("div"); box.className = "x-lb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
-      img = document.createElement("img"); x = document.createElement("button"); x.type = "button"; box.append(img, x); document.body.append(box); box.onclick = close; void box.offsetWidth;
+      img = document.createElement("img"); [x, pv, nx] = ["x-x", "x-pv", "x-nx"].map(k => { const b = document.createElement("button"); b.type = "button"; b.className = k; return b; }); box.append(img, x, pv, nx);
+      pv.onclick = e => { e.stopPropagation(); step(-1); }; nx.onclick = e => { e.stopPropagation(); step(1); }; document.body.append(box); box.onclick = close; void box.offsetWidth;
     }
-    from = b; img.removeAttribute("src"); img.src = b.dataset.l; img.alt = b.querySelector("img").alt; box.setAttribute("aria-label", img.alt); x.setAttribute("aria-label", { ko: "닫기", en: "Close", ja: "閉じる", zh: "关闭" }[LANG]);
+    [[x, { ko: "닫기", en: "Close", ja: "閉じる", zh: "关闭" }], [pv, { ko: "이전 화면", en: "Previous screen", ja: "前の画面", zh: "上一张" }], [nx, { ko: "다음 화면", en: "Next screen", ja: "次の画面", zh: "下一张" }]].forEach(([e, w]) => e.setAttribute("aria-label", w[LANG]));
+    fill(b);
     const w = innerWidth - root.clientWidth; root.style.overflow = "hidden"; if (w > 0) root.style.paddingRight = w + "px";
     box.classList.add("is-on"); history.pushState({ xs: 1 }, "", location.href); pushed = true; x.focus({ preventScroll: true });
   };
@@ -1503,7 +1511,7 @@ setDevice(guessDevice());
     if (on()) { if (e.state && e.state.xs) return; hide(); e.stopImmediatePropagation(); }
     else if (e.state && e.state.xs && document.querySelector(".x-scr").getClientRects().length) e.stopImmediatePropagation();
   }, true);
-  addEventListener("keydown", e => { if (!on()) return; if (e.key === "Escape") close(); if (e.key === "Tab") { e.preventDefault(); x.focus(); } });
+  addEventListener("keydown", e => { if (!on()) return; if (e.key === "Escape") close(); if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !e.altKey && !e.metaKey && !e.ctrlKey) { e.preventDefault(); step(e.key === "ArrowLeft" ? -1 : 1); } if (e.key === "Tab") { e.preventDefault(); const f = [x, pv, nx]; f[(f.indexOf(document.activeElement) + (e.shiftKey ? 2 : 1)) % 3].focus(); } });
   document.querySelectorAll(".x-shots").forEach(w => {
     const big = [...w.querySelectorAll(".x-scr button")], tabs = [...w.querySelectorAll(".x-tabs button")];
     tabs.forEach(b => b.onclick = () => { tabs.forEach(t => t.setAttribute("aria-pressed", t === b)); big.forEach(a => a.hidden = a.dataset.s !== b.dataset.s); });
