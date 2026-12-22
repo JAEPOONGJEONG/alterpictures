@@ -1248,7 +1248,7 @@ W.forEach((w,i)=>w.o=i);
 // 가로 이미지가 있는 작품은 카드를 16:9 가로로
 const LAND_ = (typeof LAND !== "undefined") ? LAND : {};
 const LANDHI_ = (typeof LANDHI !== "undefined") ? LANDHI : {};
-W.forEach(w => { const id = ((w.hi || w.img).split("/").pop().replace(/(-t)?\.jpg$/, "")).replace(/\W/g, "_"); const L = LAND_[id]; w.cimg = L ? L : (w.thumb || w.img); w.cw = L ? 16 : w.w; w.ch = L ? 9 : w.h; w.land = !!L; const H = LANDHI_[id]; if (L && H) { w.lhi = H[0]; w.lw = H[1]; w.lh = H[2]; } });
+W.forEach(w => { const id = ((w.hi || w.img).split("/").pop().replace(/(-t)?\.jpg$/, "")).replace(/\W/g, "_"); const L = LAND_[id]; w.cimg = L ? L : (w.thumb || w.img); w.cw = L ? 16 : w.w; w.ch = L ? 9 : w.h; w.land = !!L; const H = LANDHI_[id]; if (L && H && !(w.h > w.w)) { w.lhi = H[0]; w.lw = H[1]; w.lh = H[2]; } });
 const dkey = w => w.date || (w.y ? String(w.y) : "");
 W.sort((a,b)=> (dkey(b).localeCompare(dkey(a))) || a.o-b.o);
 
