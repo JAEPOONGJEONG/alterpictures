@@ -1652,6 +1652,33 @@ addEventListener("popstate", e => {
 });
 addEventListener("hashchange", () => { if (!lb.classList.contains("is-on")) show(location.hash.slice(1) || "home"); });
 
+// 터치 기기: 화면을 손가락으로 좌우로 밀면 메뉴 순서(HOME → ABOUT → CREDITS → SOFTWARE → CONTACT)대로 옆 화면으로
+(() => {
+  const ORDER = [...document.querySelectorAll("nav a[data-go]")].map(a => a.dataset.go);
+  const sideScroll = el => { for (; el && el !== document.body; el = el.parentElement) { const o = getComputedStyle(el).overflowX; if ((o === "auto" || o === "scroll") && el.scrollWidth > el.clientWidth + 2) return true; } return false; };
+  let sx = null, sy = 0, st = 0;
+  addEventListener("touchstart", e => {
+    sx = null;
+    if (e.touches.length !== 1 || (window.visualViewport && visualViewport.scale > 1.05)) return;   // 두 손가락·확대 중이면 안 함
+    if (lb.classList.contains("is-on") || [...document.querySelectorAll(".x-lb, dialog[open], [aria-modal=true]")].some(m => m !== lb && m.getClientRects().length && getComputedStyle(m).visibility !== "hidden")) return;   // 크게 보기·창이 열려 있으면 그쪽 밀기가 우선
+    const t = e.touches[0], el = e.target;
+    if (t.clientX < 24 || t.clientX > innerWidth - 24) return;   // 화면 가장자리는 브라우저 뒤로가기 몸짓에 양보
+    if (el.closest && el.closest("input, textarea, select, [contenteditable], .yp, iframe, video")) return;
+    if (sideScroll(el)) return;   // 옆으로 넘기는 목록 안에서는 그 목록이 우선
+    sx = t.clientX; sy = t.clientY; st = Date.now();
+  }, { passive: true });
+  addEventListener("touchend", e => {
+    if (sx === null) return; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+    if (Date.now() - st > 800 || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2) return;   // 천천히·짧게·비스듬히 민 것은 무시
+    const cur = ORDER.indexOf((document.querySelector(".screen.is-on") || {}).id), next = ORDER[cur + (dx < 0 ? 1 : -1)];
+    if (cur < 0 || !next) return;
+    history.pushState(null, "", "#" + next); show(next);
+    const sc = document.getElementById(next);
+    if (sc && sc.animate && !matchMedia("(prefers-reduced-motion:reduce)").matches) sc.animate([{ transform: `translateX(${dx < 0 ? 40 : -40}px)`, opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "ease-out" });
+  }, { passive: true });
+  addEventListener("touchcancel", () => { sx = null; });
+})();
+
 let start = "ko";
 try { start = new URLSearchParams(location.search).get("lang") || localStorage.getItem("ap-lang") || "ko"; } catch (e) {}
 setLang(["ko","en","ja","zh"].includes(start) ? start : "ko");
