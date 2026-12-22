@@ -1045,7 +1045,7 @@ function kindOf(w) {
   return null;
 }
 function kindName(w) { const k = kindOf(w); return k ? KIND[k][{ ko: 0, en: 1, ja: 2, zh: 3 }[LANG]] : ""; }
-const P = (img,t,m,y,roles,o={}) => ({img,t,m,y:o.date?+o.date.slice(0,4):y,roles,w:o.w||360,h:o.h||514,full:o.full,yt:o.yt,date:o.date,hi:o.hi,thumb:o.thumb,sb:o.sb,tr:o.tr,trl:o.trl,tz:o.tz,tr2:o.tr2,feature:o.feature,ad:o.ad || /광고|캠페인|뮤직비디오|홍보|브랜디드 영상|다큐/.test(m),ext:o.ext});  // 광고·뮤비·홍보·다큐는 아래 칸
+const P = (img,t,m,y,roles,o={}) => ({img,t,m,y:o.date?+o.date.slice(0,4):y,roles,w:o.w||360,h:o.h||514,full:o.full,yt:o.yt,date:o.date,hi:o.hi,thumb:o.thumb,sb:o.sb,tr:o.tr,trl:o.trl,tz:o.tz,tr2:o.tr2,feature:o.feature,ad:o.ad || /광고|캠페인|뮤직비디오|홍보|브랜디드 영상/.test(m),ext:o.ext});  // 광고·뮤비·홍보는 아래 칸, 다큐는 위 칸(12/23 재풍님)
 const W = [
   P("img/p0-1.jpg","찬란한 너의 계절에","MBC 드라마",2026,["DIT"],{date:"2026-02-20",hi:"img3/w01.jpg",w:420,h:600,thumb:"img3/w01-t.jpg",tr:"scWRqoObKk8",tz:1}),
   P("img/p0-2.jpg","놀아주는 여자","JTBC 드라마",2024,["DIT"],{date:"2024-06-12",hi:"img3/w02.jpg",w:421,h:600,thumb:"img3/w02-t.jpg",tr:"TFzcTmJwSzs",tz:1}),
@@ -1204,7 +1204,7 @@ const W = [
   P("img3/x05-t.jpg","거실에 아이돌이 산다","웹드라마",2022,["DIT"],{date:"2022-11-01",hi:"img3/x05.jpg",w:1066,h:600,thumb:"img3/x05-t.jpg",tr:"sP7qj3CEcwU",tz:1}),
   P("img3/x06-t.jpg","나비효과","영화",2023,["DIT"],{date:"2023-06-22",hi:"img3/x06.jpg",w:410,h:600,thumb:"img3/x06-t.jpg",tr:"n9WfeblxQC4"}),
   P("img3/x07-t.jpg","뮤직인더트립","MBC 예능",2023,["DIT"],{date:"2023-08-31",hi:"img3/x07.jpg",w:818,h:600,thumb:"img3/x07-t.jpg",tr:"hftrD-k1Egw",tz:2}),
-  P("img3/x23-t.jpg","Momentum - Why Korea's Architecture May Be Its Next Big Thing","블룸버그 다큐",2024,["DIT"],{date:"2024-10-24",hi:"img3/x23.jpg",w:1066,h:600,thumb:"img3/x23-t.jpg",yt:"NP7SBmDsxrM"}),
+  P("img3/x23-t.jpg","Momentum - Why Korea's Architecture May Be Its Next Big Thing","블룸버그 다큐",2024,["DIT"],{date:"2024-10-24",hi:"img3/x23.jpg",w:1066,h:600,thumb:"img3/x23-t.jpg",tr:"NP7SBmDsxrM",tz:2}),
   P("img3/x08-t.jpg","뮤즈온 2022","공연",2022,["DIT"],{date:"2022-10-01",hi:"img3/x08.jpg",w:1066,h:600,thumb:"img3/x08-t.jpg",yt:"Q8wLXXcRgn0",ad:true}),
   P("img3/x09-t.jpg","그림자 고백","KBS 드라마 스페셜",2023,["DIT"],{date:"2023-12-09",hi:"img3/x09.jpg",w:421,h:600,thumb:"img3/x09-t.jpg",tr:"cZmfAfICcxc",tz:1}),
   P("img3/x10-t.jpg","하늘의 인연","MBC 드라마",2023,["DIT"],{date:"2023-04-17",hi:"img3/x10.jpg",w:417,h:600,thumb:"img3/x10-t.jpg",tr:"4nAfBYQQ6K4",tz:1}),
@@ -1339,8 +1339,8 @@ function layout() {
     if (typeof AD_REST !== "undefined" && AD_REST.length) { const p = document.createElement("p"); p.className = "ad-rest"; p.textContent = AD_REST.join("  ·  "); grid.appendChild(p); }
   }
 }
-const MAIN_H = { ko: "OTT · 영화 · 드라마 · 예능", en: "Streaming · Films · TV Dramas · Variety", ja: "配信 · 映画 · ドラマ · バラエティ", zh: "流媒体 · 电影 · 电视剧 · 综艺" };
-const ADS_H = { ko: "광고 · 뮤직비디오 · 다큐멘터리 · 행사", en: "Commercials · Music Videos · Documentaries · Events", ja: "CM · MV · ドキュメンタリー · イベント", zh: "广告 · MV · 纪录片 · 活动" };
+const MAIN_H = { ko: "OTT · 영화 · 드라마 · 다큐멘터리 · 예능", en: "Streaming · Films · TV Dramas · Documentaries · Variety", ja: "配信 · 映画 · ドラマ · ドキュメンタリー · バラエティ", zh: "流媒体 · 电影 · 电视剧 · 纪录片 · 综艺" };
+const ADS_H = { ko: "광고 · 뮤직비디오 · 공연 · 행사", en: "Commercials · Music Videos · Concerts · Events", ja: "CM · MV · ライブ · イベント", zh: "广告 · MV · 演出 · 活动" };
 // 창 크기를 바꿀 때는 카드가 다시 떠오르는 효과 없이 자리만 옮김(깜빡임 방지)
 new ResizeObserver(() => { grid.classList.add("noanim"); layout(); }).observe(grid);
 
