@@ -1,0 +1,8 @@
+{
+  "version": "1.1.12",
+  "build": "64",
+  "minimumMacOS": "14.0",
+  "url": "https://github.com/JAEPOONGJEONG/alterpictures/releases/download/drive-checkup-v1.1.12/DriveCheckup-1.1.12-mac.pkg",
+  "bytes": 8463373,
+  "sha256": "b9d45d0cb91afed1751b63266a2ed1b7971c9c47445d67e3a6f528536bed42aa"
+}
