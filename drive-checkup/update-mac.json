@@ -1,8 +1,8 @@
 {
-  "version": "1.1.13",
-  "build": "65",
+  "version": "1.1.14",
+  "build": "68",
   "minimumMacOS": "14.0",
-  "url": "https://github.com/JAEPOONGJEONG/alterpictures/releases/download/drive-checkup-v1.1.13/DriveCheckup-1.1.13-mac.pkg",
-  "bytes": 8648518,
-  "sha256": "51284f620dc198ef61e726e2f7c2ada15d47113a607efac2b01cda0eae87c2cc"
+  "url": "https://github.com/JAEPOONGJEONG/alterpictures/releases/download/drive-checkup-v1.1.14/DriveCheckup-1.1.14-mac.pkg",
+  "bytes": 8660103,
+  "sha256": "bc38758ad7c39763ab2c2ab98015e98888289a64ddae822a00b076cc62235d18"
 }
