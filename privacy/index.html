@@ -149,7 +149,7 @@
       </table>
       <h4 data-app-priv>라. AI Checkup 앱</h4>
       <p>AI Checkup은 회원 가입이나 로그인을 받지 않으며, AI 사용량, 계정 정보, 대화 내용을 회사로 보내지 않습니다. 사용량은 이용자의 컴퓨터에 설치된 각 AI 회사의 공식 프로그램에 물어서 보여 주며, 이때 그 프로그램이 해당 회사와 통신합니다.</p>
-      <p>세션별 사용량과 예상 금액을 보여 주기 위해 이용자의 컴퓨터에 저장된 Claude Code와 Codex의 사용 기록 파일을 읽습니다. 세션 제목, 작업 폴더 경로, 사용한 모델, 토큰 수처럼 계산에 필요한 일부 정보는 이용자의 컴퓨터에만 저장합니다. Gemini의 로그인이 풀렸는지 알기 위해 안티그래비티의 최근 실행 기록도 읽습니다. 이 정보는 회사로 보내지 않습니다. 비밀번호나 인증 토큰을 보관하는 파일은 열지 않으며, 기록에서 그런 값을 찾아 저장하지도 않습니다.</p>
+      <p>세션별 사용량과 예상 금액을 보여 주기 위해 이용자의 컴퓨터에 저장된 Claude Code와 Codex의 사용 기록 파일을 읽습니다. 세션 제목, 작업 폴더 경로, 사용한 모델, 토큰 수처럼 계산에 필요한 일부 정보는 이용자의 컴퓨터에 저장합니다. 여러 컴퓨터의 세션을 합쳐 보는 기능을 켜면 컴퓨터 이름, 세션 제목과 번호, 작업 폴더 이름, 사용한 모델, 사용 시각, 토큰 수를 이용자가 고른 공유 폴더에도 저장합니다. 그 폴더가 iCloud Drive 같은 클라우드 서비스에 있으면 해당 서비스에도 보관됩니다. 이 기능은 처음에 꺼져 있으며, 끄면 이 컴퓨터가 저장한 파일을 공유 폴더에서 지웁니다. Gemini의 로그인이 풀렸는지 알기 위해 안티그래비티의 최근 실행 기록도 읽습니다. 이 정보는 회사로 보내지 않습니다. 비밀번호나 인증 토큰을 보관하는 파일은 열지 않으며, 기록에서 그런 값을 찾아 저장하지도 않습니다.</p>
       <p>맥용·윈도우용 앱은 새 버전이 있는지 확인하기 위해 보통 하루에 한 번 회사 홈페이지에 접속합니다. 확인하지 못했을 때나 앱을 다시 켰을 때는 더 접속할 수 있습니다. "새 버전 자동 확인"은 처음에 켜져 있으며, 설정의 "업데이트 확인"을 누를 때도 확인합니다. 이때 공인 IP 주소 등 접속 정보가 홈페이지를 제공하는 GitHub, Inc.(미국)에 전달되며, AI 사용량, 지금 설치된 앱 버전, 컴퓨터의 상세 정보, 사용 기록은 보내지 않습니다. 맥용인지 윈도우용인지는 접속 주소로 구분됩니다. 새 버전을 다운로드할 때도 GitHub에서 설치 파일을 받습니다.</p>
       <table>
         <tr><th>이용 목적</th><td>새 버전 확인과 다운로드</td></tr>
@@ -323,7 +323,7 @@
       </table>
       <h4 data-app-priv>D. AI Checkup app</h4>
       <p>AI Checkup does not ask you to create an account or sign in, and it does not send your AI usage, account information, or conversations to us. It gets usage figures by asking each AI company's official program installed on your computer, and that program communicates with its own company.</p>
-      <p>To show usage and estimated cost by session, the app reads the Claude Code and Codex usage records stored on your computer. Some information needed for the calculation, such as session titles, working folder paths, models used, and token counts, is stored only on your computer. The app also reads the recent Antigravity run log to tell whether you have been signed out of Gemini. None of this information is sent to us. The app does not open files that store passwords or authentication tokens, and it does not look for or save such values from the records.</p>
+      <p>To show usage and estimated cost by session, the app reads the Claude Code and Codex usage records stored on your computer. Some information needed for the calculation, such as session titles, working folder paths, models used, and token counts, is stored on your computer. If you turn on the feature that combines sessions from several computers, the app also saves the computer name, session titles and IDs, working folder names, models used, times of use, and token counts in the shared folder you choose. If that folder is in a cloud service such as iCloud Drive, that service also stores the files. This feature is off by default, and turning it off deletes the files this computer saved in the shared folder. The app also reads the recent Antigravity run log to tell whether you have been signed out of Gemini. None of this information is sent to us. The app does not open files that store passwords or authentication tokens, and it does not look for or save such values from the records.</p>
       <p>To check for a new version, the Mac and Windows apps normally connect to our website once a day. They may connect more often if a check fails or the app is restarted. The automatic check ("새 버전 자동 확인") is on by default, and the app also checks when you choose "업데이트 확인" (Check for updates) in Settings. Connection information such as your public IP address is then sent to GitHub, Inc. (United States), which hosts the website. The app does not send your AI usage, the installed app version, details about your computer, or usage history. The address it connects to shows whether it is the Mac or Windows app. When you download a new version, the installer is also downloaded from GitHub.</p>
       <table>
         <tr><th>Purpose</th><td>Checking for and downloading new versions</td></tr>
@@ -491,7 +491,7 @@
       </table>
       <h4 data-app-priv>D. AI Checkup アプリ</h4>
       <p>AI Checkup では会員登録やログインを求めず、AI の使用量、アカウント情報、会話の内容を当社に送信しません。使用量は、お使いのコンピュータにインストールされている各 AI 企業の公式プログラムに問い合わせて表示し、その際、当該プログラムが各企業と通信します。</p>
-      <p>セッションごとの使用量と推定金額を表示するため、お使いのコンピュータに保存されている Claude Code と Codex の使用記録ファイルを読み取ります。セッションのタイトル、作業フォルダのパス、使用したモデル、トークン数など、計算に必要な一部の情報は、お使いのコンピュータにのみ保存します。Gemini のログインが解除されているかを確認するため、Antigravity の最近の実行記録も読み取ります。これらの情報は当社に送信しません。パスワードや認証トークンを保管するファイルは開かず、記録からそのような値を探して保存することもありません。</p>
+      <p>セッションごとの使用量と推定金額を表示するため、お使いのコンピュータに保存されている Claude Code と Codex の使用記録ファイルを読み取ります。セッションのタイトル、作業フォルダのパス、使用したモデル、トークン数など、計算に必要な一部の情報は、お使いのコンピュータに保存します。複数のコンピュータのセッションをまとめて表示する機能を有効にすると、コンピュータ名、セッションのタイトルと番号、作業フォルダの名前、使用したモデル、使用時刻、トークン数を、お客様が選んだ共有フォルダにも保存します。そのフォルダが iCloud Drive などのクラウドサービスにある場合は、そのサービスにも保管されます。この機能は初期設定ではオフで、オフにすると、このコンピュータが保存したファイルを共有フォルダから削除します。Gemini のログインが解除されているかを確認するため、Antigravity の最近の実行記録も読み取ります。これらの情報は当社に送信しません。パスワードや認証トークンを保管するファイルは開かず、記録からそのような値を探して保存することもありません。</p>
       <p>Mac 版・Windows 版アプリは、新しいバージョンがあるか確認するため、通常は1日1回、当社ホームページに接続します。確認できなかったときやアプリを再起動したときは、それ以上接続することがあります。自動確認(「새 버전 자동 확인」)は初期状態でオンになっており、設定で更新の確認(「업데이트 확인」)を選んだときも確認します。このとき、グローバル IP アドレスなどの接続情報が、ホームページを提供する GitHub, Inc.(米国)に送信されます。AI の使用量、インストール済みのアプリのバージョン、コンピュータの詳しい情報、利用履歴は送信しません。Mac 版か Windows 版かは接続先のアドレスで区別されます。新しいバージョンをダウンロードするときも、インストーラは GitHub から取得します。</p>
       <table>
         <tr><th>利用目的</th><td>新しいバージョンの確認とダウンロード</td></tr>
@@ -665,7 +665,7 @@
       </table>
       <h4 data-app-priv>（四）AI Checkup 应用</h4>
       <p>AI Checkup 不要求注册账户或登录，也不会将 AI 使用量、账户信息或对话内容发送给公司。使用量通过询问您电脑上已安装的各 AI 公司官方程序获得，此时该程序会与其所属公司通信。</p>
-      <p>为显示各会话的使用量和预估金额，应用会读取您电脑上保存的 Claude Code 和 Codex 使用记录文件。会话标题、工作文件夹路径、所用模型、令牌数等计算所需的部分信息仅保存在您的电脑上。为判断 Gemini 是否已退出登录，应用还会读取 Antigravity 最近的运行记录。上述信息不会发送给公司。应用不会打开存放密码或身份验证令牌的文件，也不会从记录中查找并保存此类内容。</p>
+      <p>为显示各会话的使用量和预估金额，应用会读取您电脑上保存的 Claude Code 和 Codex 使用记录文件。会话标题、工作文件夹路径、所用模型、令牌数等计算所需的部分信息保存在您的电脑上。如果您开启合并多台电脑会话的功能，应用还会将电脑名称、会话标题和编号、工作文件夹名称、所用模型、使用时间和令牌数保存到您选择的共享文件夹中。如果该文件夹位于 iCloud Drive 等云服务中，该服务也会保存这些文件。此功能默认关闭；关闭后，应用会从共享文件夹中删除此电脑保存的文件。为判断 Gemini 是否已退出登录，应用还会读取 Antigravity 最近的运行记录。上述信息不会发送给公司。应用不会打开存放密码或身份验证令牌的文件，也不会从记录中查找并保存此类内容。</p>
       <p>Mac 版和 Windows 版应用为检查是否有新版本，通常每天访问一次公司官网。检查失败或重新启动应用时，访问次数可能更多。自动检查（“새 버전 자동 확인”）默认开启；在设置中选择检查更新（“업데이트 확인”）时也会检查。此时，公网 IP 地址等访问信息会发送给提供官网服务的 GitHub, Inc.（美国）。应用不会发送 AI 使用量、已安装的应用版本、电脑的详细信息或使用记录。通过访问地址可以区分是 Mac 版还是 Windows 版。下载新版本时，安装程序同样从 GitHub 获取。</p>
       <table>
         <tr><th>使用目的</th><td>检查和下载新版本</td></tr>
