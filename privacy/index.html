@@ -79,7 +79,7 @@
 
     <!-- ===================== 한국어 ===================== -->
     <article id="ko" lang="ko" data-lang-block="ko">
-      <p class="meta">시행일: 2026년 12월 23일 (2026년 12월 7일 제정, 2026년 12월 16일 개정, 2026년 12월 20일 개정, 2026년 12월 22일 개정, 2026년 12월 23일 개정)</p>
+      <p class="meta">시행일: 2026년 12월 23일 (2026년 12월 7일 제정, 2026년 12월 16일 개정, 2026년 12월 20일 개정, 2026년 12월 22일 개정, 2026년 12월 23일 개정, 2026년 12월 30일부터 적용되는 개정 포함)</p>
       <p>AlterPictures(이하 "회사")는 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고 관련 고충을 신속하게 처리하기 위하여 다음과 같이 개인정보 처리방침을 둡니다. 이 방침은 회사 홈페이지(alterpictures.co.kr), AlterPictures Metadata 앱의 라이선스 서버, AlterPictures DriveCheckup 앱에 적용됩니다.</p>
 
       <h3>1. 처리하는 개인정보 항목과 수집 방법</h3>
@@ -88,12 +88,32 @@
         <tr><th>구분</th><th>항목</th><th>수집 방법</th></tr>
         <tr><td>무료 체험</td><td>기기 식별값(해시)</td><td>체험을 시작하거나 확인할 때 앱이 자동으로 전송</td></tr>
         <tr><td>정식 키 등록·인증</td><td>기기 식별값(해시), 컴퓨터 이름과 Mac 기종, 라이선스 키, 구매자 이메일</td><td>정식 키를 등록하거나 인증을 갱신할 때 앱이 자동으로 전송</td></tr>
-        <tr><td>업데이트 확인</td><td>앱 빌드 번호</td><td>앱이 새 버전을 확인할 때 전송(서버에 저장하지 않음)</td></tr>
+        <tr><td>업데이트 확인</td><td>앱 빌드 번호, 정식 키의 업데이트 기간 종료일</td><td>앱이 새 버전을 확인할 때 전송(서버에 저장하지 않음)</td></tr>
         <tr><td>정식 키 발급</td><td>구매자 이름, 이메일, 라이선스 키</td><td>구매 시 이용자가 알려 준 정보를 회사가 입력</td></tr>
         <tr><td>구매자 계정</td><td>이메일(로그인 아이디), 비밀번호</td><td>이용자가 앱 또는 구매자 페이지에서 직접 설정</td></tr>
         <tr><td>자동 생성 기록</td><td>인증·기기 등록·연결 해제 기록, 로그인 세션, 로그인 실패 횟수, 안내 메일 발송 기록</td><td>서비스 이용 과정에서 자동 생성</td></tr>
       </table>
       <p>비밀번호는 복원할 수 없는 암호화 값(해시)으로만 저장하며, 라이선스 키는 해시와 암호화된 형태로 저장합니다. 앱은 촬영 파일이나 그 메타데이터를 서버로 보내지 않습니다. 회사의 라이선스 데이터베이스에는 IP 주소를 저장하지 않으나, 서버 운영을 맡은 Cloudflare가 서비스 보안을 위해 접속 정보를 처리할 수 있습니다.</p>
+      <p>AlterPictures Metadata 앱은 새 버전이 있는지 회사의 라이선스 서버(Cloudflare)에 확인합니다. 새 버전을 앱에서 바로 받을 수 있는 경우, 업데이트 창에서 "받아서 설치"를 누르면 GitHub, Inc.(미국)에서 업데이트 파일을 받습니다. 이때 공인 IP 주소와 앱 이름, 앱 빌드 번호, macOS 시스템 버전 정보, 언어 설정이 GitHub에 전달됩니다. 이용자가 누르기 전에는 앱이 GitHub에 접속하지 않으며, 기기 식별값, 컴퓨터 이름, 라이선스 키, 이메일, 촬영 파일과 그 메타데이터는 GitHub에 보내지 않습니다. 홈페이지에서 설치 파일을 직접 받을 때도 GitHub에 접속합니다.</p>
+      <table>
+        <tr><th>이용 목적</th><td>새 버전 다운로드</td></tr>
+        <tr><th>이전받는 자 (연락처)</th><td>GitHub, Inc. (미국, <a href="https://support.github.com/contact/privacy" target="_blank" rel="noopener">https://support.github.com/contact/privacy</a>)</td></tr>
+        <tr><th>이전 국가</th><td>미국</td></tr>
+        <tr><th>이전 항목</th><td>공인 IP 주소, 앱 이름, 앱 빌드 번호, macOS 시스템 버전 정보, 언어 설정 등 접속 정보</td></tr>
+        <tr><th>이전 시기와 방법</th><td>업데이트 창에서 "받아서 설치"를 누르거나 실패한 뒤 "다시 시도"를 누를 때 인터넷(암호화 통신)으로 전송</td></tr>
+        <tr><th>보유 기간</th><td>GitHub 방침에 따름 (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>)</td></tr>
+        <tr><th>거부 방법</th><td>"나중에"를 누르면 업데이트 파일을 받지 않으며, GitHub에 정보가 전달되지 않습니다. 지금 쓰는 버전은 그대로 쓸 수 있습니다.</td></tr>
+      </table>
+      <p>앱에서 정식 키를 등록하면서 이메일을 입력하면, 메일을 받을 수 있는 주소인지 확인하기 위해 이메일의 @ 뒷부분(도메인, 예: naver.com)을 Cloudflare, Inc.(미국)의 공개 DNS 서비스에 보냅니다. 여기서 확인하지 못하면 Google LLC(미국)의 공개 DNS 서비스에 보냅니다. 이때 공인 IP 주소, 앱 이름, 앱 빌드 번호, macOS 시스템 버전 정보, 언어 설정 등 접속 정보도 함께 전달됩니다. 이메일의 @ 앞부분, 비밀번호, 라이선스 키는 이 서비스에 보내지 않습니다.</p>
+      <table>
+        <tr><th>이용 목적</th><td>입력한 이메일 도메인이 메일을 받을 수 있는지 확인</td></tr>
+        <tr><th>이전받는 자 (연락처)</th><td>Cloudflare, Inc. (미국, privacyquestions@cloudflare.com), Google LLC (미국, <a href="https://support.google.com/policies/contact/general_privacy_form" target="_blank" rel="noopener">https://support.google.com/policies/contact/general_privacy_form</a>)</td></tr>
+        <tr><th>이전 국가</th><td>미국과 확인에 쓰인 Cloudflare·Google 서버가 있는 국가</td></tr>
+        <tr><th>이전 항목</th><td>이메일 도메인, 공인 IP 주소, 앱 이름, 앱 빌드 번호, macOS 시스템 버전 정보, 언어 설정 등 접속 정보</td></tr>
+        <tr><th>이전 시기와 방법</th><td>라이선스 창의 이메일 칸에 주소를 다 입력했을 때(등록 단추를 누르기 전에도 전송)와 확인이 끝나지 않은 채 "정식 키 등록"을 누를 때 인터넷(암호화 통신)으로 전송</td></tr>
+        <tr><th>보유 기간</th><td>각 회사의 방침에 따름 (Cloudflare: <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/" target="_blank" rel="noopener">https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/</a>, Google: <a href="https://developers.google.com/speed/public-dns/privacy" target="_blank" rel="noopener">https://developers.google.com/speed/public-dns/privacy</a>)</td></tr>
+        <tr><th>거부 방법</th><td>이메일을 입력하지 않으면 전달되지 않습니다. 다만 이메일 입력이 필요한 정식 키 등록은 할 수 없습니다. 무료 체험은 이메일 없이 쓸 수 있습니다.</td></tr>
+      </table>
       <h4>나. 홈페이지 문의 양식</h4>
       <table class="cols">
         <tr><th>구분</th><th>항목</th></tr>
@@ -182,6 +202,8 @@
       </table>
       <p>국외 이전을 원하지 않으시면 회사에 알려 주십시오. 다만 라이선스 서버는 국외 이전 없이 운영할 수 없으므로 이 경우 정식 키 등록·인증과 무료 체험을 이용할 수 없습니다. 홈페이지 양식의 국외 이전에 동의하지 않으시면 양식을 보낼 수 없습니다. 이 경우 alterpictures@naver.com으로 직접 메일을 보내시면 Web3Creative와 그 재수탁자로 이전되지 않고 문의하실 수 있습니다. 국외 이전 동의는 언제든 철회할 수 있으며, 이미 보내신 내용의 삭제는 6항에 따라 요청하실 수 있습니다.</p>
 
+      <p>AlterPictures Metadata 앱에서 "받아서 설치"를 눌러 새 버전을 받을 때 공인 IP 주소 등 접속 정보가 GitHub, Inc.(미국)로 전달되는 것도 국외 이전에 해당합니다. 자세한 내용은 1-가(AlterPictures Metadata 앱과 라이선스 서버)에 적었습니다.</p>
+      <p>AlterPictures Metadata 앱에서 이메일을 입력할 때 이메일 도메인과 접속 정보가 Cloudflare, Inc.(미국)와 Google LLC(미국)의 공개 DNS 서비스로 전달되는 것도 국외 이전에 해당합니다. 자세한 내용은 1-가에 적었습니다.</p>
       <p>DriveCheckup 맥용·윈도우용 앱이 업데이트를 확인하거나 새 버전을 받을 때 공인 IP 주소 등 접속 정보가 GitHub, Inc.(미국)로 전달되는 것도 국외 이전에 해당합니다. 이전받는 자와 연락처, 이전 국가, 이전 항목, 이전 시기와 방법, 보유 기간, 거부 방법은 1-다(DriveCheckup 앱)에 적었습니다.</p>
 
       <h3>6. 이용자의 권리와 행사 방법</h3>
@@ -210,14 +232,14 @@
       </ul>
 
       <h3>11. 처리방침의 변경</h3>
-      <p>이 처리방침은 2026년 12월 23일부터 적용됩니다(2026년 12월 7일 제정, 2026년 12월 16일 개정: 양식 전달 서비스의 재위탁·국외 이전·보관 기간, 회사 메일함 보관 기간, 국외 이전 별도 동의, 양식 항목 이름, 사업장 주소 보완, 2026년 12월 20일 개정: Drive Checkup 앱과 홈페이지 다운로드 횟수 집계 추가, 2026년 12월 22일 개정: DriveCheckup 맥용·윈도우용 앱의 새 버전 확인 추가, 2026년 12월 23일 개정: DriveCheckup 맥용 앱이 맥에 저장하는 검사 기록 설명 추가). 2026년 12월 20일 개정은 기존의 처리 방식을 바꾸지 않고 새로 공개하는 Drive Checkup 앱의 내용을 더하는 것이어서 알린 날부터 바로 적용합니다. 다운로드 횟수 집계는 누가 받았는지 알 수 있는 정보를 저장하지 않는 통계여서 함께 바로 적용합니다. 2026년 12월 22일 개정은 DriveCheckup 맥용·윈도우용 앱에 새로 생긴 새 버전 확인 기능의 접속 정보 전달을 더하는 것입니다. 이 기능을 쓰는 앱 버전을 공개하는 날 함께 알리고 그날부터 적용합니다. 2026년 12월 23일 개정은 회사로 전달되는 정보가 바뀌지 않는 설명을 더하는 것이어서 알린 날부터 바로 적용합니다. 앞으로 처리 방식 자체가 바뀌는 경우에는 시행 7일 전(이용자에게 불리한 변경은 30일 전)부터 이 페이지에 알립니다.</p>
+      <p>이 처리방침은 2026년 12월 23일부터 적용됩니다(2026년 12월 7일 제정, 2026년 12월 16일 개정: 양식 전달 서비스의 재위탁·국외 이전·보관 기간, 회사 메일함 보관 기간, 국외 이전 별도 동의, 양식 항목 이름, 사업장 주소 보완, 2026년 12월 20일 개정: Drive Checkup 앱과 홈페이지 다운로드 횟수 집계 추가, 2026년 12월 22일 개정: DriveCheckup 맥용·윈도우용 앱의 새 버전 확인 추가, 2026년 12월 23일 개정: DriveCheckup 맥용 앱이 맥에 저장하는 검사 기록 설명 추가와 AlterPictures Metadata 앱의 업데이트 확인 항목·이메일 주소 확인 설명 보완, 2026년 12월 30일 개정: AlterPictures Metadata 앱의 업데이트 파일 다운로드 추가). 2026년 12월 20일 개정은 기존의 처리 방식을 바꾸지 않고 새로 공개하는 Drive Checkup 앱의 내용을 더하는 것이어서 알린 날부터 바로 적용합니다. 다운로드 횟수 집계는 누가 받았는지 알 수 있는 정보를 저장하지 않는 통계여서 함께 바로 적용합니다. 2026년 12월 22일 개정은 DriveCheckup 맥용·윈도우용 앱에 새로 생긴 새 버전 확인 기능의 접속 정보 전달을 더하는 것입니다. 이 기능을 쓰는 앱 버전을 공개하는 날 함께 알리고 그날부터 적용합니다. 2026년 12월 23일 개정은 회사로 전달되는 정보가 바뀌지 않는 설명을 더하는 것이어서 알린 날부터 바로 적용합니다. 2026년 12월 30일 개정은 AlterPictures Metadata 앱에서 업데이트 파일을 받을 때의 접속 정보 전달을 더하는 것으로, 2026년 12월 23일에 미리 알리고 2026년 12월 30일부터 적용합니다. 앱에서 바로 받는 기능은 그날 이후에 켭니다. 앞으로 처리 방식 자체가 바뀌는 경우에는 시행 7일 전(이용자에게 불리한 변경은 30일 전)부터 이 페이지에 알립니다.</p>
     </article>
 
     <hr class="lang-sep">
 
     <!-- ===================== English ===================== -->
     <article id="en" lang="en" data-lang-block="en">
-      <p class="meta">Effective date: December 23, 2026 (first published December 7, 2026; revised December 16, 2026; revised December 20, 2026; revised December 22, 2026; revised December 23, 2026)</p>
+      <p class="meta">Effective date: December 23, 2026 (first published December 7, 2026; revised December 16, 2026; revised December 20, 2026; revised December 22, 2026; revised December 23, 2026; includes a revision effective December 30, 2026)</p>
       <p>AlterPictures ("we") maintains this privacy policy under the Personal Information Protection Act of the Republic of Korea to protect your personal information and handle related requests promptly. This policy applies to our website (alterpictures.co.kr), the license server for the AlterPictures Metadata app, and the AlterPictures DriveCheckup app. This English version is provided for reference only. If it differs from the Korean version, the Korean version prevails.</p>
 
       <h3>1. Information We Process and How We Collect It</h3>
@@ -226,12 +248,32 @@
         <tr><th>Purpose</th><th>Items</th><th>How collected</th></tr>
         <tr><td>Free trial</td><td>Device identifier (hash)</td><td>Sent automatically by the App when you start or check the trial</td></tr>
         <tr><td>License registration and verification</td><td>Device identifier (hash), computer name and Mac model, license key, buyer email</td><td>Sent automatically by the App when you register a key or renew verification</td></tr>
-        <tr><td>Update check</td><td>App build number</td><td>Sent when the App checks for new versions (not stored on the server)</td></tr>
+        <tr><td>Update check</td><td>App build number, end date of the update period for a full license key</td><td>Sent when the App checks for new versions (not stored on the server)</td></tr>
         <tr><td>License key issuance</td><td>Buyer name, email address, license key</td><td>Entered by us from the information you give at purchase</td></tr>
         <tr><td>Buyer account</td><td>Email (login ID), password</td><td>Set by you in the App or on the buyer page</td></tr>
         <tr><td>Automatically generated records</td><td>Records of verification, device registration and release; login sessions; failed login count; license email delivery records</td><td>Generated while you use the service</td></tr>
       </table>
       <p>Passwords are stored only as irreversible hashes, and license keys are stored only in hashed and encrypted form. The App does not send camera files or their metadata to the server. Our license database does not store IP addresses, but Cloudflare, which operates the server for us, may process connection information for security.</p>
+      <p>The AlterPictures Metadata app checks our license server (Cloudflare) for new versions. When a new version can be downloaded in the app, choosing "받아서 설치" (Download and Install) in the update window downloads the update file from GitHub, Inc. (United States). Your public IP address, the app name, app build number, macOS system version information, and language setting are then sent to GitHub. The app does not connect to GitHub until you choose this, and it does not send GitHub your device identifier, computer name, license key, email address, camera files, or their metadata. Downloading the installer from our website also connects to GitHub.</p>
+      <table>
+        <tr><th>Purpose</th><td>Downloading a new version</td></tr>
+        <tr><th>Recipient (contact)</th><td>GitHub, Inc. (United States, <a href="https://support.github.com/contact/privacy" target="_blank" rel="noopener">https://support.github.com/contact/privacy</a>)</td></tr>
+        <tr><th>Country</th><td>United States</td></tr>
+        <tr><th>Items</th><td>Connection information such as your public IP address, app name, app build number, macOS system version information, and language setting</td></tr>
+        <tr><th>When and how</th><td>Sent over the internet (encrypted) when you choose "받아서 설치" (Download and Install) in the update window, or "다시 시도" (Try Again) after a failed attempt</td></tr>
+        <tr><th>Retention</th><td>Determined by GitHub's policy (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>)</td></tr>
+        <tr><th>How to opt out</th><td>If you choose "나중에" (Later), the update file is not downloaded and nothing is sent to GitHub. You can keep using your current version.</td></tr>
+      </table>
+      <p>When you enter an email address while registering a license key in the app, the part after the @ (the domain, for example naver.com) is sent to the public DNS service of Cloudflare, Inc. (United States) to check whether the address can receive email. If this cannot be confirmed there, it is sent to the public DNS service of Google LLC (United States). Connection information such as your public IP address, the app name, app build number, macOS system version information, and language setting is sent with it. The part of the email address before the @, your password, and your license key are not sent to these services.</p>
+      <table>
+        <tr><th>Purpose</th><td>Checking whether the domain of the email address you entered can receive email</td></tr>
+        <tr><th>Recipient (contact)</th><td>Cloudflare, Inc. (United States, privacyquestions@cloudflare.com); Google LLC (United States, <a href="https://support.google.com/policies/contact/general_privacy_form" target="_blank" rel="noopener">https://support.google.com/policies/contact/general_privacy_form</a>)</td></tr>
+        <tr><th>Country</th><td>United States and the countries where the Cloudflare or Google servers used for the check are located</td></tr>
+        <tr><th>Items</th><td>Email domain and connection information such as your public IP address, app name, app build number, macOS system version information, and language setting</td></tr>
+        <tr><th>When and how</th><td>Sent over the internet (encrypted) when you finish typing an address in the email field of the license window (even before you press the register button), and when you press "정식 키 등록" (Register License Key) before the check has finished</td></tr>
+        <tr><th>Retention</th><td>Determined by each company's policy (Cloudflare: <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/" target="_blank" rel="noopener">https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/</a>; Google: <a href="https://developers.google.com/speed/public-dns/privacy" target="_blank" rel="noopener">https://developers.google.com/speed/public-dns/privacy</a>)</td></tr>
+        <tr><th>How to opt out</th><td>Nothing is sent if you do not enter an email address. However, you cannot complete a license key registration that requires an email address. The free trial does not require an email address.</td></tr>
+      </table>
       <h4>B. Website forms</h4>
       <table class="cols">
         <tr><th>Form</th><th>Items</th></tr>
@@ -320,6 +362,8 @@
       </table>
       <p>If you do not want your information transferred abroad, please let us know. Because the license server cannot operate without this transfer, you will then be unable to use license registration, verification, or the free trial. If you do not consent to the overseas transfer for the website forms, you cannot submit them; instead, you can email alterpictures@naver.com directly, and your information will not be transferred to Web3Creative or its sub-processors. You may withdraw your consent to the overseas transfer at any time and request deletion of what you have already sent as described in Section 6.</p>
 
+      <p>When you choose "받아서 설치" (Download and Install) in the AlterPictures Metadata app to download a new version, connection information such as your public IP address is sent to GitHub, Inc. (US). This is also a transfer outside Korea. Details are set out in 1-A (AlterPictures Metadata app and license server).</p>
+      <p>When you enter an email address in the AlterPictures Metadata app, the email domain and connection information are sent to the public DNS services of Cloudflare, Inc. (US) and Google LLC (US). This is also a transfer outside Korea. Details are set out in 1-A.</p>
       <p>When the DriveCheckup Mac or Windows app checks for updates or downloads a new version, connection information such as your public IP address is sent to GitHub, Inc. (US). This is also a transfer outside Korea. The recipient and contact, country, items, when and how, retention, and how to opt out are set out in 1-C (DriveCheckup app).</p>
 
       <h3>6. Your Rights</h3>
@@ -342,14 +386,14 @@
       <p>You may also contact the Korean authorities below about privacy infringements: Personal Information Infringement Report Center (118, privacy.kisa.or.kr), Personal Information Dispute Mediation Committee (1833-6972, www.kopico.go.kr), Supreme Prosecutors' Office (1301), Korean National Police Agency Cyber Bureau (182, ecrm.police.go.kr).</p>
 
       <h3>11. Changes</h3>
-      <p>This policy takes effect on December 23, 2026 (first published December 7, 2026; revised December 16, 2026 to add the form delivery service's sub-processors, overseas transfers and retention period, the retention period for our mailbox, separate consent to overseas transfer, aligned form item names, and our business address; revised December 20, 2026 to add the Drive Checkup app and website download counts; revised December 22, 2026 to add the update check in the DriveCheckup Mac and Windows apps; revised December 23, 2026 to describe the scan records the DriveCheckup Mac app saves on your Mac). Because the December 20, 2026 revision does not change our existing practices and only adds information about the newly released Drive Checkup app, it applies from the day it is published. Download counts also apply from the same day, because they are statistics that do not store any information identifying who downloaded an app. The December 22, 2026 revision adds the connection information sent by the new update check in the DriveCheckup Mac and Windows apps. It is announced on the day the app version with this feature is released and applies from that day. The December 23, 2026 revision only adds an explanation and does not change what is sent to us, so it applies from the day it is published. If our practices themselves change in the future, we will announce the change on this page at least 7 days before it takes effect (30 days for changes unfavorable to users).</p>
+      <p>This policy takes effect on December 23, 2026 (first published December 7, 2026; revised December 16, 2026 to add the form delivery service's sub-processors, overseas transfers and retention period, the retention period for our mailbox, separate consent to overseas transfer, aligned form item names, and our business address; revised December 20, 2026 to add the Drive Checkup app and website download counts; revised December 22, 2026 to add the update check in the DriveCheckup Mac and Windows apps; revised December 23, 2026 to describe the scan records the DriveCheckup Mac app saves on your Mac and to complete the description of the update check items and email address check in the AlterPictures Metadata app; revised December 30, 2026 to add update file downloads in the AlterPictures Metadata app). Because the December 20, 2026 revision does not change our existing practices and only adds information about the newly released Drive Checkup app, it applies from the day it is published. Download counts also apply from the same day, because they are statistics that do not store any information identifying who downloaded an app. The December 22, 2026 revision adds the connection information sent by the new update check in the DriveCheckup Mac and Windows apps. It is announced on the day the app version with this feature is released and applies from that day. The December 23, 2026 revision only adds an explanation and does not change what is sent to us, so it applies from the day it is published. The December 30, 2026 revision adds the connection information sent when you download an update file in the AlterPictures Metadata app. It is announced in advance on December 23, 2026 and applies from December 30, 2026. In-app downloading will be turned on no earlier than that day. If our practices themselves change in the future, we will announce the change on this page at least 7 days before it takes effect (30 days for changes unfavorable to users).</p>
     </article>
 
     <hr class="lang-sep">
 
     <!-- ===================== 日本語 ===================== -->
     <article id="ja" lang="ja" data-lang-block="ja">
-      <p class="meta">施行日:2026年12月23日(2026年12月7日制定、2026年12月16日改定、2026年12月20日改定、2026年12月22日改定、2026年12月23日改定)</p>
+      <p class="meta">施行日:2026年12月23日(2026年12月7日制定、2026年12月16日改定、2026年12月20日改定、2026年12月22日改定、2026年12月23日改定、2026年12月30日から適用される改定を含む)</p>
       <p>AlterPictures(以下「当社」)は、韓国の個人情報保護法(개인정보 보호법)に基づき、利用者の個人情報を保護し、関連するご相談や苦情に迅速に対応するため、以下のとおり個人情報保護方針を定めます。本方針は、当社ホームページ(alterpictures.co.kr)、AlterPictures Metadata アプリのライセンスサーバー、および AlterPictures DriveCheckup アプリに適用されます。本方針の日本語版は参考訳であり、韓国語版と内容が異なる場合は韓国語版が優先します。</p>
 
       <h3>1. 取り扱う個人情報の項目と収集方法</h3>
@@ -358,12 +402,32 @@
         <tr><th>区分</th><th>項目</th><th>収集方法</th></tr>
         <tr><td>無料体験</td><td>デバイス識別値(ハッシュ)</td><td>体験の開始時・確認時にアプリが自動で送信</td></tr>
         <tr><td>製品版キーの登録・認証</td><td>デバイス識別値(ハッシュ)、コンピュータ名と Mac の機種、ライセンスキー、購入者のメールアドレス</td><td>製品版キーの登録時・認証の更新時にアプリが自動で送信</td></tr>
-        <tr><td>アップデートの確認</td><td>アプリのビルド番号</td><td>アプリが新しいバージョンを確認する際に送信(サーバーには保存しません)</td></tr>
+        <tr><td>アップデートの確認</td><td>アプリのビルド番号、製品版キーのアップデート期間の終了日</td><td>アプリが新しいバージョンを確認する際に送信(サーバーには保存しません)</td></tr>
         <tr><td>製品版キーの発行</td><td>購入者の氏名、メールアドレス、ライセンスキー</td><td>購入時に利用者からお知らせいただいた情報を当社が入力</td></tr>
         <tr><td>購入者アカウント</td><td>メールアドレス(ログインID)、パスワード</td><td>利用者がアプリまたは購入者ページで自ら設定</td></tr>
         <tr><td>自動生成される記録</td><td>認証・デバイス登録・登録解除の記録、ログインセッション、ログイン失敗回数、案内メールの送信記録</td><td>サービスの利用過程で自動生成</td></tr>
       </table>
       <p>パスワードは復元できない暗号化値(ハッシュ)としてのみ保存し、ライセンスキーはハッシュ化および暗号化した形で保存します。アプリは撮影ファイルやそのメタデータをサーバーに送信しません。当社のライセンスデータベースには IP アドレスを保存しませんが、サーバーの運用を担う Cloudflare がサービスのセキュリティのために接続情報を処理する場合があります。</p>
+      <p>AlterPictures Metadata アプリは、新しいバージョンがあるかを当社のライセンスサーバー(Cloudflare)に確認します。新しいバージョンをアプリ内でダウンロードできる場合、アップデート画面で「받아서 설치」(ダウンロードしてインストール)を押すと、GitHub, Inc.(米国)からアップデートファイルをダウンロードします。このとき、グローバル IP アドレス、アプリ名、アプリのビルド番号、macOS のシステムバージョン情報、言語設定が GitHub に送信されます。利用者が押すまでアプリが GitHub に接続することはなく、デバイス識別値、コンピュータ名、ライセンスキー、メールアドレス、撮影ファイルとそのメタデータは GitHub に送信しません。ホームページからインストーラを直接ダウンロードするときも GitHub に接続します。</p>
+      <table>
+        <tr><th>利用目的</th><td>新しいバージョンのダウンロード</td></tr>
+        <tr><th>移転先(連絡先)</th><td>GitHub, Inc.(米国、<a href="https://support.github.com/contact/privacy" target="_blank" rel="noopener">https://support.github.com/contact/privacy</a>)</td></tr>
+        <tr><th>移転先の国</th><td>米国</td></tr>
+        <tr><th>移転する項目</th><td>グローバル IP アドレス、アプリ名、アプリのビルド番号、macOS のシステムバージョン情報、言語設定などの接続情報</td></tr>
+        <tr><th>移転の時期と方法</th><td>アップデート画面で「받아서 설치」(ダウンロードしてインストール)を押したとき、または失敗後に「다시 시도」(再試行)を押したときに、インターネット(暗号化通信)で送信</td></tr>
+        <tr><th>保有期間</th><td>GitHub の方針に従います(<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>)</td></tr>
+        <tr><th>拒否する方法</th><td>「나중에」(後で)を押すとアップデートファイルはダウンロードされず、GitHub に情報は送信されません。現在のバージョンはそのままご利用いただけます。</td></tr>
+      </table>
+      <p>アプリで製品版キーを登録する際にメールアドレスを入力すると、メールを受信できるアドレスかを確認するため、メールアドレスの @ より後ろの部分(ドメイン、例:naver.com)を Cloudflare, Inc.(米国)の公開 DNS サービスに送信します。そこで確認できない場合は、Google LLC(米国)の公開 DNS サービスに送信します。このとき、グローバル IP アドレス、アプリ名、アプリのビルド番号、macOS のシステムバージョン情報、言語設定などの接続情報も送信されます。メールアドレスの @ より前の部分、パスワード、ライセンスキーはこれらのサービスに送信しません。</p>
+      <table>
+        <tr><th>利用目的</th><td>入力されたメールアドレスのドメインがメールを受信できるかの確認</td></tr>
+        <tr><th>移転先(連絡先)</th><td>Cloudflare, Inc.(米国、privacyquestions@cloudflare.com)、Google LLC(米国、<a href="https://support.google.com/policies/contact/general_privacy_form" target="_blank" rel="noopener">https://support.google.com/policies/contact/general_privacy_form</a>)</td></tr>
+        <tr><th>移転先の国</th><td>米国、および確認に使われた Cloudflare・Google のサーバーがある国</td></tr>
+        <tr><th>移転する項目</th><td>メールアドレスのドメイン、グローバル IP アドレス、アプリ名、アプリのビルド番号、macOS のシステムバージョン情報、言語設定などの接続情報</td></tr>
+        <tr><th>移転の時期と方法</th><td>ライセンス画面のメールアドレス欄に入力し終えたとき(登録ボタンを押す前でも送信)、および確認が終わらないまま「정식 키 등록」(製品版キーを登録)を押したときに、インターネット(暗号化通信)で送信</td></tr>
+        <tr><th>保有期間</th><td>各社の方針に従います(Cloudflare:<a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/" target="_blank" rel="noopener">https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/</a>、Google:<a href="https://developers.google.com/speed/public-dns/privacy" target="_blank" rel="noopener">https://developers.google.com/speed/public-dns/privacy</a>)</td></tr>
+        <tr><th>拒否する方法</th><td>メールアドレスを入力しなければ送信されません。ただし、メールアドレスの入力が必要な製品版キーの登録はできません。無料体験はメールアドレスなしでご利用いただけます。</td></tr>
+      </table>
       <h4>B. ホームページのお問い合わせフォーム</h4>
       <table class="cols">
         <tr><th>区分</th><th>項目</th></tr>
@@ -452,6 +516,8 @@
       </table>
       <p>国外への移転を希望されない場合は、当社までお知らせください。ただし、ライセンスサーバーは国外移転なしには運用できないため、その場合は製品版キーの登録・認証と無料体験をご利用いただけません。ホームページのフォームの国外移転に同意されない場合、フォームは送信できません。その場合は alterpictures@naver.com へ直接メールをお送りいただければ、Web3Creative およびその再受託者への移転なしでお問い合わせいただけます。国外移転への同意はいつでも撤回でき、すでに送信された内容の削除は第6項に従ってご請求いただけます。</p>
 
+      <p>AlterPictures Metadata アプリで「받아서 설치」(ダウンロードしてインストール)を押して新しいバージョンをダウンロードする際に、グローバル IP アドレスなどの接続情報が GitHub, Inc.(米国)に送られることも国外移転にあたります。詳しくは 1-A(AlterPictures Metadata アプリとライセンスサーバー)に記載しています。</p>
+      <p>AlterPictures Metadata アプリでメールアドレスを入力する際に、メールアドレスのドメインと接続情報が Cloudflare, Inc.(米国)と Google LLC(米国)の公開 DNS サービスに送られることも国外移転にあたります。詳しくは 1-A に記載しています。</p>
       <p>DriveCheckup の Mac 版・Windows 版アプリがアップデートを確認する際や新しいバージョンをダウンロードする際に、グローバル IP アドレスなどの接続情報が GitHub, Inc.(米国)に送られることも国外移転にあたります。移転先と連絡先、移転先の国、移転する項目、移転の時期と方法、保有期間、拒否する方法は 1-C(DriveCheckup アプリ)に記載しています。</p>
 
       <h3>6. 利用者の権利と行使方法</h3>
@@ -480,14 +546,14 @@
       </ul>
 
       <h3>11. 本方針の変更</h3>
-      <p>本方針は2026年12月23日から適用されます(2026年12月7日制定、2026年12月16日改定:フォーム転送サービスの再委託・国外移転・保有期間、当社メールボックスの保有期間、国外移転への別途同意、フォーム項目名、事業所所在地を補足、2026年12月20日改定:Drive Checkup アプリとホームページのダウンロード回数の集計を追加、2026年12月22日改定:DriveCheckup Mac 版・Windows 版アプリの新しいバージョンの確認を追加、2026年12月23日改定:DriveCheckup Mac 版アプリが Mac に保存する検査記録の説明を追加)。2026年12月20日の改定は、既存の取り扱いの方法を変更するものではなく、新たに公開する Drive Checkup アプリに関する内容を追加するものであるため、公開した日から適用します。ダウンロード回数の集計も、ダウンロードした方を特定できる情報を保存しない統計であるため、同じ日から適用します。2026年12月22日の改定は、DriveCheckup Mac 版・Windows 版アプリに新たに加わった新しいバージョンの確認機能による接続情報の送信を追加するものです。この機能を備えたアプリのバージョンを公開する日にお知らせし、その日から適用します。2026年12月23日の改定は、当社に送信される情報を変更しない説明の追加であるため、公開した日から適用します。今後、取り扱いの方法そのものを変更する場合は、施行の7日前(利用者に不利な変更の場合は30日前)から本ページでお知らせします。</p>
+      <p>本方針は2026年12月23日から適用されます(2026年12月7日制定、2026年12月16日改定:フォーム転送サービスの再委託・国外移転・保有期間、当社メールボックスの保有期間、国外移転への別途同意、フォーム項目名、事業所所在地を補足、2026年12月20日改定:Drive Checkup アプリとホームページのダウンロード回数の集計を追加、2026年12月22日改定:DriveCheckup Mac 版・Windows 版アプリの新しいバージョンの確認を追加、2026年12月23日改定:DriveCheckup Mac 版アプリが Mac に保存する検査記録の説明を追加し、AlterPictures Metadata アプリのアップデート確認の項目とメールアドレス確認の説明を補足、2026年12月30日改定:AlterPictures Metadata アプリでのアップデートファイルのダウンロードを追加)。2026年12月20日の改定は、既存の取り扱いの方法を変更するものではなく、新たに公開する Drive Checkup アプリに関する内容を追加するものであるため、公開した日から適用します。ダウンロード回数の集計も、ダウンロードした方を特定できる情報を保存しない統計であるため、同じ日から適用します。2026年12月22日の改定は、DriveCheckup Mac 版・Windows 版アプリに新たに加わった新しいバージョンの確認機能による接続情報の送信を追加するものです。この機能を備えたアプリのバージョンを公開する日にお知らせし、その日から適用します。2026年12月23日の改定は、当社に送信される情報を変更しない説明の追加であるため、公開した日から適用します。2026年12月30日の改定は、AlterPictures Metadata アプリでアップデートファイルをダウンロードする際の接続情報の送信を追加するもので、2026年12月23日に事前にお知らせし、2026年12月30日から適用します。アプリ内でダウンロードする機能は、同日以降に有効にします。今後、取り扱いの方法そのものを変更する場合は、施行の7日前(利用者に不利な変更の場合は30日前)から本ページでお知らせします。</p>
     </article>
 
     <hr class="lang-sep">
 
     <!-- ===================== 中文 ===================== -->
     <article id="zh" lang="zh-Hans" data-lang-block="zh">
-      <p class="meta">生效日期：2026年12月23日（2026年12月7日制定，2026年12月16日修订，2026年12月20日修订，2026年12月22日修订，2026年12月23日修订）</p>
+      <p class="meta">生效日期：2026年12月23日（2026年12月7日制定，2026年12月16日修订，2026年12月20日修订，2026年12月22日修订，2026年12月23日修订，含自2026年12月30日起施行的修订）</p>
       <p>AlterPictures（以下简称“公司”）依据韩国《个人信息保护法》，为保护用户的个人信息并迅速处理相关投诉，制定本隐私政策。本政策适用于公司官网（alterpictures.co.kr）、AlterPictures Metadata 应用的许可证服务器以及 AlterPictures DriveCheckup 应用。本政策中文版仅供参考，如与韩文版内容不一致，以韩文版为准。</p>
 
       <h3>1. 处理的个人信息类别及收集方式</h3>
@@ -496,12 +562,32 @@
         <tr><th>类别</th><th>项目</th><th>收集方式</th></tr>
         <tr><td>免费试用</td><td>设备识别值（哈希）</td><td>开始或确认试用时由应用自动发送</td></tr>
         <tr><td>正式密钥注册、验证</td><td>设备识别值（哈希）、电脑名称及 Mac 机型、许可证密钥、购买者邮箱</td><td>注册正式密钥或更新验证时由应用自动发送</td></tr>
-        <tr><td>检查更新</td><td>应用构建版本号</td><td>应用检查新版本时发送（不保存在服务器上）</td></tr>
+        <tr><td>检查更新</td><td>应用构建版本号、正式密钥的更新期限截止日</td><td>应用检查新版本时发送（不保存在服务器上）</td></tr>
         <tr><td>正式密钥发放</td><td>购买者姓名、邮箱、许可证密钥</td><td>由公司根据用户购买时提供的信息录入</td></tr>
         <tr><td>购买者账户</td><td>邮箱（登录账号）、密码</td><td>由用户在应用或购买者页面中自行设置</td></tr>
         <tr><td>自动生成的记录</td><td>验证、设备注册、解除关联记录、登录会话、登录失败次数、通知邮件发送记录</td><td>在使用服务过程中自动生成</td></tr>
       </table>
       <p>密码仅以不可还原的加密值（哈希）保存，许可证密钥以哈希及加密形式保存。应用不会将拍摄文件或其元数据发送至服务器。公司的许可证数据库不保存 IP 地址，但负责服务器运营的 Cloudflare 可能出于服务安全目的处理访问信息。</p>
+      <p>AlterPictures Metadata 应用会向公司的许可证服务器（Cloudflare）检查是否有新版本。如果新版本可在应用内直接下载，在更新窗口中点击“받아서 설치”（下载并安装）后，应用会从 GitHub, Inc.（美国）下载更新文件。此时，公网 IP 地址、应用名称、应用构建版本号、macOS 系统版本信息和语言设置会发送给 GitHub。在用户点击之前，应用不会连接 GitHub，也不会向 GitHub 发送设备识别值、电脑名称、许可证密钥、邮箱、拍摄文件及其元数据。从官网直接下载安装程序时，同样会连接 GitHub。</p>
+      <table>
+        <tr><th>使用目的</th><td>下载新版本</td></tr>
+        <tr><th>接收方（联系方式）</th><td>GitHub, Inc.（美国，<a href="https://support.github.com/contact/privacy" target="_blank" rel="noopener">https://support.github.com/contact/privacy</a>）</td></tr>
+        <tr><th>转移国家</th><td>美国</td></tr>
+        <tr><th>转移项目</th><td>公网 IP 地址、应用名称、应用构建版本号、macOS 系统版本信息、语言设置等访问信息</td></tr>
+        <tr><th>转移时间与方式</th><td>在更新窗口中点击“받아서 설치”（下载并安装），或在失败后点击“다시 시도”（重试）时，通过互联网（加密通信）发送</td></tr>
+        <tr><th>保存期限</th><td>依照 GitHub 的政策（<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>）</td></tr>
+        <tr><th>拒绝方式</th><td>点击“나중에”（稍后）即不会下载更新文件，也不会向 GitHub 发送信息。当前版本可继续使用。</td></tr>
+      </table>
+      <p>在应用中注册正式密钥并输入邮箱时，为确认该地址能否接收邮件，应用会将邮箱 @ 之后的部分（域名，例如 naver.com）发送至 Cloudflare, Inc.（美国）的公共 DNS 服务。如果无法在此确认，则发送至 Google LLC（美国）的公共 DNS 服务。此时，公网 IP 地址、应用名称、应用构建版本号、macOS 系统版本信息、语言设置等访问信息也会一并发送。邮箱 @ 之前的部分、密码和许可证密钥不会发送给这些服务。</p>
+      <table>
+        <tr><th>使用目的</th><td>确认所输入邮箱的域名能否接收邮件</td></tr>
+        <tr><th>接收方（联系方式）</th><td>Cloudflare, Inc.（美国，privacyquestions@cloudflare.com）、Google LLC（美国，<a href="https://support.google.com/policies/contact/general_privacy_form" target="_blank" rel="noopener">https://support.google.com/policies/contact/general_privacy_form</a>）</td></tr>
+        <tr><th>转移国家</th><td>美国，以及用于确认的 Cloudflare、Google 服务器所在国家</td></tr>
+        <tr><th>转移项目</th><td>邮箱域名，以及公网 IP 地址、应用名称、应用构建版本号、macOS 系统版本信息、语言设置等访问信息</td></tr>
+        <tr><th>转移时间与方式</th><td>在许可证窗口的邮箱栏输入完地址时（点击注册按钮之前也会发送），以及在确认尚未完成时点击“정식 키 등록”（注册正式密钥）时，通过互联网（加密通信）发送</td></tr>
+        <tr><th>保存期限</th><td>依照各公司的政策（Cloudflare：<a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/" target="_blank" rel="noopener">https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/</a>；Google：<a href="https://developers.google.com/speed/public-dns/privacy" target="_blank" rel="noopener">https://developers.google.com/speed/public-dns/privacy</a>）</td></tr>
+        <tr><th>拒绝方式</th><td>不输入邮箱即不会发送，但无法完成需要输入邮箱的正式密钥注册。免费试用无需邮箱即可使用。</td></tr>
+      </table>
       <h4>（二）官网表单</h4>
       <table class="cols">
         <tr><th>类别</th><th>项目</th></tr>
@@ -590,6 +676,8 @@
       </table>
       <p>如您不希望个人信息被转移至境外，请告知公司。但许可证服务器无法在不进行跨境转移的情况下运营，因此届时将无法使用正式密钥注册、验证及免费试用。如不同意官网表单的跨境转移，则无法提交表单；此时直接发送邮件至 alterpictures@naver.com，即可在不转移至 Web3Creative 及其再受托方的情况下进行咨询。您可随时撤回跨境转移的同意，并可依照第 6 条要求删除已提交的内容。</p>
 
+      <p>在 AlterPictures Metadata 应用中点击“받아서 설치”（下载并安装）下载新版本时，公网 IP 地址等访问信息会发送至 GitHub, Inc.（美国），这同样属于个人信息的跨境转移。详情见第 1 条（一）“AlterPictures Metadata 应用和许可证服务器”。</p>
+      <p>在 AlterPictures Metadata 应用中输入邮箱时，邮箱域名和访问信息会发送至 Cloudflare, Inc.（美国）和 Google LLC（美国）的公共 DNS 服务，这同样属于个人信息的跨境转移。详情见第 1 条（一）。</p>
       <p>DriveCheckup Mac 版和 Windows 版应用检查更新或下载新版本时，公网 IP 地址等访问信息会发送至 GitHub, Inc.（美国），这同样属于个人信息的跨境转移。接收方及联系方式、转移国家、转移项目、转移时间与方式、保存期限以及拒绝方式，详见第 1 条（三）“DriveCheckup 应用”。</p>
 
       <h3>6. 用户的权利及行使方式</h3>
@@ -618,7 +706,7 @@
       </ul>
 
       <h3>11. 隐私政策的变更</h3>
-      <p>本隐私政策自2026年12月23日起施行（2026年12月7日制定，2026年12月16日修订：补充表单转发服务的再委托、跨境转移及保存期限，公司邮箱的保存期限，跨境转移的单独同意，统一表单项目名称，补充营业地址；2026年12月20日修订：新增 Drive Checkup 应用及官网下载次数统计；2026年12月22日修订：新增 DriveCheckup Mac 版和 Windows 版应用的新版本检查；2026年12月23日修订：新增关于 DriveCheckup Mac 版应用在 Mac 上保存检测记录的说明）。2026年12月20日的修订不改变现有处理方式，仅新增新发布的 Drive Checkup 应用的相关内容，因此自公布之日起施行。下载次数统计不保存可识别下载者身份的信息，因此也自同日起施行。2026年12月22日的修订新增了 DriveCheckup Mac 版和 Windows 版应用新版本检查功能所涉及的访问信息传输，于具备该功能的应用版本发布当日公告，并自当日起施行。2026年12月23日的修订仅新增说明，不改变发送给公司的信息，因此自公布之日起施行。今后如处理方式本身发生变更，将于施行前 7 天（对用户不利的变更为施行前 30 天）起在本页面公告。</p>
+      <p>本隐私政策自2026年12月23日起施行（2026年12月7日制定，2026年12月16日修订：补充表单转发服务的再委托、跨境转移及保存期限，公司邮箱的保存期限，跨境转移的单独同意，统一表单项目名称，补充营业地址；2026年12月20日修订：新增 Drive Checkup 应用及官网下载次数统计；2026年12月22日修订：新增 DriveCheckup Mac 版和 Windows 版应用的新版本检查；2026年12月23日修订：新增关于 DriveCheckup Mac 版应用在 Mac 上保存检测记录的说明，并补充 AlterPictures Metadata 应用检查更新的项目及邮箱地址确认的说明；2026年12月30日修订：新增在 AlterPictures Metadata 应用中下载更新文件）。2026年12月20日的修订不改变现有处理方式，仅新增新发布的 Drive Checkup 应用的相关内容，因此自公布之日起施行。下载次数统计不保存可识别下载者身份的信息，因此也自同日起施行。2026年12月22日的修订新增了 DriveCheckup Mac 版和 Windows 版应用新版本检查功能所涉及的访问信息传输，于具备该功能的应用版本发布当日公告，并自当日起施行。2026年12月23日的修订仅新增说明，不改变发送给公司的信息，因此自公布之日起施行。2026年12月30日的修订新增了在 AlterPictures Metadata 应用中下载更新文件时的访问信息传输，于2026年12月23日提前公告，并自2026年12月30日起施行。应用内直接下载功能将在该日或之后启用。今后如处理方式本身发生变更，将于施行前 7 天（对用户不利的变更为施行前 30 天）起在本页面公告。</p>
     </article>
   </div>
 </main>
