@@ -1,9 +1,9 @@
 {
     "version":  "1.0",
-    "build":  14,
+    "build":  15,
     "minWindowsBuild":  17763,
-    "url":  "https://github.com/JAEPOONGJEONG/alterpictures/releases/download/ai-checkup-win-b14/AICheckup-1.0-b14-win-x64.exe",
-    "bytes":  5985280,
-    "sha256":  "b984e4d298ffcff6591bf0a2d79e000ef8ab2ab9aba7f4444b9af9fed657aca2",
-    "signature":  "Z+dbqjJ4i/HAfSZZwwuNZGVNnaQb6+3LCtWd3JCZQymSoR2Cdrr1VjwtwbDvxixaiLxNc/1TSrDn0wmbqKKY0yUVvJSsUhmpXQVAxnX1pPSWSApd3G+7OoA0iyAqYoTkWmkCo9NiYiRGXIvN85vJlA43lWyBlz5Vui5yy5gYpDk7L8Ltqd69W3aRKoaWzPnQ0BL2mGtRQkhQQwv1hopDLEoj/mWsHobFRtXTE2b+mmWcNP+Ro+gjFciQpfqq4IEmX2JG+P4JDSz/lxDGvwcp8UyOo6s70h/40Uzte4K3gdD3NdLx2ZQrH9Od39iasB1tRA3KbmfcRSq6MZEoNJiXw+irmMdZjLWcwqXhE8iJ6n2lP44fx9mi7+Lzx4P3TCwafA27gb9cAQAzqXNlTYsT7EF4P1fO52cM0V9N7SbtCajmuXvy+5xLF2yAZZEKC3w5Goy8xuYV+cMYs+DIH0xFoRUb1XuK8xpnR5P6Y9Tu0dFar7ndnm1ToP6q48VaYq8h"
+    "url":  "https://github.com/JAEPOONGJEONG/alterpictures/releases/download/ai-checkup-win-b15/AICheckup-1.0-b15-win-x64.exe",
+    "bytes":  5991936,
+    "sha256":  "7a8a55deb9780d06c69a968dbc257a0f712302bdaf9c0e11801eff4764c215a1",
+    "signature":  "z7BwSY+ODmD1o3ogSESSJfPTSI1Sgf/RNulRxHszfAowMhFqxx9ESz2AWxO+XcByW0QK3b0i+3eld3ButqKSaHlQxCLYusQQvlrvJQOeDejv2PLeYFVpml9vnqVGqJs2//vELR+F6Cffo7lRoSCtrUM6kf8lYYsV68uD8/ogsaExCfTn7C9wfST/Se7jM4AtWiX9CQiwEeOYXx4oGRR+kO3pVUbfrZeo0qF7rbw1/VKlrEOn9incqr/PzbdG35f31DPNUwgh3wBbBpJWuHBLtrlwK2HAPTrIKpZO1hjb3ciVvy3do7Km8g3JtWHhCNISKaO+jnRMaHtqkEFYn0BnG6ZIPgsYUjU75BnKcSeegzw57ESBk8mYswTakxg6VyE1+CFG2L3Euf5m9cvjSGXCqTkkXWsxodbR+te+R45yRZvZT8NYl/VPuidfNMyzcpZxB/4VmlxtzexAHhEmJjwKW3LUMM88FjEo1+3Vg4jmT72z8+nML6/6cv5SQ6HB9sfK"
 }
