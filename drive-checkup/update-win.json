@@ -1,9 +1,9 @@
 {
-    "version":  "1.1.12",
-    "build":  11,
+    "version":  "1.1.19",
+    "build":  18,
     "minWindowsBuild":  22000,
-    "url":  "https://github.com/JAEPOONGJEONG/alterpictures/releases/download/drive-checkup-win-v1.1.12/DriveCheckup-1.1.12-win-x64.exe",
-    "bytes":  73449472,
-    "sha256":  "442a0dcad6a896db39d60ab4f55f0466b087bf837e6ad9066e5e8d6f979efa32",
-    "signature":  "ShiwnKZwY85pT3OQK3m4Kfu77ssSbNyPDL4J6DHzlem9yBepFWmmENtgn7Bd1BQMRIkBWJIz/WXxi0N+o2kOoOCzG5yGLpCoRtvVdsaoGLFHztFz2G/E+uoyaEnnNJIOMTcG+8FOM6O6p5SxNAtTZFmeBp6VlFOc8dnGhdUYwIFQA3gJwkDULNAraJa1HbI+SQtkFvlPwo9sqaYPukmK3T8Qi8Y27ns8YvN7LekkMBlY+OvhGGk1QKvyUNB1/99IuXHyMe9av5YTgtHvWQp86IcAqfU6M5vqJ2sr6vag1qJcjLOa3FNGIwOPfSE2bmprb4y/UJ/ZQN+z9YEZ2a2Gt+k3TkAv9ncjRugCVDYf8dQ0jk4u4pQEI48h9e516bzwa0u7n7lckvQF/4tFBuPUPMEfwa5IHQz1pV3vlXOKhoe0xKu2FDmaBVR6Lz+SmduOdwevUByg3XVp516Hrn08Qvp1u5BvdC/Rkxf2nbu5PmtRncFyFGVqrwVdu7CKzyDw"
+    "url":  "https://github.com/JAEPOONGJEONG/alterpictures/releases/download/drive-checkup-win-v1.1.19/DriveCheckup-1.1.19-win-x64.exe",
+    "bytes":  73533952,
+    "sha256":  "0494cd16d1fcd5da8f5c07ba4121ad24f2409daaa75ec82b8ee7c7b5f67003a4",
+    "signature":  "ovyd+YRaa44aMoevBmiRK6tz2zRuBCiq/EKpzkTNMJPJOP5/NR0h9tgG3ua8I/bdcMdAtd2RgdrwD6Q3U3QJjXswuPUuyH0vr90O7ygRtF7Tr6Joh2kufoHyluoo/DnBkAh8tfltNBki3eYJwW5nrAM5LzxJNYOelLxoADa2rphBSCcClrI276yyVH4n+1/9Ao+iGcLlx7NLQHf11OP8Ol9atQpBaRwhwfnLA60jJEDHJqe9hnqoSp1IbRrHLsPVNrSJLO6FOEXtzCIpvw5Ms9XZcgmGAVEuukUSz0fpXSDSMV041ZthSfusPHYhLofO/kESabCUs/Rv4AqSxKpD69llMCEmmTzl4e+FZeUbJ0PmYymUfkNsSqzsJXRDAThfv6BBASurRy8OKijdu2j8AMd0oaRXtRG9U6qzNTIdj04KkEWoFx3AaKw0AYpoklfjqtYMwuRSOc3OQkqBMh3uZ8tZ1VUv6O7Sli2nDhnv5YMFAH2MKgGNinykKP1ZQwdA"
 }
