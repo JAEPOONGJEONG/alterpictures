@@ -1064,7 +1064,9 @@ function metaTr(m) {
 }
 function titleTr(ti) { return LANG === "ko" ? ti : ((TITLE_T[ti] || {})[LANG] || ti); }
 // 작품 종류(영화·드라마·광고 등): 분류 글(m)에서 뽑고, 애매한 것은 제목으로 지정
-const KIND = { ott:["OTT","Streaming","配信","流媒体作品"], film_ott:["영화 · OTT","Film · Streaming","映画 · 配信","电影 · 流媒体"], ott_film:["OTT · 영화","Streaming · Film","配信 · 映画","流媒体 · 电影"], film:["영화","Film","映画","电影"], drama:["드라마","Drama","ドラマ","电视剧"], web:["웹드라마","Web drama","ウェブドラマ","网剧"], short:["숏폼 드라마","Short-form Drama","ショートドラマ","短剧"], variety:["예능","Variety show","バラエティ","综艺"], ad:["광고","Commercial","CM","广告"], mv:["뮤직비디오","Music video","MV","MV"], event:["행사","Event","イベント","活动"], promo:["브랜디드 영상","Branded content","ブランデッドムービー","品牌视频"], docu:["다큐멘터리","Documentary","ドキュメンタリー","纪录片"], live:["공연 콘텐츠","Live performance","ライブ映像","演出"], anim:["애니메이션","Animation","アニメ","动画"] };
+const KIND = { ott:["OTT","Streaming","配信","流媒体作品"], film_ott:["영화 · OTT","Film · Streaming","映画 · 配信","电影 · 流媒体"], ott_film:["OTT · 영화","Streaming · Film","配信 · 映画","流媒体 · 电影"], film:["영화","Film","映画","电影"], drama:["드라마","Drama","ドラマ","电视剧"], web:["웹드라마","Web drama","ウェブドラマ","网剧"],
+  short:["숏폼 드라마","Short-form Drama","ショートドラマ","短剧"], single:["단막극","Drama Special","単発ドラマ","独幕剧"], game:["인터랙티브 게임","Interactive Game","インタラクティブゲーム","互动游戏"],
+  variety:["예능","Variety show","バラエティ","综艺"], ad:["광고","Commercial","CM","广告"], mv:["뮤직비디오","Music video","MV","MV"], event:["행사","Event","イベント","活动"], promo:["브랜디드 영상","Branded content","ブランデッドムービー","品牌视频"], docu:["다큐멘터리","Documentary","ドキュメンタリー","纪录片"], live:["공연 콘텐츠","Live performance","ライブ映像","演出"], anim:["애니메이션","Animation","アニメ","动画"] };
 const KIND_BY_TITLE = {};
 function kindOf(w) {
   if (KIND_BY_TITLE[w.t]) return KIND_BY_TITLE[w.t];
@@ -1072,6 +1074,8 @@ function kindOf(w) {
   if (/OTT/.test(m)) return /영화/.test(m) ? (m.indexOf("영화") < m.indexOf("OTT") ? "film_ott" : "ott_film") : "ott";
   if (/웹드라마/.test(m)) return "web";
   if (/숏폼/.test(m)) return "short";
+  if (/단막극|드라마 스페셜/.test(m)) return "single";
+  if (/인터랙티브/.test(m)) return "game";
   if (/뮤직비디오/.test(m)) return "mv";
   if (/광고|캠페인/.test(m)) return "ad";
   if (/홍보|브랜디드 영상/.test(m)) return "promo";
@@ -1079,7 +1083,7 @@ function kindOf(w) {
   if (/다큐/.test(m)) return "docu";
   if (/공연/.test(m)) return "live";
   if (/예능/.test(m)) return "variety";
-  if (/드라마|단막극|오리지널/.test(m)) return "drama";
+  if (/드라마|오리지널/.test(m)) return "drama";
   if (/영화/.test(m)) return "film";
   return null;
 }
@@ -1339,7 +1343,9 @@ function renderFilters() {
 }
 
 // 줄 맞춤 배치
-function visible() { const v = W.map((w, i) => i).filter(i => W[i].roles.includes(cat) && !W[i].feature); return [...v.filter(i => !W[i].ad), ...v.filter(i => W[i].ad)]; }  // 화면에 놓인 순서: 포스터 먼저, 광고 구역은 뒤
+function visible() { const v = W.map((w, i) => i).filter(i => W[i].roles.includes(cat) && !W[i].feature); return [0, 1, 2].flatMap(g => v.filter(i => grpOf(W[i]) === g)); }  // 화면에 놓인 순서: 위 묶음 → 웹드라마 묶음 → 광고 묶음
+// 묶음(12/25 재풍님): 0 OTT·영화·드라마·다큐·예능(단편영화 포함), 1 웹드라마·단막극·숏폼 드라마(인터랙티브 게임 포함), 2 광고·뮤비·공연·행사
+function grpOf(w) { return w.ad ? 2 : ["web", "single", "short", "game"].includes(kindOf(w)) ? 1 : 0; }
 // DI 쇼릴: DI 분류에서만 위에 크게, 누르면 그 자리에서 재생
 const feat = document.getElementById("feature"), featBtn = document.getElementById("feat-play");
 let featPlayer = null;
@@ -1365,11 +1371,12 @@ function layout() {
     row.forEach(i => { const w = W[i]; w.el.style.width = (h * w.cw / w.ch) + "px"; w.el.style.height = h + "px"; r.appendChild(w.el); });
     grid.appendChild(r); row = []; sum = 0;
   };
-  const vis = visible(), main = vis.filter(i => !W[i].ad), ads = vis.filter(i => W[i].ad);
+  const vis = visible(), main = vis.filter(i => grpOf(W[i]) === 0), subs = vis.filter(i => grpOf(W[i]) === 1), ads = vis.filter(i => grpOf(W[i]) === 2);
   // cap 이 있으면 줄마다 n장, n-1장을 번갈아 놓아 벽돌처럼 엇갈리게 함(광고 칸)
   const run = (list, tg, cap) => { let k = 0; list.forEach(i => { const r = W[i].cw / W[i].ch, lim = cap ? (k % 2 ? cap - 1 : cap) : Infinity; if (row.length && ((sum + r) * tg + gap * row.length > box || row.length >= lim)) { flush(false); k++; } row.push(i); sum += r; }); flush(true); };
   if (main.length) { const hm = document.createElement("h3"); hm.className = "sub-h top"; hm.textContent = MAIN_H[LANG] || MAIN_H.ko; grid.appendChild(hm); }
   run(main, target);
+  if (subs.length) { const hs = document.createElement("h3"); hs.className = "sub-h" + (main.length ? "" : " top"); hs.textContent = SUB_H[LANG] || SUB_H.ko; grid.appendChild(hs); run(subs, target); }
   if (ads.length) {
     const hd = document.createElement("h3"); hd.className = "sub-h"; hd.textContent = ADS_H[LANG] || ADS_H.ko; grid.appendChild(hd);
     const keep = target; target = box < 600 ? Math.floor((box - gap) / 2 * 9 / 16) - 1 : Math.round(target * .82); const n = Math.max(2, Math.floor((box + gap) / (target * 16 / 9 + gap)));
@@ -1385,6 +1392,7 @@ function layout() {
   }
 }
 const MAIN_H = { ko: "OTT · 영화 · 드라마 · 다큐멘터리 · 예능", en: "Streaming · Films · TV Dramas · Documentaries · Variety", ja: "配信 · 映画 · ドラマ · ドキュメンタリー · バラエティ", zh: "流媒体 · 电影 · 电视剧 · 纪录片 · 综艺" };
+const SUB_H = { ko: "웹드라마 · 단막극 · 숏폼 드라마", en: "Web Dramas · Drama Specials · Short-form Dramas", ja: "ウェブドラマ · 単発ドラマ · ショートドラマ", zh: "网剧 · 独幕剧 · 短剧" };
 const ADS_H = { ko: "광고 · 뮤직비디오 · 공연 · 행사", en: "Commercials · Music Videos · Concerts · Events", ja: "CM · MV · ライブ · イベント", zh: "广告 · MV · 演出 · 活动" };
 // 창 크기를 바꿀 때는 카드가 다시 떠오르는 효과 없이 자리만 옮김(깜빡임 방지)
 new ResizeObserver(() => { grid.classList.add("noanim"); layout(); }).observe(grid);
