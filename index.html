@@ -1087,7 +1087,7 @@ function kindOf(w) {
   if (/영화/.test(m)) return "film";
   return null;
 }
-function kindName(w) { const k = kindOf(w); if (k && /OTT/.test(w.m)) return metaTr(w.m);  /* 12/25 재풍님: 어느 OTT인지 이름까지 */ return k ? KIND[k][{ ko: 0, en: 1, ja: 2, zh: 3 }[LANG]] : ""; }
+function kindName(w) { const k = kindOf(w); return k ? KIND[k][{ ko: 0, en: 1, ja: 2, zh: 3 }[LANG]] : ""; }
 const P = (img,t,m,y,roles,o={}) => ({img,t,m,y:o.date?+o.date.slice(0,4):y,roles,w:o.w||360,h:o.h||514,full:o.full,yt:o.yt,date:o.date,hi:o.hi,thumb:o.thumb,sb:o.sb,tr:o.tr,trl:o.trl,tz:o.tz,vert:o.vert,tr2:o.tr2,feature:o.feature,ad:o.ad || /광고|캠페인|뮤직비디오|홍보|브랜디드 영상/.test(m),ext:o.ext});  // 광고·뮤비·홍보는 아래 칸, 다큐는 위 칸(12/23 재풍님)
 const W = [
   P("img/p0-1.jpg","찬란한 너의 계절에","MBC 드라마",2026,["DIT"],{date:"2026-02-20",hi:"img3/w01.jpg",w:420,h:600,thumb:"img3/w01-t.jpg",tr:"scWRqoObKk8",tz:1}),
