@@ -358,6 +358,7 @@
   /* SOFTWARE: 프로그램 목록 */
   .apps { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:42px; }
   .app-tile { font:inherit; color:inherit; display:flex; align-items:center; gap:14px; min-width:300px; padding:14px 18px; border:1px solid var(--g-2a); border-radius:12px; background:var(--g-07); cursor:pointer; text-align:left; transition:border-color .2s, background .2s; }
+  @media (min-width:721px) { .app-tile { flex:1 1 300px; max-width:316px; } }
   .app-tile img { width:44px; height:44px; }
   .app-tile b { display:block; font-size:15px; font-weight:600; }
   .app-tile small { display:block; margin-top:3px; font-size:11.5px; color:var(--dim); }
@@ -666,7 +667,7 @@
       <p data-t="sw.lead2" class="page-sub">DIT 현장에서 직접 쓰며 다듬은 도구입니다. 무료로 다운로드하실 수 있습니다.</p>
       <div class="apps" id="apps">
         <button type="button" class="app-tile is-on" data-app="mx" data-slug="metadata-extractor"><img src="img2/app-metadata-extractor.png" alt=""><span><b>Metadata</b><small>v3.8.6 · macOS</small></span><em><span data-t="sw.badge2">무료 베타</span></em></button>
-        <!--DC:start--><button type="button" class="app-tile" data-app="dc" data-slug="drive-checkup"><img src="img2/app-drive-checkup.png" alt=""><span><b>DriveCheckup</b><small>macOS · Windows</small></span><em><span data-t="dc.badge.free">무료</span></em></button><!--DC:end-->
+        <!--DC:start--><button type="button" class="app-tile" data-app="dc" data-slug="drive-checkup"><img src="img2/app-drive-checkup.png" alt=""><span><b>DriveCheckup</b><small>macOS v1.1.18 · Windows v1.1.19</small></span><em><span data-t="dc.badge.free">무료</span></em></button><!--DC:end-->
         <!--AI:start--><button type="button" class="app-tile" data-app="ai" data-slug="ai-checkup"><img src="img2/app-ai-checkup.png" alt=""><span><b>AI Checkup</b><small>v1.0.1 · macOS · Windows</small></span><em><span data-t="dc.badge.free">무료</span></em></button><!--AI:end-->
       </div>
       <div class="app-detail is-on" data-app="mx">
