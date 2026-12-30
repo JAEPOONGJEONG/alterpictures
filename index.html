@@ -1378,9 +1378,23 @@ function layout() {
   const vis = visible(), main = vis.filter(i => grpOf(W[i]) === 0), subs = vis.filter(i => grpOf(W[i]) === 1), ads = vis.filter(i => grpOf(W[i]) === 2);
   // cap 이 있으면 줄마다 n장, n-1장을 번갈아 놓아 벽돌처럼 엇갈리게 함(광고 칸)
   const run = (list, tg, cap) => { let k = 0; list.forEach(i => { const r = W[i].cw / W[i].ch, lim = cap ? (k % 2 ? cap - 1 : cap) : Infinity; if (row.length && ((sum + r) * tg + gap * row.length > box || row.length >= lim)) { flush(false); k++; } row.push(i); sum += r; }); flush(true); };
+  // 폰: 가로 포스터를 광고 칸처럼 둘씩 놓고 줄마다 폭을 꽉 채움. 순서는 그대로, 줄 높이가 고르게 되는 곳에서 줄을 바꿈. 하나만 남는 마지막 줄은 왼쪽에 둠
+  const fill = list => {
+    const R = list.map(i => W[i].cw / W[i].ch), N = R.length, half = (box - gap) / 2 * 9 / 16, best = [0], from = [0];
+    const high = (a, b) => (box - gap * (b - a - 1)) / R.slice(a, b).reduce((x, y) => x + y, 0);
+    for (let b = 1; b <= N; b++) { best[b] = Infinity; for (let a = Math.max(0, b - 5); a < b; a++) { const c = best[a] + Math.log(high(a, b) / (half * 1.2)) ** 2 + (b - a === 1 && b < N ? 1 : 0); if (c < best[b]) { best[b] = c; from[b] = a; } } }
+    const cuts = []; for (let b = N; b > 0; b = from[b]) cuts.unshift([from[b], b]);
+    cuts.forEach(([a, b]) => {
+      const lone = high(a, b) > half * 1.8, h = lone ? half : high(a, b);
+      const r = document.createElement("div"); r.className = "row" + (lone ? " ads" : "") + (b === N ? " last" : "");
+      list.slice(a, b).forEach(i => { const w = W[i]; w.el.style.width = (h * w.cw / w.ch) + "px"; w.el.style.height = h + "px"; r.appendChild(w.el); });
+      grid.appendChild(r);
+    });
+  };
+  const put = list => box < 600 ? fill(list) : run(list, target);
   if (main.length) { const hm = document.createElement("h3"); hm.className = "sub-h top"; hm.textContent = MAIN_H[LANG] || MAIN_H.ko; grid.appendChild(hm); }
-  run(main, target);
-  if (subs.length) { const hs = document.createElement("h3"); hs.className = "sub-h" + (main.length ? "" : " top"); hs.textContent = SUB_H[LANG] || SUB_H.ko; grid.appendChild(hs); run(subs, target); }
+  put(main);
+  if (subs.length) { const hs = document.createElement("h3"); hs.className = "sub-h" + (main.length ? "" : " top"); hs.textContent = SUB_H[LANG] || SUB_H.ko; grid.appendChild(hs); put(subs); }
   if (ads.length) {
     const hd = document.createElement("h3"); hd.className = "sub-h"; hd.textContent = ADS_H[LANG] || ADS_H.ko; grid.appendChild(hd);
     const keep = target; target = box < 600 ? Math.floor((box - gap) / 2 * 9 / 16) - 1 : Math.round(target * .82); const n = Math.max(2, Math.floor((box + gap) / (target * 16 / 9 + gap)));
