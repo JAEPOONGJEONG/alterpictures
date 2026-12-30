@@ -468,6 +468,9 @@
   .fld .is-invalid, .fld .is-invalid:focus { border-color:#e5484d !important; box-shadow:0 0 0 1px #e5484d inset; }
   .chk input.is-invalid { outline:2px solid #e5484d; outline-offset:2px; }
   .fld input:disabled, .fld select:disabled, .fld textarea:disabled { opacity:.6; }
+  /* 영어는 고르는 칸의 글자가 길어 화살표와 겹치지 않게 넓힘. 좁은 창의 라이선스 양식은 아랫줄로 내림 */
+  @media (min-width:901px) { html[lang=en] .em { grid-template-columns:1fr auto 1fr 144px; } }
+  @media (min-width:901px) and (max-width:1240px) { html[lang=en] #license-form .em { grid-template-columns:1fr auto 1fr; } html[lang=en] #license-form .em select { grid-column:1 / -1; } }
   /* r2: 배치·대비 */
   footer { padding-left:20px; padding-right:20px; color:var(--g-88); }
   @media (max-width:720px) { nav a { font-size:10px; letter-spacing:.08em; text-indent:.08em; padding:12px 6px; min-height:40px; display:inline-flex; align-items:center; justify-content:center; } }
